@@ -43,9 +43,9 @@
 
 ### Section 5
 
-**🇬🇧 EN:** The UK's former Chief Technology Officer David Knott told BBC Newsnight his "strong suspicion" was that the incident was an attack.
+**🇬🇧 EN:** The UK's former chief technology officer David Knott told BBC Newsnight his "strong suspicion" was that the incident was an attack.
 
-**🇫🇷 FR:** *L'ancien directeur de la technologie britannique David Knott a déclaré à BBC Newsnight que son " fort soupçon " était que l'incident était une attaque.*
+**🇫🇷 FR:** *L'ancien chef de la technologie britannique David Knott a déclaré à BBC Newsnight que son " fort soupçon " était que l'incident était une attaque.*
 
 ---
 
@@ -59,9 +59,9 @@
 
 ### Section 7
 
-**🇬🇧 EN:** Single Cardiff mother-of-four Samantha Reah told the BBC the technological disruption meant she was missing £1,600: "I rely on the payment today - it's my payday.
+**🇬🇧 EN:** Mother-of-four Samantha Reah, from Cardiff, told the BBC the technological disruption meant she was missing £1,600: "I rely on the payment today - it's my payday.
 
-**🇫🇷 FR:** *Samantha Reah, mère célibataire de quatre enfants à Cardiff, a déclaré à la BBC que la perturbation technologique signifiait qu'elle manquait 1 600 livres sterling: "Je compte sur le paiement aujourd'hui - c'est mon jour de paie.*
+**🇫🇷 FR:** *Samantha Reah, mère de quatre enfants, de Cardiff, a déclaré à la BBC que la perturbation technologique avait fait perdre 1.600 livres sterling: "Je compte sur le paiement aujourd'hui - c'est mon jour de paie.*
 
 ---
 
@@ -99,9 +99,9 @@
 
 ### Section 12
 
-**🇬🇧 EN:** Gemma Barnes from St Neots in Cambridgeshire told the BBC she was worried her payments could be cut as a result.
+**🇬🇧 EN:** Gemma Barnes, from St Neots in Cambridgeshire, told the BBC she was worried her payments could be cut as a result.
 
-**🇫🇷 FR:** *Gemma Barnes de St Neots dans le Cambridgeshire a déclaré à la BBC qu'elle craignait que ses paiements ne soient réduits en conséquence.*
+**🇫🇷 FR:** *Gemma Barnes, de St Neots dans le Cambridgeshire, a déclaré à la BBC qu'elle craignait que ses paiements ne soient réduits en conséquence.*
 
 ---
 
@@ -115,7 +115,7 @@
 
 ### Section 14
 
-**🇬🇧 EN:** "With it being so close to Christmas I need [that money] at the moment," she said., explaining she has to often rely on items in the reduced food section to make ends meet.
+**🇬🇧 EN:** "With it being so close to Christmas I need [that money] at the moment," she said, explaining she has to often rely on items in the reduced food section to make ends meet.
 
 **🇫🇷 FR:** *"Comme Noël est si proche, j'ai besoin de [cette] somme d'argent en ce moment", a- t- elle dit, expliquant qu'elle doit souvent compter sur les articles de la section alimentaire réduite pour gagner sa vie.*
 

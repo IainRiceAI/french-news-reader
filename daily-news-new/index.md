@@ -1,63 +1,63 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-11-28 06:01:23  
+Generated on: 2026-11-29 06:01:23  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **Millions lose access to benefits and pensions services after 'cyber incident'**
-   - **Published:** Fri, 27 Nov 2026 20:42:44 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_Millions_lose_access_to_benefits_and_pen.md](top-stories_article_1_Millions_lose_access_to_benefits_and_pen.md)
+1. **DWP confirms cyber attack forced it to take pension and benefits systems offline**
+   - **Published:** Sat, 28 Nov 2026 21:22:56 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_DWP_confirms_cyber_attack_forced_it_to_t.md](top-stories_article_1_DWP_confirms_cyber_attack_forced_it_to_t.md)
 
-2. **Catherine's emotional cancer documentary strips away the stiff upper lip**
-   - **Published:** Fri, 27 Nov 2026 22:03:22 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_Catherines_emotional_cancer_documentary_.md](top-stories_article_2_Catherines_emotional_cancer_documentary_.md)
+2. **The Beach Boys co-founder Mike Love dies aged 85**
+   - **Published:** Sun, 29 Nov 2026 05:58:50 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_The_Beach_Boys_co-founder_Mike_Love_dies.md](top-stories_article_2_The_Beach_Boys_co-founder_Mike_Love_dies.md)
 
-3. **'Calculating predator' who blackmailed girls into self-harm jailed for 14 and a half years**
-   - **Published:** Fri, 27 Nov 2026 17:47:14 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Calculating_predator_who_blackmailed_gir.md](top-stories_article_3_Calculating_predator_who_blackmailed_gir.md)
+3. **Israeli leadership rivals to hold critical talks to break election deadlock**
+   - **Published:** Sun, 29 Nov 2026 04:12:53 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_Israeli_leadership_rivals_to_hold_critic.md](top-stories_article_3_Israeli_leadership_rivals_to_hold_critic.md)
 
-4. **Set time aside for children to read for pleasure, schools to be told**
-   - **Published:** Sat, 28 Nov 2026 02:20:49 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_Set_time_aside_for_children_to_read_for_.md](top-stories_article_4_Set_time_aside_for_children_to_read_for_.md)
+4. **'No present quite like a book,' says Queen Camilla in open letter to nation**
+   - **Published:** Sat, 28 Nov 2026 22:03:14 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_No_present_quite_like_a_book_says_Queen_.md](top-stories_article_4_No_present_quite_like_a_book_says_Queen_.md)
 
-5. **Spanish PM and rivals rally supporters in final pitch for votes**
-   - **Published:** Fri, 27 Nov 2026 21:55:53 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_Spanish_PM_and_rivals_rally_supporters_i.md](top-stories_article_5_Spanish_PM_and_rivals_rally_supporters_i.md)
+5. **Huw Edwards says he sometimes regrets pleading guilty to making indecent images of children**
+   - **Published:** Sun, 29 Nov 2026 02:37:22 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_Huw_Edwards_says_he_sometimes_regrets_pl.md](top-stories_article_5_Huw_Edwards_says_he_sometimes_regrets_pl.md)
 
-6. **Charity founded in Captain Tom's name bids to be struck off**
-   - **Published:** Fri, 27 Nov 2026 21:26:30 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_Charity_founded_in_Captain_Toms_name_bid.md](top-stories_article_6_Charity_founded_in_Captain_Toms_name_bid.md)
+6. **Burnham's No 10 influencer row shows reach matters - but so does scrutiny**
+   - **Published:** Sat, 28 Nov 2026 16:18:15 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Burnhams_No_10_influencer_row_shows_reac.md](top-stories_article_6_Burnhams_No_10_influencer_row_shows_reac.md)
 
-7. **Weary of war but with no sign of backing down, Kyiv faces another punishing winter**
-   - **Published:** Fri, 27 Nov 2026 18:42:50 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_Weary_of_war_but_with_no_sign_of_backing.md](top-stories_article_7_Weary_of_war_but_with_no_sign_of_backing.md)
+7. **Ministers consider new funding to support terror victims**
+   - **Published:** Sun, 29 Nov 2026 00:00:29 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Ministers_consider_new_funding_to_suppor.md](top-stories_article_7_Ministers_consider_new_funding_to_suppor.md)
 
-8. **New satellite data shows how fast some African cities are sinking**
-   - **Published:** Fri, 27 Nov 2026 19:03:18 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_New_satellite_data_shows_how_fast_some_A.md](top-stories_article_8_New_satellite_data_shows_how_fast_some_A.md)
+8. **Coming off the pill: Why it's no longer the automatic choice when it comes to contraception**
+   - **Published:** Sun, 29 Nov 2026 00:06:11 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_Coming_off_the_pill_Why_its_no_longer_th.md](top-stories_article_8_Coming_off_the_pill_Why_its_no_longer_th.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Spanish PM and rivals rally supporters in final pitch for votes**
-   - **Published:** Fri, 27 Nov 2026 21:55:53 GMT
-   - **Read Parallel Translation:** [world_article_9_Spanish_PM_and_rivals_rally_supporters_i.md](world_article_9_Spanish_PM_and_rivals_rally_supporters_i.md)
+1. **Israeli leadership rivals to hold critical talks to break election deadlock**
+   - **Published:** Sun, 29 Nov 2026 04:12:53 GMT
+   - **Read Parallel Translation:** [world_article_9_Israeli_leadership_rivals_to_hold_critic.md](world_article_9_Israeli_leadership_rivals_to_hold_critic.md)
 
-2. **Turkish officials 'destroyed' pro-opposition TV channel, owner tells BBC**
-   - **Published:** Sat, 28 Nov 2026 04:13:45 GMT
-   - **Read Parallel Translation:** [world_article_10_Turkish_officials_destroyed_pro-oppositi.md](world_article_10_Turkish_officials_destroyed_pro-oppositi.md)
+2. **'They just kept killing': Ex-president's murder trial to re-open memories of violent drug war**
+   - **Published:** Sat, 28 Nov 2026 23:14:55 GMT
+   - **Read Parallel Translation:** [world_article_10_They_just_kept_killing_Ex-presidents_mur.md](world_article_10_They_just_kept_killing_Ex-presidents_mur.md)
 
-3. **Eight killed in Peruvian military helicopter crash**
-   - **Published:** Sat, 28 Nov 2026 04:19:16 GMT
-   - **Read Parallel Translation:** [world_article_11_Eight_killed_in_Peruvian_military_helico.md](world_article_11_Eight_killed_in_Peruvian_military_helico.md)
+3. **Taiwan's opposition fends off Beijing critic to hold Taipei mayoralty**
+   - **Published:** Sun, 29 Nov 2026 02:17:31 GMT
+   - **Read Parallel Translation:** [world_article_11_Taiwans_opposition_fends_off_Beijing_cri.md](world_article_11_Taiwans_opposition_fends_off_Beijing_cri.md)
 
-4. **'Poison seller' Kenneth Law apologises in court to the families of his victims**
-   - **Published:** Sat, 28 Nov 2026 00:56:55 GMT
-   - **Read Parallel Translation:** [world_article_12_Poison_seller_Kenneth_Law_apologises_in_.md](world_article_12_Poison_seller_Kenneth_Law_apologises_in_.md)
+4. **Google halts 'illegal construction' of Belgian AI data centre**
+   - **Published:** Sun, 29 Nov 2026 02:28:05 GMT
+   - **Read Parallel Translation:** [world_article_12_Google_halts_illegal_construction_of_Bel.md](world_article_12_Google_halts_illegal_construction_of_Bel.md)
 
 ---
 
@@ -83,61 +83,61 @@ Scraped Feed Mode: `ALL`
 
 ### Section: TECHNOLOGY
 
-1. **How gamers are using AI and leaked files to clone Grand Theft Auto 6**
+1. **Pensions and benefits services still down after 'cyber incident'**
+   - **Published:** Sat, 28 Nov 2026 16:01:09 GMT
+   - **Read Parallel Translation:** [technology_article_17_Pensions_and_benefits_services_still_dow.md](technology_article_17_Pensions_and_benefits_services_still_dow.md)
+
+2. **OpenAI counter-sues Apple over alleged theft of trade secrets**
+   - **Published:** Sat, 28 Nov 2026 11:35:34 GMT
+   - **Read Parallel Translation:** [technology_article_18_OpenAI_counter-sues_Apple_over_alleged_t.md](technology_article_18_OpenAI_counter-sues_Apple_over_alleged_t.md)
+
+3. **How gamers are using AI and leaked files to clone Grand Theft Auto 6**
    - **Published:** Sat, 28 Nov 2026 01:30:50 GMT
-   - **Read Parallel Translation:** [technology_article_17_How_gamers_are_using_AI_and_leaked_files.md](technology_article_17_How_gamers_are_using_AI_and_leaked_files.md)
+   - **Read Parallel Translation:** [technology_article_19_How_gamers_are_using_AI_and_leaked_files.md](technology_article_19_How_gamers_are_using_AI_and_leaked_files.md)
 
-2. **Why is there a shortage of 'wizard' elevator mechanics?**
+4. **Why is there a shortage of 'wizard' elevator mechanics?**
    - **Published:** Fri, 27 Nov 2026 00:02:19 GMT
-   - **Read Parallel Translation:** [technology_article_18_Why_is_there_a_shortage_of_wizard_elevat.md](technology_article_18_Why_is_there_a_shortage_of_wizard_elevat.md)
-
-3. **Asia made a big AI bet on Nvidia. What happens now?**
-   - **Published:** Thu, 26 Nov 2026 23:08:12 GMT
-   - **Read Parallel Translation:** [technology_article_19_Asia_made_a_big_AI_bet_on_Nvidia_What_ha.md](technology_article_19_Asia_made_a_big_AI_bet_on_Nvidia_What_ha.md)
-
-4. **Musk's plan to send a million SpaceX data satellites into space approved**
-   - **Published:** Thu, 26 Nov 2026 09:27:44 GMT
-   - **Read Parallel Translation:** [technology_article_20_Musks_plan_to_send_a_million_SpaceX_data.md](technology_article_20_Musks_plan_to_send_a_million_SpaceX_data.md)
+   - **Read Parallel Translation:** [technology_article_20_Why_is_there_a_shortage_of_wizard_elevat.md](technology_article_20_Why_is_there_a_shortage_of_wizard_elevat.md)
 
 ---
 
 ### Section: SCIENCE
 
-1. **Hundreds of thousands still without power a day after US slammed with Thanksgiving storms**
+1. **No elevated lead levels in drinking water following Iowa explosion, EPA finds**
+   - **Published:** Sat, 28 Nov 2026 21:24:22 GMT
+   - **Read Parallel Translation:** [science_article_21_No_elevated_lead_levels_in_drinking_wate.md](science_article_21_No_elevated_lead_levels_in_drinking_wate.md)
+
+2. **Macy's Thanksgiving Day Parade returns for 100th year after historic postponement**
+   - **Published:** Sat, 28 Nov 2026 19:54:16 GMT
+   - **Read Parallel Translation:** [science_article_22_Macys_Thanksgiving_Day_Parade_returns_fo.md](science_article_22_Macys_Thanksgiving_Day_Parade_returns_fo.md)
+
+3. **'Companies shouldn't need a child to tell them they're wrong' says girl on plastic toys in magazines**
+   - **Published:** Sat, 28 Nov 2026 17:30:49 GMT
+   - **Read Parallel Translation:** [science_article_23_Companies_shouldnt_need_a_child_to_tell_.md](science_article_23_Companies_shouldnt_need_a_child_to_tell_.md)
+
+4. **Hundreds of thousands still without power a day after US slammed with Thanksgiving storms**
    - **Published:** Sat, 28 Nov 2026 01:55:33 GMT
-   - **Read Parallel Translation:** [science_article_21_Hundreds_of_thousands_still_without_powe.md](science_article_21_Hundreds_of_thousands_still_without_powe.md)
-
-2. **Capsized tanker carrying 7,000 tonnes of diesel to be towed away from Ibiza**
-   - **Published:** Fri, 27 Nov 2026 20:34:45 GMT
-   - **Read Parallel Translation:** [science_article_22_Capsized_tanker_carrying_7000_tonnes_of_.md](science_article_22_Capsized_tanker_carrying_7000_tonnes_of_.md)
-
-3. **New satellite data shows how fast some African cities are sinking**
-   - **Published:** Fri, 27 Nov 2026 19:03:18 GMT
-   - **Read Parallel Translation:** [science_article_23_New_satellite_data_shows_how_fast_some_A.md](science_article_23_New_satellite_data_shows_how_fast_some_A.md)
-
-4. **Severe Thanksgiving storms leave roads flooded and trees fallen**
-   - **Published:** Fri, 27 Nov 2026 16:46:47 GMT
-   - **Read Parallel Translation:** [science_article_24_Severe_Thanksgiving_storms_leave_roads_f.md](science_article_24_Severe_Thanksgiving_storms_leave_roads_f.md)
+   - **Read Parallel Translation:** [science_article_24_Hundreds_of_thousands_still_without_powe.md](science_article_24_Hundreds_of_thousands_still_without_powe.md)
 
 ---
 
 ### Section: HEALTH
 
-1. **Should I get a flu vaccine now?**
+1. **Pharmacies get new powers to swap prescriptions during shortages**
+   - **Published:** Sat, 28 Nov 2026 06:00:11 GMT
+   - **Read Parallel Translation:** [health_article_25_Pharmacies_get_new_powers_to_swap_prescr.md](health_article_25_Pharmacies_get_new_powers_to_swap_prescr.md)
+
+2. **Should I get a flu vaccine now?**
    - **Published:** Sat, 28 Nov 2026 01:03:11 GMT
-   - **Read Parallel Translation:** [health_article_25_Should_I_get_a_flu_vaccine_now.md](health_article_25_Should_I_get_a_flu_vaccine_now.md)
+   - **Read Parallel Translation:** [health_article_26_Should_I_get_a_flu_vaccine_now.md](health_article_26_Should_I_get_a_flu_vaccine_now.md)
 
-2. **What's behind the surge in severe flu cases?**
+3. **What's behind the surge in severe flu cases?**
    - **Published:** Fri, 27 Nov 2026 13:23:13 GMT
-   - **Read Parallel Translation:** [health_article_26_Whats_behind_the_surge_in_severe_flu_cas.md](health_article_26_Whats_behind_the_surge_in_severe_flu_cas.md)
+   - **Read Parallel Translation:** [health_article_27_Whats_behind_the_surge_in_severe_flu_cas.md](health_article_27_Whats_behind_the_surge_in_severe_flu_cas.md)
 
-3. **My self-care ritual is a meal at a fancy restaurant - on my own**
+4. **My self-care ritual is a meal at a fancy restaurant - on my own**
    - **Published:** Fri, 27 Nov 2026 10:10:36 GMT
-   - **Read Parallel Translation:** [health_article_27_My_self-care_ritual_is_a_meal_at_a_fancy.md](health_article_27_My_self-care_ritual_is_a_meal_at_a_fancy.md)
-
-4. **NHS boss warns of 'horrible spike' in flu as hospital admissions surge**
-   - **Published:** Fri, 27 Nov 2026 09:57:37 GMT
-   - **Read Parallel Translation:** [health_article_28_NHS_boss_warns_of_horrible_spike_in_flu_.md](health_article_28_NHS_boss_warns_of_horrible_spike_in_flu_.md)
+   - **Read Parallel Translation:** [health_article_28_My_self-care_ritual_is_a_meal_at_a_fancy.md](health_article_28_My_self-care_ritual_is_a_meal_at_a_fancy.md)
 
 ---
 
@@ -163,21 +163,21 @@ Scraped Feed Mode: `ALL`
 
 ### Section: ENTERTAINMENT
 
-1. **'We have no interest in hearing from Huw Edwards', Downing Street says**
+1. **Carly Rae Jepsen's viral hit proves what fans knew all along**
+   - **Published:** Sat, 28 Nov 2026 03:03:36 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Carly_Rae_Jepsens_viral_hit_proves_what_.md](entertainment_article_33_Carly_Rae_Jepsens_viral_hit_proves_what_.md)
+
+2. **Jake Bugg reflects on 'vulnerable' new album he almost didn't release**
+   - **Published:** Sat, 28 Nov 2026 07:44:01 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_Jake_Bugg_reflects_on_vulnerable_new_alb.md](entertainment_article_34_Jake_Bugg_reflects_on_vulnerable_new_alb.md)
+
+3. **Actor and comedian PJ Gallagher dies aged 51**
+   - **Published:** Sat, 28 Nov 2026 13:34:39 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Actor_and_comedian_PJ_Gallagher_dies_age.md](entertainment_article_35_Actor_and_comedian_PJ_Gallagher_dies_age.md)
+
+4. **'We have no interest in hearing from Huw Edwards', Downing Street says**
    - **Published:** Fri, 27 Nov 2026 14:33:10 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_We_have_no_interest_in_hearing_from_Huw_.md](entertainment_article_33_We_have_no_interest_in_hearing_from_Huw_.md)
-
-2. **Dec Donnelly says I'm a Celebrity tension 'became much bigger deal than it should have'**
-   - **Published:** Fri, 27 Nov 2026 14:06:20 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_Dec_Donnelly_says_Im_a_Celebrity_tension.md](entertainment_article_34_Dec_Donnelly_says_Im_a_Celebrity_tension.md)
-
-3. **Five Gladiators will not return for new BBC series**
-   - **Published:** Fri, 27 Nov 2026 12:36:06 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_Five_Gladiators_will_not_return_for_new_.md](entertainment_article_35_Five_Gladiators_will_not_return_for_new_.md)
-
-4. **GTA 6 crashes into top end of music chart after its record launch**
-   - **Published:** Fri, 27 Nov 2026 17:39:11 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_GTA_6_crashes_into_top_end_of_music_char.md](entertainment_article_36_GTA_6_crashes_into_top_end_of_music_char.md)
+   - **Read Parallel Translation:** [entertainment_article_36_We_have_no_interest_in_hearing_from_Huw_.md](entertainment_article_36_We_have_no_interest_in_hearing_from_Huw_.md)
 
 ---
 
