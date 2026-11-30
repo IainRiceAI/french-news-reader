@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flood risk and travel warning as heavy rain to hit Scotland</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">science</div>
+        <h1>Flood risk and travel warning as heavy rain to hit Scotland</h1>
+        <div class="meta-info">
+            <span>📅 Sun, 29 Nov 2026 15:53:06 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cmgreqerdz75o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: The Met Office has issued a warning stretching from the southern coast to the Highlands which comes into force overnight.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Des pluies abondantes sont attendues dans de grandes parties du pays.</p>
+            <span class="english-block">Heavy rain is expected across large parts of the country</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les prévisionnistes ont mis en garde contre le risque d'inondations et de perturbations des voyages à mesure que de fortes pluies frappent certaines parties de l'Écosse.</p>
+            <span class="english-block">Forecasters have warned of a risk of flooding and travel disruption as heavy rain hits parts of Scotland.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Le bureau de la météo a émis un avertissement météo jaune s'étendant de la côte sud aux Highlands qui est en vigueur de 3h00 le lundi à 20h00 le mardi.</p>
+            <span class="english-block">The Met Office has issued a yellow weather warning stretching from the southern coast to the Highlands which comes into force from 03:00 on Monday until 20:00 on Tuesday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Les prévisionnistes ont déclaré que des précipitations de 30 à 60 mm (1 à 2,3 pouces) sont largement attendues, tandis que certains des endroits les plus humides des Highlands et Dumfries et Galloway pourraient voir plus de 100 mm (4 pouces) au cours des deux jours.</p>
+            <span class="english-block">Forecasters have said 30-60mm (1-2.3in) of rain is expected widely, while some of the wettest spots in the Highlands and Dumfries and Galloway could see over 100 mm (4in) over the two days.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">CalMac a annulé plusieurs vols lundi et a averti qu'il pourrait y avoir d'autres perturbations à venir.</p>
+            <span class="english-block">CalMac has cancelled a number of sailings on Monday and warned there could be more disruption still to come.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">L'Agence écossaise de protection de l'environnement (Sepa) a émis 13 alertes d'inondations couvrant des zones de l'Écosse, dont Ayrshire, Tayside et Aberdeenshire.</p>
+            <span class="english-block">The Scottish Environment Protection Agency (Sepa) has issued 13 flood alerts covering areas across Scotland including Ayrshire, Tayside and Aberdeenshire.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">L'organisme de surveillance de l'environnement a déclaré qu'il y avait un risque d'inondation de rivières et de zones d'eau de surface tout au long du lundi et du mardi.</p>
+            <span class="english-block">The environment watchdog said there was a risk of flooding from rivers and surface water areas throughout Monday and Tuesday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Les effets pourraient inclure des inondations de routes, des propriétés et des perturbations des transports et des infrastructures, a-t-il averti.</p>
+            <span class="english-block">Impacts could include flooding of roads, properties and disruption to transport and infrastructure, it warned.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Le Met Office a souligné que les inondations pourraient perturber les voyages avec des possibilités de fermeture des routes, ainsi que des retards et des annulations des services de train et de bus.</p>
+            <span class="english-block">The Met Office stressed that flooding could disrupt travel with possible road closures, as well as delays and cancellations to train and bus services.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Il a déclaré que la fonte de neige sur les Highlands pourrait ajouter aux flux des rivières, et les débris saturés de terre et de feuilles pourraient nuire au drainage et exacerber les inondations d'eau de surface sur certaines routes.</p>
+            <span class="english-block">It said snowmelt over the Highlands could add to river flows, and saturated ground and leaf debris could harm drainage and exacerbate surface water flooding on some roads.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">CalMac a annulé les voyages sur la route Oban, Coll et Tiree et la route Oban, Mallaig et Lochboisdale en raison de l'attendu "inflammation".</p>
+            <span class="english-block">CalMac has cancelled sailings on the Oban, Coll and Tiree route and the Oban, Mallaig and Lochboisdale route due to expected "swell".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Les navires de Rothesay seront détournés vers Gourock tandis que les autres navires de matinée pourraient être annulés à court terme.</p>
+            <span class="english-block">Sailings from Rothesay will divert to Gourock while other morning sailings could be cancelled at short notice.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Le bureau de la ville a averti que les inondations et les sprays pourraient entraîner des conditions de conduite difficiles et forcer certaines routes à fermer.</p>
+            <span class="english-block">The Met Office warned that spray and flooding could lead to difficult driving conditions and force some roads to close.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Le météorologue Dan Holley a déclaré: " Pendant plusieurs jours, lundi et mardi, nous avons pu voir une pluie assez forte s'accumuler sur ces collines occidentales du Royaume-Uni, d'abord dans le nord-ouest, et puis cet objectif s'écoulera plus au sud au fur et à mesure que nous avancerons jusqu'au mardi.</p>
+            <span class="english-block">Meteorologist Dan Holley said: "For several days, Monday, Tuesday, we could see a fair bit of rain piling onto these westerns hills of the UK, initially in the north west, and then that focus will slip further south as we head through Tuesday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"La possibilité d'une pluie sur les collines occidentales, un autre point de surveillance où nous pourrions voir un peu d'inondation".</p>
+            <span class="english-block">"So, the potential for quite a bit of rain on western hills, another watch point where we might see a little bit of flooding."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Un avertissement jaune a également été émis pour d'autres régions du Royaume-Uni, y compris la Cumbria dans le nord-ouest de l'Angleterre, ainsi que pour de grandes parties du nord et du sud du Pays de Galles.</p>
+            <span class="english-block">A yellow warning has also been issued for other parts on the UK including Cumbria in north-west England, as well as large parts of north and south Wales.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Les régions du sud et de l'est de l'Angleterre verront un début de semaine sec et lumineux.</p>
+            <span class="english-block">Southern and eastern parts of England will see a dry and bright start to the week.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
