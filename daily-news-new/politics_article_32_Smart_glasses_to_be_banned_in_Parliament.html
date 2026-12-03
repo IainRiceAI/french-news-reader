@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart glasses to be banned in Parliament over security concerns</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">politics</div>
+        <h1>Smart glasses to be banned in Parliament over security concerns</h1>
+        <div class="meta-info">
+            <span>📅 Wed, 02 Dec 2026 19:29:27 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cjy5xg1075nko?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: A parliamentary spokesperson said the "top priority" was the safety or those working or visiting Parliament.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Les lunettes intelligentes et autres technologies portatives avec caméra seront interdites au Parlement britannique en raison de préoccupations de sécurité.</p>
+            <span class="english-block">Smart glasses and other camera-enabled wearable technology are to be banned from the UK Parliament amid security concerns.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les nouvelles restrictions, qui débuteront le 7 décembre, s'appliqueront également aux badges de pin équipés de caméras et à certains écouteurs.</p>
+            <span class="english-block">The new restrictions, which will begin on 7 December, will also apply to camera-equipped pin badges and some headphones.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Apple se prépare à lancer les AirPods équipés de caméras dès l'année prochaine.</p>
+            <span class="english-block">Apple is reported to be preparing to release camera-equipped AirPods as soon as next year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">L'interdiction parlementaire intervient alors que le gouvernement fait face à des appels pour restreindre la vente de lunettes intelligentes, les libéraux-démocrates affirmant que ces appareils constituent une menace pour la vie privée et la sécurité des femmes et des enfants.</p>
+            <span class="english-block">The parliamentary ban comes as the government faces calls to restrict the sale of smart glasses, with the Liberal Democrats arguing the devices pose a threat to privacy and the safety of women and children.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Un porte-parole du Parlement a déclaré: "Après consultation dans les deux Chambres du Parlement, l'utilisation de la technologie portable avec caméra sera interdite sur le terrain parlementaire.</p>
+            <span class="english-block">A spokesperson for Parliament said: "Following consultation across both Houses of Parliament, the use of camera-enabled wearable technology on the parliamentary estate will be prohibited.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">"Le Parlement est un bâtiment public, accueillant des milliers de visiteurs chaque semaine.Nous avons mis en place des mesures de sécurité robustes, la sécurité de tous ceux qui travaillent ou visitent le Parlement étant notre priorité absolue.</p>
+            <span class="english-block">"Parliament is a public building, welcoming thousands of visitors each week. We have robust security measures in place, with the safety of everyone who works on or visits the Parliamentary Estate being our top priority.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">"Nous ne commentons pas les détails de nos processus, car cela pourrait compromettre leur intégrité et leur efficacité".</p>
+            <span class="english-block">"We do not comment on the specifics of our processes, as doing so could undermine their integrity and effectiveness."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Les téléphones mobiles et les montres intelligentes ne seront pas inclus dans la répression parlementaire et des exemptions peuvent être accordées pour des raisons d'incapacité ou de soins médicaux.</p>
+            <span class="english-block">Mobile phones and smart watches will not be included in the parliamentary clampdown, and exemptions may be granted for reasons of disability or medical care.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">La photographie et le tournage sont interdits au Parlement et l'utilisation de caméras et de téléphones mobiles n'est pas autorisée dans certaines zones, y compris les galeries publiques des communes et des lords.</p>
+            <span class="english-block">Photography and filming is restricted in Parliament and the use of cameras and mobile phones is not permitted in some areas including the public galleries in the Commons and Lords.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Les lunettes intelligentes sont des lunettes équipées de nombreuses fonctions d'un smartphone, notamment écouter de la musique, prendre des appels téléphoniques ou poser des questions à un assistant d'IA.</p>
+            <span class="english-block">Smart glasses are glasses that come equipped with many of the functions of a smartphone including listening to music, taking phone calls or asking an AI assistant questions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Il est également possible de faire des vidéos de personnes sans leur savoir, ce qui a conduit à ce que les lunettes soient surnommées "vertis".</p>
+            <span class="english-block">It is also possible to take videos of people without their knowledge, a feature which has led to the glasses being dubbed 'pervert glasses'.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Les aveugles ou les malvoyants ont dit que les lunettes peuvent être un outil utile pour les aider à se déplacer et à vivre plus indépendamment.</p>
+            <span class="english-block">Blind or partially sighted people have said the glasses can be a useful tool in helping them get around and live more independently.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Les lunettes intelligentes fabriquées par Meta, l'un des plus grands fournisseurs de cette technologie au monde, disposent d'une petite lumière clignotante qui s'active lorsque l'enregistrement a lieu.</p>
+            <span class="english-block">Smart glasses made by Meta, one of the world's biggest suppliers of the technology, have a small blinking light which activates when a recording is taking place.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Meta dit avoir récemment mis à jour cette technologie pour s'assurer que l'appareil est désactivé si la lumière est manipulée ou désactivée.</p>
+            <span class="english-block">Meta says it has recently updated this technology to ensure that the camera is disabled if the light is tampered with or disabled.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Matt Western - député travailliste et président du Comité de la stratégie de sécurité nationale - a salué la décision du Parlement, mais a ajouté: "Je pense que nous devons voir une interdiction de cette technologie aller plus loin, avec une interdiction des établissements d'enseignement, du NHS et de toute la société.</p>
+            <span class="english-block">Matt Western - Labour MP and chair of the National Security Strategy Committee - welcomed Parliament's move but added: "I think we need to see a ban on this technology go further, with it banned from education establishments, the NHS estate and across the whole of society.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">" Il y a des avantages évidents pour les aveugles et les personnes atteintes de handicaps spécifiques, mais pour la plupart, c'est une technologie pernicieuse qui sape notre vie privée, notre sécurité et notre sécurité. "</p>
+            <span class="english-block">"There are clear benefits for blind people and those who suffer from specific disabilities, but for the most part, this is a pernicious technology that undermines our privacy, safety and security."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">La ministre conservatrice de l'Intérieur Alicia Kearns a déclaré: "Le Parlement a raison d'agir.</p>
+            <span class="english-block">Conservative shadow Home Office minister Alicia Kearns said: "Parliament is right to act. Espionage and hostile state activities are urgent concerns which would be abetted by use of these glasses in Parliament.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">"Il y a aussi une préoccupation de protection pour les députés, les membres du personnel, les électeurs et d'autres qui pourraient avoir besoin de venir à la propriété pour des réunions sensibles".</p>
+            <span class="english-block">"There is also a safeguarding concern for MPs, members of staff, constituents and others who may need to come on to the estate for sensitive meetings."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Les lunettes intelligentes interdites par le Parlement gallois après avoir été jugées susceptibles d'être utilisées pour des discours</p>
+            <span class="english-block">Smart glasses banned from Welsh Parliament after ruling they could be used for speeches</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Restrictions sur la vente de lunettes intelligentes "avant qu'il ne soit trop tard", disent Lib Dems</p>
+            <span class="english-block">Restrict sale of smart glasses 'before it's too late', say Lib Dems</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Les lunettes intelligentes renforcent l'indépendance des étudiants aveugles</p>
+            <span class="english-block">The smart glasses boosting blind students' independence</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Cette semaine, les libéraux-démocrates ont exhorté le gouvernement à interdire la vente de lunettes intelligentes à tous sauf aux aveugles ou aux malvoyants.</p>
+            <span class="english-block">This week, the Liberal Democrats urged the government to ban the sale of smart glasses to all but those with blindness or visual impairments.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">La porte-parole du parti pour la culture, Anna Sabine, a déclaré à la BBC: "Nous allons voir des histoires terribles émerger de l'utilisation de ces lunettes et nous nous demanderons tous pourquoi nous n'avons pas fait quelque chose plus tôt".</p>
+            <span class="english-block">The party's culture spokesperson Anna Sabine told the BBC: "We're going to see terrible stories emerging from the use of these glasses and we'll all wonder why we didn't do something sooner."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Les libéraux démocrates ont également écrit précédemment au président de la Chambre des communes, Sir Lindsay Hoyle, pour l'exhorter à prendre des mesures contre l'utilisation de lunettes intelligentes au Parlement.</p>
+            <span class="english-block">The Lib Dems have also previously written to House of Commons Speaker Sir Lindsay Hoyle, urging him to take action against the use of smart glasses in Parliament.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">L'Institut national royal des aveugles a déclaré qu'il était heureux que le Parlement envisagât des exemptions de l'interdiction pour les aveugles et les personnes aveugles.</p>
+            <span class="english-block">The Royal National Institute of Blind People said it was pleased Parliament was considering exemptions to the ban for blind and partially sighted people.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">"Cela montre toutefois la nécessité d'un cadre réglementaire solide qui protège contre l'abus de cette technologie, sans compromettre l'accessibilité qu'elle peut apporter à de nombreuses personnes aveugles et aveugles", a-t-il ajouté.</p>
+            <span class="english-block">"However, this makes the need clear for a robust regulatory framework which safeguards against the abuse of this technology, without compromising the accessibility it can bring for many blind and partially sighted people," it added.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Le président du Parlement gallois a interdit l'utilisation de lunettes intelligentes dans la salle de débat jusqu'à la fin d'un examen.</p>
+            <span class="english-block">The presiding officer in the Welsh Parliament has banned the use of smart glasses in the debating chamber until a review has been completed.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Il est venu après que le sénateur britannique de la réforme, Jason O'Connell, ait utilisé des lunettes comme télémédecin lors de son discours.</p>
+            <span class="english-block">It came after Reform UK Senedd Member Jason O'Connell used glasses as a teleprompter when making his speech.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Un porte-parole du Parlement écossais a déclaré que "tout tournage à Holyrood devrait respecter la vie privée des autres utilisateurs du bâtiment".</p>
+            <span class="english-block">A Scottish Parliament spokesperson said "any filming at Holyrood should respect the privacy of other building users".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Les représentants du Parlement devraient bientôt présenter des propositions spécifiques sur les lunettes intelligentes.</p>
+            <span class="english-block">It is expected that parliamentary officials will bring forward specific proposals on smart glasses shortly.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

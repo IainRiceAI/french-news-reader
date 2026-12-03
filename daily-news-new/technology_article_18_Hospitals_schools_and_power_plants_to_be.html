@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospitals, schools and power plants to be banned from paying hacker ransoms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">technology</div>
+        <h1>Hospitals, schools and power plants to be banned from paying hacker ransoms</h1>
+        <div class="meta-info">
+            <span>📅 Thu, 03 Dec 2026 00:52:38 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c804wv23dk5yo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Publicly funded organisations and firms behind national infrastructure could be fined if they pay hackers.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Les hôpitaux, les écoles, les conseils, les centrales électriques et les compagnies de train font partie des organisations qui seront interdites de payer des rançons aux pirates informatiques dans le cadre des premiers plans mondiaux du gouvernement pour lutter contre la cybercriminalité.</p>
+            <span class="english-block">Hospitals, schools, councils, power stations and train companies are among the organisations which will be barred from paying hacker ransoms as part of the government's world first plans to tackle cyber crime.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les organisations et entreprises financées par le gouvernement qui sont responsables de l'infrastructure nationale critique seront sanctionnées ou même condamnées à des amendes s'ils paient des pirates informatiques.</p>
+            <span class="english-block">Publicly funded organisations and firms behind critical national infrastructure will face sanctions or even fines if they pay hackers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Le gouvernement espère que cette mesure " saper le modèle commercial " qui a alimenté une vague d'attaques cyber-destructives contre les organisations britanniques ces dernières années.</p>
+            <span class="english-block">The government hopes the move will "undermine the business model" which has fuelled a wave of disruptive cyber attacks against British organisations in recent years.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Mais les sceptiques se demandent comment l'interdiction sera appliquée et si elle aura finalement un impact sur les gangs de ransomware.</p>
+            <span class="english-block">But sceptics wonder how the ban will be enforced and if it will ultimately have an impact on ransomware gangs.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Le ransomware est un type de logiciel malveillant qui permet aux criminels de crypter ou de voler des données et de demander ensuite un paiement, souvent en crypto-monnaie, pour restaurer l'accès ou empêcher la publication des informations volées.</p>
+            <span class="english-block">Ransomware is a type of malicious software which allows criminals to encrypt or steal data and then demand payment, often in cryptocurrency, to restore access or prevent stolen information from being published.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Les mesures devraient être dévoilées par le ministre de la Sécurité Dan Jarvis dans le prochain Plan d'action national sur le cyberespace du gouvernement.</p>
+            <span class="english-block">The measures are due to be unveiled by Security Minister Dan Jarvis in the government's forthcoming National Cyber Action Plan.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Les interdictions s'appliqueront également aux attaques d'extorsion dans lesquelles les organisations victimes sont chantagées avec des données privées volées mais les systèmes informatiques sont laissés en arrière.</p>
+            <span class="english-block">The bans will also apply to extortion attacks where victim organisations are blackmailed with stolen private data but IT systems are left in tact.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">En annonçant les plans, Jarvis a déclaré à la BBC que ces attaques représentaient "une menace directe pour notre sécurité nationale" et risquaient de perturber la vie quotidienne et la sécurité publique.</p>
+            <span class="english-block">Announcing the plans, Jarvis told the BBC that these attacks posed "a direct threat to our national security" and risked disrupting everyday life and public safety.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Il a déclaré que la stratégie du gouvernement " mettrait un terme à cette raquette d'extorsion " et obligerait les cybercriminels à " réfléchir deux fois avant d'attaquer nos services critiques ".</p>
+            <span class="english-block">He said the government's strategy would "put a stop to this extortion racket" and force cyber criminals to "think twice before attacking our critical services".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Le gouvernement a déclaré qu'il informerait les organisations qui classent les infrastructures nationales critiques - mais qu'il ne publierait pas une liste définitive pour des raisons de sécurité.</p>
+            <span class="english-block">The government said it will inform organisations which it classes critical national infrastructure - but it will not publish a definitive list for security reasons.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Des organisations comme la British Library, le Royal Mail et le Transport for London compteraient probablement.</p>
+            <span class="english-block">Organisations like the British Library, Royal Mail and Transport for London would likely count.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Ils ont tous été victimes de piratages criminels pour gagner de l'argent ces dernières années, ce qui a entraîné des coupures prolongées, des perturbations opérationnelles et des coûts financiers importants.</p>
+            <span class="english-block">They all faced criminal hacks for money in the last few years leading to prolonged outages, operational disruption and substantial financial costs.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Aucune suggestion ne suggère qu'un d'entre eux ait payé des rançons aux pirates.</p>
+            <span class="english-block">There is no suggestion that any of them paid ransoms to hackers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Jen Ellis, consultante en cyber et membre du groupe de travail sur les ransomwares, pense que les mesures feront en sorte que les entreprises de la liste améliorent leur résilience cybernétique, car l'interdiction concentrera les esprits.</p>
+            <span class="english-block">Cyber consultant and member of the Ransomware Task Force Jen Ellis thinks the measures will make companies on the list improve their cyber resilience as the ban will focus minds.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Mais elle craignait que les mesures n'arrêtent pas les pirates.</p>
+            <span class="english-block">But she worried the measures would not stop the hackers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">"Je suis un peu cynique que l'interdiction des paiements arrêtera l'activité", a-t-elle déclaré.</p>
+            <span class="english-block">"I'm somewhat cynical that banning payments will stop the activity," she said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Elle a dit que l'interdiction devait être " beaucoup, beaucoup plus large " pour que cela se produise - ajoutant qu'elle croyait que les infrastructures pourraient " encore finir par être balayées par des attaques comme dommages collatéraux ".</p>
+            <span class="english-block">She said the ban would need to be "much, much broader" for that to happen - adding she believed infrastructure could "still end up being swept up in attacks as collateral damage".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">C'était le cas lorsque plusieurs hôpitaux de Londres ont été touchés par une cyberattaque contre une entreprise privée de test sanguin en 2025.</p>
+            <span class="english-block">This was the case when multiple London hospitals were impacted by a cyber attack on a private blood testing company in 2025.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Jarvis a déclaré qu'une décision avait été prise de ne pas imposer une interdiction plus large des paiements pour toutes les entreprises privées parce qu'elle n'était pas considérée comme "proportionnée", mais il espère que l'interdiction ciblée conduira à un "changement de culture" chez les victimes et empêchera les criminels d'attaquer le Royaume-Uni.</p>
+            <span class="english-block">Jarvis said a decision was taken not to mandate a wider ban on payments for all private companies because it was not deemed "proportionate", but he hopes the targeted ban will lead to a "culture shift" in victims and put criminals off attacking the UK.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Cependant, les entreprises privées seront tenues de signaler des attaques de ransomware au gouvernement, et celles qui le font pourront recevoir le soutien de spécialistes en cyber-officiers.</p>
+            <span class="english-block">However, private businesses will be required to report ransomware attacks to the government, and those which do this will be able to receive support from specialist cyber officers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Les ministres espèrent que ce changement donnera aux forces de l'ordre et aux services de renseignement une image plus claire de l'ampleur de la menace et aidera les enquêteurs à retrouver les responsables.</p>
+            <span class="english-block">Ministers hope this change will give law enforcement and intelligence agencies a clearer picture of the scale of the threat and help investigators track down those responsible.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Ce système est déjà en place en Australie et la déclaration obligatoire des violations de données est déjà couverte par le RGPD et les lois en vigueur sur la protection des données.</p>
+            <span class="english-block">This system is already in place in Australia and mandatory reporting of data breaches is already covered by existing GDPR and data protection laws.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Mais les responsables estiment qu'un nombre important d'incidents de ransomware ne sont pas signalés actuellement, ce qui réduit les opportunités d'identifier et de perturber les groupes criminels.</p>
+            <span class="english-block">But officials believe a significant number of ransomware incidents currently go unreported, reducing opportunities to identify and disrupt criminal groups.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">L'annonce intervient peu de temps après que le ministère du Travail et des Pensions ait révélé qu'il avait été victime d'un cyberincident - bien que la nature du piratage soit inconnue.</p>
+            <span class="english-block">The announcement comes shortly after the Department for Work and Pensions disclosed it had been the victim of a cyber incident - although the nature of the hack is unknown.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">En vertu des règles existantes - qui n'ont pas encore été adoptées en loi - le DWP est interdit de payer une rançon car il s'agit d'un organisme gouvernemental.</p>
+            <span class="english-block">Under existing rules - not yet made into law - the DWP is barred from paying a ransom as it is a government body.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Les estimations du gouvernement suggèrent que les cyberattaques coûtent maintenant aux organisations britanniques près de 15 milliards de livres sterling par an, tandis que 43% des entreprises ont été touchées par des cyberincidents au cours de 2025.</p>
+            <span class="english-block">Government estimates suggest cyber attacks now cost UK organisations almost £15bn a year, while 43% of firms were affected by cyber incidents during 2025.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Neil Hare-Brown, PDG de STORM Guidance a déclaré à la BBC qu'il pensait que l'interdiction n'aurait probablement aucun effet.</p>
+            <span class="english-block">Neil Hare-Brown, CEO STORM Guidance told the BBC he thinks the ban is unlikely to have any effect.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"C'est parce que les cybercriminels - ceux qui ne sont pas parrainés par l'État - ciblent rarement des organisations par secteur ou même par pays", a-t-il déclaré.</p>
+            <span class="english-block">"This is because cyber criminals - those that are not state sponsored - rarely target organisations by sector or even by country," he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">"Ils les ciblent par vulnérabilité, et l'IA amplifie cette capacité de ciblage, de sorte qu'il n'y a plus nulle part où se cacher pour les organisations qui n'ont pas investi suffisamment dans l'informatique et la cybersécurité".</p>
+            <span class="english-block">"They target them by vulnerability, and AI is amplifying this targeting capability so there is nowhere left to hide for organisations who have not invested sufficiently in IT and cyber security."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Ces dernières années, les paiements aux ransomwares et aux attaquants d'extorsion ont commencé à baisser avec peu de changement de politique à l'échelle mondiale.</p>
+            <span class="english-block">In the last few years payments to ransomware and extortion attackers have begun to fall with little policy change globally.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Selon Chainalysis, les paiements par ransomware ont diminué de 35% par rapport à l'année précédente en 2025.</p>
+            <span class="english-block">According to Chainalysis there was a 35% year-over-year decrease in ransomware payments in 2025. Less than half of recorded incidents resulted in victims paying the hackers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">La plupart des groupes de ransomware ciblant des organisations britanniques sont financièrement motivés et opèrent en Russie ou dans des pays russophones, selon le gouvernement.</p>
+            <span class="english-block">Most ransomware groups targeting UK organisations are financially motivated and operate from Russia or Russian-speaking countries, according to the government.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Depuis 2021, le Royaume-Uni a sanctionné 63 criminels ransomware russophones accusés de causer des millions de livres de dommages.</p>
+            <span class="english-block">Since 2021, the UK has sanctioned 63 Russian-speaking ransomware criminals accused of causing millions of pounds worth of damage.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Mais beaucoup de piratages sont aussi perpétrés par des pirates britanniques ou occidentaux.</p>
+            <span class="english-block">But many hacks are perpetrated by UK or Western hackers too.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Les mesures suivent une consultation publique lancée l'année dernière, dans laquelle une majorité des répondants a soutenu une action plus forte du gouvernement contre les ransomwares.</p>
+            <span class="english-block">The measures follow a public consultation launched last year, in which a majority of respondents supported stronger government action against ransomware.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Universal Credit est de retour en ligne six jours après l'attaque cybernétique de DWP</p>
+            <span class="english-block">Universal Credit back online six days after cyber attack hit DWP</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Ouvrir un deuxième compte bancaire en cas de fermeture cyber, ont dit les Britanniques</p>
+            <span class="english-block">Open second bank account in case of cyber shutdown, Britons told</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Des dizaines de milliers de réfrigérateurs britanniques sécurisés par des pirates dans une opération secrète à l'échelle nationale</p>
+            <span class="english-block">Tens of thousands of UK fridges secured from hackers in secret nationwide operation</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

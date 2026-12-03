@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Got the winter itch? Here's why - and how to treat it</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">health</div>
+        <h1>Got the winter itch? Here's why - and how to treat it</h1>
+        <div class="meta-info">
+            <span>📅 Thu, 03 Dec 2026 00:57:45 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cv5y12pelzkro?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Experts explain why it's common for skin to feel itchy and dry in the winter and what you can do to ease the symptoms.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">La démangeaison hivernale, nom médical de "pruritus hiemalis", peut toucher n'importe qui.</p>
+            <span class="english-block">The winter itch - medical name "pruritus hiemalis" - can affect anyone</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Si votre peau est sèche, serrée et démangeante en hiver, vous pourriez souffrir d'une maladie commune appelée démangeaisons hivernales.</p>
+            <span class="english-block">If your skin feels dry, tight and itchy in the winter you could be suffering from a common ailment known as winter itch.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Son nom médical est "pruritus hiemalis" et il peut affecter n'importe qui, explique le médecin résident de BBC Morning Live, Xand van Tulleken.</p>
+            <span class="english-block">Its medical name is "pruritus hiemalis" and it can affect anyone, BBC Morning Live's resident doctor Xand van Tulleken explains.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">"La démangeaison est un symptôme très sous-estimé - et assez stigmatisé - mais c'est terrible pour les personnes qui ont des conditions qui les font démangeaison", dit- il.</p>
+            <span class="english-block">"Itch is a very underrated symptom - and quite a socially stigmatised one - but it's terrible for people who have conditions that make them itch," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Le Dr Xand et le Dr Carsten Flohr, porte-parole de l'Association britannique des dermatologues, expliquent pourquoi nous avons des démangeaisons en hiver et comment les traiter.</p>
+            <span class="english-block">Dr Xand and Dr Carsten Flohr, spokesperson for British Association of Dermatologists, explain why we itch in the winter and how to treat it.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">C'est quoi la démangeaison hivernale ?</p>
+            <span class="english-block">What is the winter itch?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Le Dr Flohr explique que les démangeaisons et la sécheresse en hiver sont dues à plusieurs changements environnementaux qui peuvent avoir un impact "signifiant" sur la peau.</p>
+            <span class="english-block">Dr Flohr explains winter itch and dryness are down to several environmental changes that can have a "significant" impact on the skin.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">L'air extérieur contient moins d'humidité en hiver, et en combinaison avec le vent et une faible humidité, l'humidité peut être retirée de la peau, la laissant sèche, serrée et parfois éclaboussée, dit-il.</p>
+            <span class="english-block">Outdoor air contains less moisture in winter, and combined with wind and low humidity, moisture can be drawn away from the skin leaving it dry, tight and sometimes flaky, he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Passer plus de temps à l'intérieur et utiliser un chauffage central peut également avoir un effet, car cela réduit l'humidité et crée un "environnement qui encourage une perte d'humidité supplémentaire".</p>
+            <span class="english-block">Spending more time indoors and using central heating can also have an effect, as it reduces humidity and creates an "environment that encourages further moisture loss".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Des douches plus longues et plus chaudes et des vêtements plus couverts peuvent également provoquer une irritation, explique le Dr Flohr, professeur de dermatologie au King's College de Londres et à l'hôpital Guy's et St Thomas.</p>
+            <span class="english-block">Having longer and hotter showers and wearing more layers of clothing can also add to irritation, says Dr Flohr, professor of dermatology at King's College London and Guy's and St Thomas' hospital.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">"C'est vraiment la combinaison du froid, de l'humidité, du chauffage intérieur et des changements dans nos habitudes quotidiennes qui rend l'hiver particulièrement difficile pour la peau".</p>
+            <span class="english-block">"It's really the combination of the cold weather, then the humidity, indoor heating and changes in our daily habits that makes winter particularly challenging for the skin."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Alors, comment le traiter le mieux ?</p>
+            <span class="english-block">So, how best to treat it?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Le Dr Flohr recommande de rechercher des crèmes contenant des ingrédients tels que la glycérine, l' acide hyaluronique et l' urée, qui attirent et retiennent l' eau à l'intérieur de la peau.</p>
+            <span class="english-block">Dr Flohr recommends looking for creams which contain ingredients such as glycerine, hyaluronic acid and urea, which attract and hold water within the skin.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Les hydratants contenant des céramides peuvent aider à adoucir la peau, tandis que des ingrédients comme le pétrolat et l'huile minérale peuvent aider à créer une barrière protectrice qui réduit la perte d'eau, dit-il.</p>
+            <span class="english-block">Moisturisers that contain ceramides can help soften the skin, while ingredients like petrolatum and mineral oil can help create a protective barrier that reduces water loss, he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Il conseille d'éviter les crèmes contenant des parfums, des exfoliants et des huiles essentielles qui peuvent provoquer "une irritation supplémentaire".</p>
+            <span class="english-block">He advises avoiding creams containing fragrance, exfoliants and essential oils which can cause "added irritation".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Les longs bains et les douches chaudes peuvent " éliminer certaines des huiles naturelles qui protègent la peau ", dit le docteur Flohr, qui suggère de les conserver pendant environ 5 à 10 minutes et au frais.</p>
+            <span class="english-block">Long, hot baths and showers can "strip away some of the natural oils that help protect the skin", says Dr Flohr who suggests keeping them to around 5 to 10 minutes and lukewarm.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Il conseille également d'éviter l'utilisation "excessive" de savons, de barres à bulles et de produits de bain parfumés, en optant plutôt pour des lavages émolliants.</p>
+            <span class="english-block">He also advises avoiding "excessive" use of soaps, bubble bars and fragrant bath products, opting for emollient washes instead.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Il dit ensuite que la peau de la peau se séche avec une serviette douce au lieu de se frotter et d'appliquer immédiatement de l'humidité pour la retenir.</p>
+            <span class="english-block">Afterwards, pat skin dry with a soft towel instead of rubbing and applying moisturiser straight away to lock in the moisture, he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Alors que nous voudrions peut-être nous accrocher à des jumpers chauds et des cardigans certains tissus peuvent augmenter l'irritation de la peau.</p>
+            <span class="english-block">While we may want to snuggle up in warm jumpers and cardigans some fabrics can increase skin irritation.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">"La laine est excellente pour nous garder au chaud, mais les fibres sont très grossières et peuvent provoquer des frictions sur la peau, des déclenchements, des irritations et des démangeaisons", explique le Dr Flohr.</p>
+            <span class="english-block">"Wool is excellent at keeping us warm but the fibres are very coarse and they can create friction against the skin, triggering, irritation, and itching," says Dr Flohr.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">"Les tissus synthétiques peuvent aussi causer des problèmes à certaines personnes, surtout s'ils retiennent la chaleur et la sueur sur la peau".</p>
+            <span class="english-block">"Synthetic fabrics can also cause problems for some people, particularly if they trap heat and sweat against the skin."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Il recommande de porter des vêtements de couleur douce et respirables, comme le coton ou la soie, ou de choisir une couche de coton ou de soie sous des jumpers en laine.</p>
+            <span class="english-block">He recommends soft breathable fabric such as cotton or silk, and choosing loose-fitting clothing or opting for a cotton or silk layer underneath woolly jumpers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Il peut être difficile de résister à des rayures de peau démangeante, mais le Dr Flohr dit que ce " soulagement temporaire " crée un " cycle vicieux ".</p>
+            <span class="english-block">It can be hard to resist scratching itchy skin - but Dr Flohr says this "temporary relief" creates a "vicious cycle".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">"Le grattage augmente l'inflammation et peut aggraver la démangeaison, car cela déclenche la libération de certains produits chimiques qui provoquent des démangeaisons dans la peau".</p>
+            <span class="english-block">"Scratching increases inflammation and can make the itch worse because that triggers release of certain chemicals that cause itching in the skin."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Il recommande de tapoter doucement la zone touchée et d'appliquer une flannelle légèrement humide ou une compresse pendant quelques minutes.</p>
+            <span class="english-block">He recommends gently patting the affected area, and applying a slightly wet flannel or compress for a few minutes.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Il conseille de garder votre chambre relativement fraîche, de réappliquer de l'humidificateur avant de dormir et de garder les ongles courts et lisse pour minimiser les dommages à la peau.</p>
+            <span class="english-block">He advises keeping your bedroom relatively cool, reapplying moisturiser before sleeping, and keeping fingernails short and smooth to minimise skin damage.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">La démangeaison hivernale peut également être causée par une maladie sous-jacente telle que l'eczéma, explique le Dr Xand van Tulleken à Morning Live.</p>
+            <span class="english-block">Winter itchiness can also be caused by an underlying health condition such as eczema, Dr Xand van Tulleken tells Morning Live.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"L'eczéma est très courant au Royaume-Uni: il touche 10 à 20% des enfants et 2 à 10% des adultes", dit- il.</p>
+            <span class="english-block">"Eczema is very common in the UK - [affecting] 10 to 20% of children and 2% to 10% of adults," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Toute personne atteinte d'eczéma et d'une peau enflammée et démangeante sévère devrait consulter son médecin généraliste qui pourra décider du traitement approprié, des doses de crèmes stéroïdes et de leur application, dit-il.</p>
+            <span class="english-block">Anyone with eczema and severe inflamed and itchy skin should see their GP who can decide on appropriate treatment, doses of steroid creams and application, he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Si votre peau commence à développer des ruches, qui sont élevées, des démangeaisons démangeaisantes, qui peuvent paraître rouges ou roses sur une peau plus claire, cela peut indiquer une condition appelée urticarie froide, dit- il.</p>
+            <span class="english-block">If your skin starts to develop hives, which are raised, itchy welts, which may look red or pink on lighter skin, it may be indicative of a condition called cold urticaria, he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">L'urticarie froide est "une réaction de cause inconnue" qui déclenche la libération d'histamine qui peut apparaître sous forme de verrues sur la peau.</p>
+            <span class="english-block">Cold urticaria is "a reaction of unknown cause" that triggers the release of histamine which can show up as welts on the skin.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Il peut être associé à des " problèmes de santé sous-jacents graves " et toute personne présentant des symptômes doit contacter son médecin.</p>
+            <span class="english-block">It can be associated with "severe underlying health problems" and anyone with symptoms should contact their GP.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Le Dr Flohr ajoute que la démangeaison persistante seule " n'est pas toujours causée par une maladie de la peau ".</p>
+            <span class="english-block">Dr Flohr adds that persistent itching alone "isn't always caused by a skin condition".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">"Il arrive que ce soit un problème médical sous-jacent, comme un foie, un rein, une maladie thyroïdienne ou une carence en fer grave, donc si quelqu'un fait partie de ce groupe, il devrait consulter un médecin".</p>
+            <span class="english-block">"Occasionally it can be associated with an underlying medical problem, including liver, kidney, thyroid disease, or severe iron deficiency,  so if someone is in that group, they should seek medical advice."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Pourquoi les conneries sur les collations volées sont une partie importante de l'enfance</p>
+            <span class="english-block">Why fibbing about stolen snacks is an important part of childhood</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">"Les amis étaient sceptiques mais ça marche pour nous": Comment s'entendre avec les anciens et les nouveaux partenaires de votre ex</p>
+            <span class="english-block">'Friends were sceptical but it works for us': How to get along with your ex's previous and new partners</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

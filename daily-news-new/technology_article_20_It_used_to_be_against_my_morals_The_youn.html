@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>'It used to be against my morals': The young defence entrepreneurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">technology</div>
+        <h1>'It used to be against my morals': The young defence entrepreneurs</h1>
+        <div class="meta-info">
+            <span>📅 Thu, 03 Dec 2026 00:08:05 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c6wy070x0j8do?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: The war in Ukraine has sparked a global growth in young people forming defence sector start-ups.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Les trois fondateurs de Steggo espèrent fournir leur technologie aux forces armées ukrainiennes.</p>
+            <span class="english-block">The three Steggo founders hope to supply their tech to the Ukrainian armed forces</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les diplômés britanniques récemment diplômés Theo, Ben et Ethan ne se sont pas rencontrés avant cet été. Ils dirigent maintenant une entreprise de technologie de défense qui vise à fournir des renseignements sur le champ de bataille aux forces armées ukrainiennes.</p>
+            <span class="english-block">Recent UK graduates Theo, Ben and Ethan hadn't met before this summer. They now run a defence technology firm that is aiming to provide battlefield intelligence for Ukraine's armed forces.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Ils font partie d'une cohorte croissante de jeunes entrepreneurs axés sur la technologie qui sont entrés dans le secteur de la défense.</p>
+            <span class="english-block">They are part of a growing cohort of young, tech-focused entrepreneurs who have entered the defence sector.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Comme beaucoup de partenariats technologiques, les trois hommes se sont rencontrés lors d'un hackathon  un événement où les inventeurs technologiques se réunissent et visent à construire quelque chose de nouveau.</p>
+            <span class="english-block">Like many tech partnerships, the three men met at a hackathon – an event where tech inventors come together and aim to build something new.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Ils travaillent maintenant sur une entreprise et un produit appelés Steggo, qui recueille des renseignements à partir de chatts radio afin de construire une image des mouvements et des prochains mouvements possibles sur le champ de bataille.</p>
+            <span class="english-block">They are now working on a company and product called Steggo, which gathers intelligence from radio chatter in order to build a picture of movements and possible next moves on the battlefield.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">"Je savais que je voulais créer une entreprise, c'est pourquoi j'ai commencé à me lancer dans tous les hackathons", explique Theo Bailey, qui a obtenu un master en entrepreneuriat à l'University College de Londres.</p>
+            <span class="english-block">"I knew that I wanted to start a company - that's why I started competing in all the hackathons," says Theo Bailey, who has a masters in entrepreneurship from University College London.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Il explique qu'il n'aurait pas envisagé d'entrer dans le secteur de la défense pour des raisons éthiques, mais que le conflit en Ukraine a contribué à changer son opinion.</p>
+            <span class="english-block">He explains that in the past he would not have considered going into the defence sector on ethical grounds. But the conflict in Ukraine helped to change his opinion.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">"La défense était la chose la plus éloignée possible de ce que je voulais faire auparavant, ajoute Theo. " Je veux dire, j'aurais pensé que cela était probablement contraire à ma morale, d'être impliqué dans la guerre et la défense.</p>
+            <span class="english-block">"Defence was the furthest possible thing from what I wanted to do previously," adds Theo. "I mean, I would have felt before that was probably against my morals, being involved in war and defence.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">"Mais je pense que maintenant que je suis dans le jeu, cela vous donne l'occasion de vous impliquer dans les affaires mondiales, de les comprendre et d'essayer de les influencer d'une manière que vous ne recevrez pas si vous créiez simplement une application de rencontres".</p>
+            <span class="english-block">"But I think that now that I'm in it, it gives you an opportunity to be involved in world affairs. And to understand them, and to try and influence them in a way that you wouldn't get if you were just making a dating app."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Les trois hommes se sont réunis au European Defence Tech Hackathon  Londres, qui s'est tenu sur trois jours en juin.</p>
+            <span class="english-block">The three men joined together at the European Defence Tech Hackathon – London, which was held over three days in June. It focused on finding solutions for Ukrainian soldiers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">"Nous avons séjourné [à Londres pour l'événement], nous avons dormi sur les canapés", dit Ethan Rozee, diplômé de Nottingham cette année avec un diplôme en aérospatiale.</p>
+            <span class="english-block">"We stayed over [in London for the event], we slept on the sofas," says Ethan Rozee, who graduated from Nottingham this year with an aerospace degree.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Alors que Theo et Ben Bajpai avaient été présentés pour la première fois deux semaines plus tôt lors d'un hackathon différent, le European Defence Tech Hackathon était la première fois qu'ils avaient rencontré Ethan.</p>
+            <span class="english-block">While Theo and Ben Bajpai had been introduced for the first time two weeks before at a different hackathon, European Defence Tech Hackathon was the first time they had met Ethan. The three decided to work together after spotting each other's profiles online.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Ils ont remporté le premier prix avec une idée qui s'est depuis transformée en Steggo.</p>
+            <span class="english-block">They won the first prize with an idea that has since developed into Steggo.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">La guerre en Ukraine a conduit à une augmentation des dépenses de défense en Occident</p>
+            <span class="english-block">The war in Ukraine has led to a growth in defence spending in the West</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Dans le cadre de leurs recherches ultérieures, le trio s'est aventuré en Ukraine pour rencontrer les troupes ukrainiennes. " Ils nous ont dit 'cool, quand pourrions- nous l'avoir?' ", dit Theo.</p>
+            <span class="english-block">As part of their subsequent research, the trio ventured to Ukraine to meet with Ukrainian troops. "They told us 'cool, when we can have it?'," says Theo.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Les trois hommes disent que ce qui leur a rendu l'entrée dans le secteur de la défense plus facile, c'est que leur produit peut sauver des vies plutôt que de les tuer.</p>
+            <span class="english-block">The three men say that what had made entering the defence sector easier for them is that their product may save lives rather than taking them.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">" Nous sommes dans l'espace du renseignement, pas des menaces actives, nous ne menaçons personne, dit Ethan, nous nous sentons très à l'aise à expliquer ce que nous faisons parce que nous pensons que nous faisons la bonne chose. "</p>
+            <span class="english-block">"We're in the space of intelligence, not active threats. We aren't threatening anyone," says Ethan. "We feel very comfortable in explaining what we're doing because we think we're doing the right thing."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Steggo a maintenant obtenu 210 000 £ d'investissements en première phase, alors qu'elle continue de développer son système de vente commerciale.</p>
+            <span class="english-block">Steggo has now secured £210,000 in early-stage investment, as it continues to develop its system for commercial sale.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Il recueille des informations provenant de communications radio qui peuvent être représentées sous forme de cartes, de rapports ou d'alertes selon ce qui est nécessaire.</p>
+            <span class="english-block">It gathers information from radio communications that can be represented as maps, reports or alerts depending on what is needed. The name comes from Stegosaurus, an armoured dinosaur with a defensive posture.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Ben, diplômé en économie à l'université de Durham, explique qu'il peut écouter plusieurs chaînes de radio en même temps.</p>
+            <span class="english-block">Ben, who has an economics degree from Durham University, explains that it can listen to multiple radio channels at the same time.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Les trois hommes espèrent également vendre le produit aux forces de police. " Nous livrons aux commandants cette image opérationnelle en direct de ce qui se passe plus rapidement et avec moins d'informations perdues ", dit Theo.</p>
+            <span class="english-block">The three men also hope to sell the product to police forces. "We are delivering commanders this live operational picture of what's going on faster and with less information lost," says Theo.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Leur projet arrive alors que les pays du monde entier continuent d'augmenter leurs budgets de défense.L'Allemagne est le leader de l'Europe occidentale en termes de dépenses.</p>
+            <span class="english-block">Their venture arrives as countries around the world are continuing to increase their defence budgets. Leading the pack in western Europe in terms of the amount spent is Germany. It is on track to hit €125bn ($136bn; £104bn) this year, up from €99bn in 2025, according to Nato estimates. , external</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Le Royaume-Uni est suivi de 81 milliards de livres sterling en 2026, soit une augmentation par rapport à 75,5 milliards de livres sterling l'an dernier, également selon les chiffres de l'OTAN.</p>
+            <span class="english-block">It is followed by the UK on £81bn in 2026, an increase from £75.5bn last year, also according to Nato figures. Leading the way is the US, which spent $976bn in 2025 and $1tn in 2026.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">L'augmentation des dépenses a déclenché une frénésie des start-ups de technologie de défense, qui ont recueilli un record de 49,1 milliards de dollars de financement de capital-risque mondial en 2025, soit presque le double des 27,2 milliards de dollars recueillis en 2024, selon des données, externes compilées par le groupe de recherche PitchBook.</p>
+            <span class="english-block">The increased spending has set off a frenzy of defence technology start-ups, which raised a record $49.1bn in global venture capital funding during 2025, nearly doubling the $27.2bn raised in 2024, says data, external compiled by research group PitchBook.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Un autre jeune entrepreneur qui a assisté au hackathon de Londres était Justus Rischke, un allemand qui a fondé Soron Systems, une société basée à Dresde dont le logiciel permet aux drones de naviguer sur des champs de bataille où le GPS est bloqué.</p>
+            <span class="english-block">Another young entrepreneur who was at the hackathon in London was German Justus Rischke. He has set up Soron Systems, a Dresden-based company whose software allows drones to navigate through battlefields where GPS has been jammed.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Avant de créer sa propre entreprise, il travaillait pour une start-up de technologie médicale. "Nous devons avoir des solutions pour un avenir que nous ne voulons peut-être pas", explique Justus.</p>
+            <span class="english-block">Before he founded his own business, he was working for a medical technology start-up. Explaining the switch to the defence sector, Justus says: "We need to have some solutions for a future which maybe we don't want."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Justus Rischke dit que les pays doivent augmenter leurs dépenses de défense pour être prêts</p>
+            <span class="english-block">Justus Rischke says that countries need to boost their defence spending to be prepared</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Eugenie Wirz de Bifrost Defence, un investisseur danois dans les petites entreprises, dit que les jeunes entrepreneurs offrent la vitesse et la capacité de se demander pourquoi les choses se font comme elles le sont.</p>
+            <span class="english-block">Eugenie Wirz of Bifrost Defence, a Danish investor in small firms, says younger entrepreneurs offer speed and an ability to question why things are being done the way they are.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">" Ce qui compte, c'est de leur confier une véritable responsabilité dès le début, et non pas d'attendre des années avant que leur travail ne compte ", dit- elle. " Plus tôt les jeunes bâtisseurs verront leur travail avoir un impact, plus ils continueront à construire dans ce secteur. "</p>
+            <span class="english-block">"What matters is trusting them with real responsibility from the start – not years of waiting before their work counts," she says. "The sooner young builders see their work having an impact, the more of them will keep building in this sector."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Le gouvernement britannique a annoncé en septembre un accord extérieur avec des entreprises telles que le géant de la défense BAE Systems, le constructeur naval Babcock, le fabricant de missiles MBDA et la société de moteurs Rolls-Royce pour fournir une expérience de travail et un emploi à 40 000 jeunes au Royaume-Uni chaque année d'ici 2030, ce qui devrait passer à 50 000 d'ici 2035.</p>
+            <span class="english-block">It comes as young adults are also being offered more opportunities to join the largest defence companies. Back in September the UK government announced an agreement, external with companies such as defence giant BAE Systems, shipbuilder Babcock, missile-maker MBDA and engine firm Rolls-Royce for work experience and jobs for 40,000 young people across the UK every year by 2030, rising to 50,000 by 2035.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Le gouvernement britannique l'a décrit comme "le plus grand accord jamais conclu entre le gouvernement et les entreprises pour étendre les voies vers le travail, l'apprentissage et la formation des jeunes en défense".</p>
+            <span class="english-block">The UK government described it as "the biggest ever agreement between government and business to expand routes into work, apprenticeships and training for young people in defence".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Mais plus tôt cette année, John Howie, qui était un haut dirigeant de Babcock, a averti les députés britanniques que les efforts visant à recruter des jeunes pourraient être entravés par une perception idéologique que la défense est "mauvaise et contraire à l'éthique", en particulier dans les zones éloignées des villes et des grandes entreprises de défense.</p>
+            <span class="english-block">But earlier this year, John Howie, who was a senior executive at Babcock, warned UK MPs that efforts to recruit young people may be hampered by an ideological perception that defence is "bad and unethical", especially in areas away from towns and cities with big defence employers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Il a déclaré au Comité des affaires écossaises: "Il ne fait aucun doute que la défense a un problème de perception. Une partie de cela commence dans les écoles. Je pense que parfois, idéologiquement, nous enseignons aux gens que la défense est mauvaise et contraire à l'éthique, alors essayer de recruter des gens dans la défense, loin de ces centres d'emploi, apporte ses propres défis".</p>
+            <span class="english-block">He told the Scottish Affairs Committee: "There is no doubt that defence has a perception problem. Some of that starts in schools. I think sometimes, ideologically, we teach people that defence is bad and unethical, so trying to recruit people into defence, away from those employment centres, brings with it its own challenges."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">La guerre en Ukraine a vu une grande augmentation du développement de la technologie militaire, en particulier des drones.</p>
+            <span class="english-block">The war in Ukraine has seen a big increase in the development of military tech, especially drones</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Paul Oxley, directeur général des compétences de l'organisme britannique de commerce de la défense ADS, dit que le secteur a beaucoup à offrir, en particulier pour ceux qui veulent des emplois bien rémunérés en dehors de Londres. "Le secteur de la défense offre un potentiel de carrière immense et qui change la vie des jeunes partout, dans une vaste gamme d'expériences et d'excitations".</p>
+            <span class="english-block">Paul Oxley, skills director general at UK defence trade body ADS, says the sector has a lot to offer, especially for those wanting well-paid jobs outside London. "The defence sector offers huge, life-changing career potential for young people everywhere, across a vast and exciting range of skill sets."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Le secteur de la défense du Royaume-Uni compte actuellement 11 400 apprentis, un chiffre qui a au moins doublé au cours des cinq dernières années, selon un sondage de l'ADS.</p>
+            <span class="english-block">The UK's defence sector is currently home to 11,400 apprentices, a figure that has at least doubled in the past five years, according to an ADS survey.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">De retour à Steggo, Ben dit que le fait et le rythme passionnant des hackathons de défense, et leur concentration sur les résultats du monde réel, ont amené beaucoup de nouvelles personnes dans le secteur.</p>
+            <span class="english-block">Back at Steggo, Ben says that the fact and exciting pace of defence hackathons, and their focus on real-world results, has brought plenty of new people into the sector.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">" Cet été à Londres, l'énergie était comme autre chose... les gens font des choses ici, dit-il. " Donc, oui, je suis optimiste. "</p>
+            <span class="english-block">"This summer in London, the energy was like something else… people are actually making stuff here," he says. "So, yeah. I'm optimistic."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Comment la société de chips de jeu Nvidia est devenue un géant de l'IA d'une valeur de trillions de dollars dans les graphiques</p>
+            <span class="english-block">How gaming chip maker Nvidia became an AI giant worth trillions – in charts</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">Guitar wars - la bataille transatlantique sur le Stratocaster</p>
+            <span class="english-block">Guitar wars - the transatlantic battle over the Stratocaster</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">San Francisco connaît un boom de l'IA, mais les craintes d'un crash augmentent.</p>
+            <span class="english-block">San Francisco is enjoying an AI boom, but worries about a crash are growing</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
