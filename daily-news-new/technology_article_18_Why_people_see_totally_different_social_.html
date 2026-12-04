@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why people see totally different social media comments</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">technology</div>
+        <h1>Why people see totally different social media comments</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 04 Dec 2026 00:14:54 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cwn70dlxn31vo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Why do Facebook and Instagram show different comments to different people and does it matter?
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Giulia de Oliveira Camargo travaille avec les médias sociaux depuis une décennie</p>
+            <span class="english-block">Giulia de Oliveira Camargo has been working with social media for a decade</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Giulia de Oliveira Camargo regardait une vidéo sur Instagram d'une transsexuelle qui parlait de la difficulté d'être transsexuelle, quand elle a remarqué que les commentaires qu'elle voyait ci-dessous étaient très différents de ceux de son partenaire.</p>
+            <span class="english-block">Giulia de Oliveira Camargo was watching a video on Instagram of a transwoman talking about how difficult it is to be transexual, when she noticed that the comments she saw underneath were very different to the ones on her partner's account.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">"Il faisait défiler [sur Instagram] et envoyait le rouleau", explique le consultant des médias sociaux qui vit à Barcelone.</p>
+            <span class="english-block">"He was scrolling [on Instagram] and sent the reel over," explains the social media consultant who lives in Barcelona.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">"Quand j'ai regardé, j'ai vu que les gens étaient sympathiques et gentils alors que la section des commentaires pour lui était composée d'hommes qui détestaient le fait que les transgenres existent.</p>
+            <span class="english-block">"When I looked, I saw that people were being supportive and nice whereas the comment section for him were men hating on the fact trans people exist. It wasn't what I saw. I thought that is crazy."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Camargo dit qu'elle travaille dans les médias sociaux depuis 10 ans mais jusqu'à il y a plusieurs mois, elle n'était pas au courant du potentiel de commentaires remarquablement différents que les utilisateurs pouvaient voir.</p>
+            <span class="english-block">Camargo says she has been working in social media for 10 years but up until several months ago wasn't aware of the potential strikingly different set of comments that users could see.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">"Je savais que les commentaires sont classés pour vous et que les utilisateurs voient certaines personnes plus haut dans vos commentaires, par exemple si vous les suivez, mais ce qui m'a choqué, c'est la disparité.</p>
+            <span class="english-block">"I was aware that comments are ranked for you and that users see certain people higher up in your comments, for example if you follow them, but what shocked me was the discrepancy – I didn't expect the tone to be different. It shows completely different realities."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Sur certaines plateformes de médias sociaux comme Instagram et Facebook, les utilisateurs peuvent se faire voir différents commentaires  souvent en fonction de ce que le site pense être pertinent pour cette personne.</p>
+            <span class="english-block">Across some social media platforms such as Instagram and Facebook, users can be shown different comments to each other – often depending on what the site thinks is relevant to that person.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Il dit que des plateformes telles qu'Instagram, X, YouTube et Facebook classent les commentaires.</p>
+            <span class="english-block">He says platforms such as Instagram, X, YouTube, and Facebook rank comments.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">" Les systèmes exacts diffèrent, mais le principe plus large est assez commun. Nous sommes tous habitués à l'idée que nos flux sont personnalisés, mais ce que les gens ne réalisent probablement pas, c'est que la conversation sous le message peut également être personnalisée.</p>
+            <span class="english-block">"The exact systems differ, but the broader principle is pretty common. We've all got used to the idea that our feeds are personalised, but what people probably don't realise is that the conversation underneath the post can be personalised too. So, a comments section can look like a neutral snapshot of public opinion when actually the platform may be deciding which parts of that opinion you see first."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Un porte-parole de Meta, qui possède Instagram et Facebook, a déclaré à la BBC: " Le système d'IA d'Instagram et Facebook montre les commentaires sur les messages dans un ordre de pertinence pour vous, prédisant ce qui vous intéressera le plus.</p>
+            <span class="english-block">A spokesperson for Meta, which owns Instagram and Facebook, told the BBC: "Instagram and Facebook's AI system shows comments on posts in an order of relevance to you, predicting what you're most likely to be interested in.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">" Ces prédictions sont basées sur une variété de facteurs, y compris la pertinence générale et la popularité des commentaires, ainsi que vos activités récentes sur Instagram et Facebook.</p>
+            <span class="english-block">"These predictions are based on a variety of factors, including the general relevance and popularity of comments, as well as your recent activities on Instagram and Facebook. People also have options to control or customise what they see."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Un lien Meta envoyé avec plus d'informations explique que les utilisateurs peuvent contrôler les commentaires en tapant sur "plus récent", filtrer les commentaires et ne voir que ceux des abonnés, et peuvent filtrer pour voir les commentaires des utilisateurs Meta Verified en premier.</p>
+            <span class="english-block">A link Meta sent over with more information explains that users can control comments by tapping "most recent", filter out comments and only see those from subscribers, and can filter to see comments from Meta Verified users first.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Cependant, il semble impossible que tout le monde voie le même ensemble de commentaires.</p>
+            <span class="english-block">However, there appears to be no possible way for everyone to see the same set of comments.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Nika Kotláriková dit que les entreprises de médias sociaux veulent que vous vous engagiez et commentez</p>
+            <span class="english-block">Nika Kotláriková says social media firms want you to engage and comment</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Nika Kotláriková, spécialiste du marketing spécialisée dans les médias sociaux, a déclaré qu'elle avait remarqué des différences flagrantes dans les sections de commentaires Instagram il y a environ quatre mois.</p>
+            <span class="english-block">Nika Kotláriková, a marketer who specialises in social media, said she noticed stark differences in Instagram comments sections about four months ago.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Pour confirmer ses soupçons, elle a expérimenté avec ses propres comptes.</p>
+            <span class="english-block">To confirm her suspicions, she experimented with her own accounts.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">"Quand j'ouvrais un article à partir de deux comptes différents, je voyais des commentaires différents", dit Kotláriková, qui vit en Slovaquie.</p>
+            <span class="english-block">"When I opened one particular post from two different accounts I could see different comments," say Kotláriková, who lives in Slovakia.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">"Quand j'ai commencé à aimer certains articles sur la politique sur un compte, les commentaires ci-dessus ont soutenu ma vision".</p>
+            <span class="english-block">"When I started liking particular posts about politics on one account, the comments on top were ones that supported my vision."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Dans un autre article, elle a commencé à aimer les articles qui étaient le point de vue totalement opposé.</p>
+            <span class="english-block">On another account she started liking posts that were the total opposite view.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Comme prévu, les types de messages sur chaque compte ont changé.</p>
+            <span class="english-block">As expected, the types of posts on each account changed. But also the comments on the same posts were ranked differently.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">"Les messages ont les mêmes commentaires, mais ils sont montrés dans un ordre différent", dit- elle.</p>
+            <span class="english-block">"The posts have the same comments, but they are shown in a different order," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Kotláriková dit comprendre pourquoi les plateformes de médias sociaux présentent des commentaires différents à différents utilisateurs.</p>
+            <span class="english-block">Kotláriková says she understands why social media platforms are showcasing different comments to different users.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">"Je suis spécialiste du marketing, je comprends que les sociétés de médias sociaux veulent que nous passions plus de temps [sur les plateformes]".</p>
+            <span class="english-block">"I am a marketer, I understand social media companies want us to spend more time [on the platforms]."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Elle a dit qu'elle croyait que les médias sociaux pouvaient vous servir deux types de commentaires, ceux qui apparaissent en haut qui peuvent être l'opinion que vous soutenez, ce qui vous fait commenter plus probablement, ou ils peuvent vous servir des commentaires qui peuvent vous mettre en colère et vous donner le côté opposé, ce qui vous fait commenter et discuter avec les gens.</p>
+            <span class="english-block">She said she believes social media can serve you two types of comments, those that appear at top that can be the opinion you support so more likely to make you comment, or they can serve you comments that can make you angry and give you the opposite side, which makes you comment and argue with people.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">"C'est ce qu'ils veulent  ils veulent que vous vous engagiez dans les commentaires car de cette façon, vous passerez plus de temps sur les médias sociaux afin que cela aide les statistiques pour leurs annonceurs".</p>
+            <span class="english-block">"That is what they want – they want to make you engage in commenting as this way you will spend more time on social media so it helps statistics for their advertisers."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Pour les entreprises sur les plateformes Meta, la situation est différente: la plupart des entreprises utilisent une sorte d'outil de gestion des médias sociaux qui regroupe tous les commentaires, généralement dans l'ordre chronologique.</p>
+            <span class="english-block">For businesses on Meta platforms the situation is different. Most firms will use some kind of social media management tool, which will pull together all the comments, usually in time order.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Il est difficile de savoir quand Instagram a commencé à classer ou à personnaliser la section des commentaires, mais Navarra dit qu'il y a eu un déménagement loin des commentaires chronologiques depuis un certain temps.</p>
+            <span class="english-block">It's hard to know when Instagram started ranking or personalising comment section but Navarra says there has been a move away from chronological comments for some time.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"Ce qui a changé, c'est la quantité de l'expérience dans son ensemble qui est maintenant classée", dit Navarra, qui ajoute que la section des commentaires n'est plus seulement une liste de ce que les gens ont dit.</p>
+            <span class="english-block">"What's changed is how much of the whole experience is now being ranked," says Navarra, who adds that the comments section is no longer just a list of what people said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">"C'est aussi une prédiction de ce que la plateforme pense que vous voudrez entendre. Et cela peut vraiment changer le ton de l'article selon qui le regarde".</p>
+            <span class="english-block">"It's also a prediction about what the platform thinks you'll want to hear. And that can really change the tone of the post depending on who's looking at it."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Noah Hallett, un consultant travaillant avec des start-ups, dit qu'il a commencé à remarquer différents commentaires sous les messages Instagram à son partenaire il y a environ six mois.</p>
+            <span class="english-block">Noah Hallett, a consultant working with start-ups, says he started noticing different comments under Instagram posts to his partner about six months ago.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">"Si un article comporte une tonne de commentaires, je vois principalement des hommes et ma femme principalement des femmes", explique Hallett, qui vit à Lisbonne (Portugal).</p>
+            <span class="english-block">"If a post has a tonne of comments, I would see mainly male comments and my wife mainly comments from females," says Hallett, who lives in Lisbon, Portugal.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Il dit qu'ils remarquent les différences, notamment "dans les postes politiques et les questions sociales et les droits des femmes, par exemple, contenu qui aurait des commentaires polarisants".</p>
+            <span class="english-block">He says they notice the differences especially "across political posts and social issues and women's rights, for instance, content which would have polarising comments".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">"Il était une fois que je pensais que c'était simplement à cause de l'algorithme et de donner aux utilisateurs le meilleur contenu possible, mais ces derniers temps ma confiance [en les plateformes de médias sociaux] a beaucoup diminué... chaque fois que je vois la différence, je dois supposer que c'est une intention négative, qu'elle soit motivée socialement ou politiquement".</p>
+            <span class="english-block">"Once upon a time I would have just thought it was down to the algorithm and just giving users the best possible content, but over recent times my trust [in social media platforms] has gone down a lot… whenever I see the difference, I have to assume it's a negative intent, whether socially or politically motivated."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Est-ce important que les gens aient des commentaires différents?</p>
+            <span class="english-block">Does it matter that people are being shown different comments?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">"Les commentaires sont une preuve sociale, dit Navarra, et les gens les examinent pour juger si quelque chose est populaire, controversé, crédible, offensant, drôle, quoi qu'il en soit".</p>
+            <span class="english-block">"Because comments are a form of social proof," says Navarra. "People look at them to judge whether something is popular, controversial, credible, offensive, funny, whatever."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Il dit que deux personnes peuvent voir le même message et partir avec un sens complètement différent de ce que "tout le monde" pense.</p>
+            <span class="english-block">He says that two people can see the same post and walk away with a completely different sense of what "everyone else" thinks.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">"Cela devient beaucoup plus important autour de la politique, des nouvelles, des questions controversées, des marques ou des personnalités publiques", dit-il.</p>
+            <span class="english-block">"That becomes much more significant around politics, news, controversial issues, brands or public figures," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Pendant ce temps, Hilda Burke, psychothérapeute et auteure du livre de travail sur la dépendance au téléphone, dit d'une part que cela semble sinistre et manipulateur, mais demande si c'est une extension de ce que nous recevons déjà en termes de contenu.</p>
+            <span class="english-block">Meanwhile, Hilda Burke, a psychotherapist and author of The Phone Addiction Workbook, says on one hand it feels sinister and manipulative but asks if it's an extension of what we're already getting served up in terms of content.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">"Les commentaires que nous recevons sont également biaisés en termes de ce qu'ils savent de nous en fonction de notre comportement passé", dit Burke.</p>
+            <span class="english-block">"The comments we're being shown are likewise being skewed in terms of what they know about us based on past behaviour," says Burke.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">Elle a dit qu'il serait plus transparent si les entreprises étiquetaient la section des commentaires en précisant clairement qu'elles étaient organisées pour l'individu.</p>
+            <span class="english-block">She said it would be more transparent if the companies labelled the comments section making it clear they were being curated for the individual.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">Navarra s'inquiète de l'impact. " La plateforme ne change pas nécessairement ce que les gens disent, dit- il. " Elle influence les voix que l'on entend le plus fort. "</p>
+            <span class="english-block">Navarra voices concern about the impact. "The platform isn't necessarily changing what people said," he says. "It's influencing which voices you hear the loudest."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Quelle quantité de chaleur votre maison a- t- elle vraiment besoin?</p>
+            <span class="english-block">Heat pumps: How much heat does your home really need?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Les pièces moteurs qui " combattent les lois de l'univers "</p>
+            <span class="english-block">The engine parts that 'fight the laws of the universe'</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">Comment les remakes de jeux vidéo exploitent le pouvoir de la nostalgie</p>
+            <span class="english-block">How video game remakes tap the power of nostalgia</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
