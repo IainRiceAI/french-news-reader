@@ -1,7 +1,7 @@
 # Refinery closing 'proves' Scotland needs carbon capture, says new boss
 
 **BBC Original Link:** [https://www.bbc.co.uk/news/articles/c933g8e8zpzro?at_medium=RSS&at_campaign=rss](https://www.bbc.co.uk/news/articles/c933g8e8zpzro?at_medium=RSS&at_campaign=rss)  
-**Published:** Thu, 03 Dec 2026 22:41:31 GMT  
+**Published:** Fri, 04 Dec 2026 06:28:28 GMT  
 
 ---
 

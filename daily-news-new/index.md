@@ -1,131 +1,131 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-12-04 06:01:47  
+Generated on: 2026-12-05 06:01:38  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **Russell Brand lodges appeal after rape and sexual assault convictions**
-   - **Published:** Thu, 03 Dec 2026 22:10:56 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_Russell_Brand_lodges_appeal_after_rape_a.md](top-stories_article_1_Russell_Brand_lodges_appeal_after_rape_a.md)
+1. **Huang said 'I do not recall' and 'I don't know' more than 250 times in closed-door testimony**
+   - **Published:** Sat, 05 Dec 2026 03:44:06 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_Huang_said_I_do_not_recall_and_I_dont_kn.md](top-stories_article_1_Huang_said_I_do_not_recall_and_I_dont_kn.md)
 
-2. **US 'concerned' by reported plans to fund BBC with streaming service fee**
-   - **Published:** Fri, 04 Dec 2026 03:39:36 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_US_concerned_by_reported_plans_to_fund_B.md](top-stories_article_2_US_concerned_by_reported_plans_to_fund_B.md)
+2. **Pilot rescued after US fighter jet downed in Strait of Hormuz**
+   - **Published:** Sat, 05 Dec 2026 03:57:42 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_Pilot_rescued_after_US_fighter_jet_downe.md](top-stories_article_2_Pilot_rescued_after_US_fighter_jet_downe.md)
 
-3. **Bitcoin hits two-year low over AI encryption fears**
-   - **Published:** Fri, 04 Dec 2026 05:45:05 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Bitcoin_hits_two-year_low_over_AI_encryp.md](top-stories_article_3_Bitcoin_hits_two-year_low_over_AI_encryp.md)
+3. **Man jailed for murdering woman, 24, in attack copying Dexter TV show**
+   - **Published:** Fri, 04 Dec 2026 15:32:43 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_Man_jailed_for_murdering_woman_24_in_att.md](top-stories_article_3_Man_jailed_for_murdering_woman_24_in_att.md)
 
-4. **What we learned from Jensen Huang's tense Senate hearing**
-   - **Published:** Thu, 03 Dec 2026 22:57:43 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_What_we_learned_from_Jensen_Huangs_tense.md](top-stories_article_4_What_we_learned_from_Jensen_Huangs_tense.md)
+4. **Ex-Trump adviser John Bolton jailed for mishandling classified material**
+   - **Published:** Sat, 05 Dec 2026 03:48:08 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_Ex-Trump_adviser_John_Bolton_jailed_for_.md](top-stories_article_4_Ex-Trump_adviser_John_Bolton_jailed_for_.md)
 
-5. **David Jason says online allegations of being sexual predator are 'nasty and false'**
-   - **Published:** Thu, 03 Dec 2026 18:44:02 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_David_Jason_says_online_allegations_of_b.md](top-stories_article_5_David_Jason_says_online_allegations_of_b.md)
+5. **What we know about deadly accident at Russian nuclear centre**
+   - **Published:** Fri, 04 Dec 2026 14:19:25 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_What_we_know_about_deadly_accident_at_Ru.md](top-stories_article_5_What_we_know_about_deadly_accident_at_Ru.md)
 
-6. **How 2026 became one of the most extraordinary weather years on record**
-   - **Published:** Fri, 04 Dec 2026 00:56:00 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_How_2026_became_one_of_the_most_extraord.md](top-stories_article_6_How_2026_became_one_of_the_most_extraord.md)
+6. **Girl dies after Channel small boat crossing attempt**
+   - **Published:** Fri, 04 Dec 2026 17:49:21 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Girl_dies_after_Channel_small_boat_cross.md](top-stories_article_6_Girl_dies_after_Channel_small_boat_cross.md)
 
-7. **Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her murder**
-   - **Published:** Fri, 04 Dec 2026 04:38:48 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_Hong_Kong_influencer_Abby_Chois_ex-husba.md](top-stories_article_7_Hong_Kong_influencer_Abby_Chois_ex-husba.md)
+7. **Woman claims £12m lottery prize six months after ticket thrown in bin**
+   - **Published:** Fri, 04 Dec 2026 20:19:27 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Woman_claims_12m_lottery_prize_six_month.md](top-stories_article_7_Woman_claims_12m_lottery_prize_six_month.md)
 
-8. **Number of billionaires hits record high, banking giant says**
-   - **Published:** Fri, 04 Dec 2026 01:51:56 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_Number_of_billionaires_hits_record_high_.md](top-stories_article_8_Number_of_billionaires_hits_record_high_.md)
+8. **15 pop culture moments that defined 2026 - from Bad Bunny to Brooklyn Beckham**
+   - **Published:** Sat, 05 Dec 2026 01:00:02 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_15_pop_culture_moments_that_defined_2026.md](top-stories_article_8_15_pop_culture_moments_that_defined_2026.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Jensen Huang says AI chips were smuggled into China in bruising Senate hearing**
-   - **Published:** Thu, 03 Dec 2026 23:02:31 GMT
-   - **Read Parallel Translation:** [world_article_9_Jensen_Huang_says_AI_chips_were_smuggled.md](world_article_9_Jensen_Huang_says_AI_chips_were_smuggled.md)
+1. **Huang said 'I do not recall' and 'I don't know' more than 250 times in closed-door testimony**
+   - **Published:** Sat, 05 Dec 2026 03:44:06 GMT
+   - **Read Parallel Translation:** [world_article_9_Huang_said_I_do_not_recall_and_I_dont_kn.md](world_article_9_Huang_said_I_do_not_recall_and_I_dont_kn.md)
 
-2. **Hong Kong influencer Abby Choi's ex-husband and in-laws convicted of her murder**
-   - **Published:** Fri, 04 Dec 2026 04:38:48 GMT
-   - **Read Parallel Translation:** [world_article_10_Hong_Kong_influencer_Abby_Chois_ex-husba.md](world_article_10_Hong_Kong_influencer_Abby_Chois_ex-husba.md)
+2. **The biggest revelations of Jensen Huang's week in Washington**
+   - **Published:** Sat, 05 Dec 2026 02:08:26 GMT
+   - **Read Parallel Translation:** [world_article_10_The_biggest_revelations_of_Jensen_Huangs.md](world_article_10_The_biggest_revelations_of_Jensen_Huangs.md)
 
-3. **US 'concerned' by reported plans to fund BBC with streaming service fee**
-   - **Published:** Fri, 04 Dec 2026 03:39:36 GMT
-   - **Read Parallel Translation:** [world_article_11_US_concerned_by_reported_plans_to_fund_B.md](world_article_11_US_concerned_by_reported_plans_to_fund_B.md)
+3. **Pilot rescued after US fighter jet downed in Strait of Hormuz**
+   - **Published:** Sat, 05 Dec 2026 03:57:42 GMT
+   - **Read Parallel Translation:** [world_article_11_Pilot_rescued_after_US_fighter_jet_downe.md](world_article_11_Pilot_rescued_after_US_fighter_jet_downe.md)
 
-4. **Exiled opposition leader Edmundo González returns to Venezuela**
-   - **Published:** Fri, 04 Dec 2026 04:22:31 GMT
-   - **Read Parallel Translation:** [world_article_12_Exiled_opposition_leader_Edmundo_Gonzále.md](world_article_12_Exiled_opposition_leader_Edmundo_Gonzále.md)
+4. **Ex-Trump adviser John Bolton jailed for mishandling classified material**
+   - **Published:** Sat, 05 Dec 2026 03:48:08 GMT
+   - **Read Parallel Translation:** [world_article_12_Ex-Trump_adviser_John_Bolton_jailed_for_.md](world_article_12_Ex-Trump_adviser_John_Bolton_jailed_for_.md)
 
 ---
 
 ### Section: BUSINESS
 
-1. **Jensen Huang says AI chips were smuggled into China in bruising Senate hearing**
-   - **Published:** Thu, 03 Dec 2026 23:02:31 GMT
-   - **Read Parallel Translation:** [business_article_13_Jensen_Huang_says_AI_chips_were_smuggled.md](business_article_13_Jensen_Huang_says_AI_chips_were_smuggled.md)
+1. **Nvidia shares tumble and US markets slide on ongoing AI concerns**
+   - **Published:** Fri, 04 Dec 2026 21:14:42 GMT
+   - **Read Parallel Translation:** [business_article_13_Nvidia_shares_tumble_and_US_markets_slid.md](business_article_13_Nvidia_shares_tumble_and_US_markets_slid.md)
 
-2. **The biggest revelations of Jensen Huang's week in Washington**
-   - **Published:** Thu, 03 Dec 2026 22:51:27 GMT
-   - **Read Parallel Translation:** [business_article_14_The_biggest_revelations_of_Jensen_Huangs.md](business_article_14_The_biggest_revelations_of_Jensen_Huangs.md)
+2. **Trump defends Jensen Huang day after Nvidia CEO's grilling in Congress**
+   - **Published:** Sat, 05 Dec 2026 02:34:15 GMT
+   - **Read Parallel Translation:** [business_article_14_Trump_defends_Jensen_Huang_day_after_Nvi.md](business_article_14_Trump_defends_Jensen_Huang_day_after_Nvi.md)
 
-3. **Bitcoin hits two-year low over AI encryption fears**
-   - **Published:** Fri, 04 Dec 2026 05:45:05 GMT
-   - **Read Parallel Translation:** [business_article_15_Bitcoin_hits_two-year_low_over_AI_encryp.md](business_article_15_Bitcoin_hits_two-year_low_over_AI_encryp.md)
+3. **Surprise 6,000 fall in US jobs in November ahead of Fed rate decision**
+   - **Published:** Fri, 04 Dec 2026 14:59:42 GMT
+   - **Read Parallel Translation:** [business_article_15_Surprise_6000_fall_in_US_jobs_in_Novembe.md](business_article_15_Surprise_6000_fall_in_US_jobs_in_Novembe.md)
 
-4. **Number of billionaires hits record high, banking giant says**
-   - **Published:** Fri, 04 Dec 2026 01:51:56 GMT
-   - **Read Parallel Translation:** [business_article_16_Number_of_billionaires_hits_record_high_.md](business_article_16_Number_of_billionaires_hits_record_high_.md)
+4. **Wall Street to launch all-night share trading**
+   - **Published:** Fri, 04 Dec 2026 13:26:00 GMT
+   - **Read Parallel Translation:** [business_article_16_Wall_Street_to_launch_all-night_share_tr.md](business_article_16_Wall_Street_to_launch_all-night_share_tr.md)
 
 ---
 
 ### Section: TECHNOLOGY
 
-1. **Bitcoin hits two-year low over AI encryption fears**
-   - **Published:** Fri, 04 Dec 2026 05:45:05 GMT
-   - **Read Parallel Translation:** [technology_article_17_Bitcoin_hits_two-year_low_over_AI_encryp.md](technology_article_17_Bitcoin_hits_two-year_low_over_AI_encryp.md)
+1. **The biggest revelations of Jensen Huang's week in Washington**
+   - **Published:** Sat, 05 Dec 2026 02:08:26 GMT
+   - **Read Parallel Translation:** [technology_article_17_The_biggest_revelations_of_Jensen_Huangs.md](technology_article_17_The_biggest_revelations_of_Jensen_Huangs.md)
 
-2. **Why people see totally different social media comments**
-   - **Published:** Fri, 04 Dec 2026 00:14:54 GMT
-   - **Read Parallel Translation:** [technology_article_18_Why_people_see_totally_different_social_.md](technology_article_18_Why_people_see_totally_different_social_.md)
+2. **Nvidia shares tumble and US markets slide on ongoing AI concerns**
+   - **Published:** Fri, 04 Dec 2026 21:14:42 GMT
+   - **Read Parallel Translation:** [technology_article_18_Nvidia_shares_tumble_and_US_markets_slid.md](technology_article_18_Nvidia_shares_tumble_and_US_markets_slid.md)
 
-3. **Jensen Huang says AI chips were smuggled into China in bruising Senate hearing**
-   - **Published:** Thu, 03 Dec 2026 23:02:31 GMT
-   - **Read Parallel Translation:** [technology_article_19_Jensen_Huang_says_AI_chips_were_smuggled.md](technology_article_19_Jensen_Huang_says_AI_chips_were_smuggled.md)
+3. **Tech giants agree to 10 rules for AI development after meeting with the King**
+   - **Published:** Fri, 04 Dec 2026 18:26:00 GMT
+   - **Read Parallel Translation:** [technology_article_19_Tech_giants_agree_to_10_rules_for_AI_dev.md](technology_article_19_Tech_giants_agree_to_10_rules_for_AI_dev.md)
 
-4. **The biggest revelations of Jensen Huang's week in Washington**
-   - **Published:** Thu, 03 Dec 2026 22:51:27 GMT
-   - **Read Parallel Translation:** [technology_article_20_The_biggest_revelations_of_Jensen_Huangs.md](technology_article_20_The_biggest_revelations_of_Jensen_Huangs.md)
+4. **Jensen Huang says AI chips were smuggled into China in bruising Senate hearing**
+   - **Published:** Fri, 04 Dec 2026 12:41:08 GMT
+   - **Read Parallel Translation:** [technology_article_20_Jensen_Huang_says_AI_chips_were_smuggled.md](technology_article_20_Jensen_Huang_says_AI_chips_were_smuggled.md)
 
 ---
 
 ### Section: SCIENCE
 
-1. **Carney abandons 2030 climate target as his major projects bill advances**
-   - **Published:** Fri, 04 Dec 2026 01:41:18 GMT
-   - **Read Parallel Translation:** [science_article_21_Carney_abandons_2030_climate_target_as_h.md](science_article_21_Carney_abandons_2030_climate_target_as_h.md)
+1. **Two people and dog rescued from fast moving floodwaters in Arizona**
+   - **Published:** Fri, 04 Dec 2026 14:52:51 GMT
+   - **Read Parallel Translation:** [science_article_21_Two_people_and_dog_rescued_from_fast_mov.md](science_article_21_Two_people_and_dog_rescued_from_fast_mov.md)
 
-2. **How 2026 became one of the most extraordinary weather years on record**
-   - **Published:** Fri, 04 Dec 2026 00:56:00 GMT
-   - **Read Parallel Translation:** [science_article_22_How_2026_became_one_of_the_most_extraord.md](science_article_22_How_2026_became_one_of_the_most_extraord.md)
+2. **'I can't go home', Nepal flood survivor recalls**
+   - **Published:** Fri, 04 Dec 2026 11:37:49 GMT
+   - **Read Parallel Translation:** [science_article_22_I_cant_go_home_Nepal_flood_survivor_reca.md](science_article_22_I_cant_go_home_Nepal_flood_survivor_reca.md)
 
-3. **How raising cows taught city kids about their food**
-   - **Published:** Fri, 04 Dec 2026 00:00:08 GMT
-   - **Read Parallel Translation:** [science_article_23_How_raising_cows_taught_city_kids_about_.md](science_article_23_How_raising_cows_taught_city_kids_about_.md)
+3. **Dolphin sightings hit record levels off west coast of Scotland**
+   - **Published:** Fri, 04 Dec 2026 11:36:23 GMT
+   - **Read Parallel Translation:** [science_article_23_Dolphin_sightings_hit_record_levels_off_.md](science_article_23_Dolphin_sightings_hit_record_levels_off_.md)
 
 4. **Refinery closing 'proves' Scotland needs carbon capture, says new boss**
-   - **Published:** Thu, 03 Dec 2026 22:41:31 GMT
+   - **Published:** Fri, 04 Dec 2026 06:28:28 GMT
    - **Read Parallel Translation:** [science_article_24_Refinery_closing_proves_Scotland_needs_c.md](science_article_24_Refinery_closing_proves_Scotland_needs_c.md)
 
 ---
 
 ### Section: HEALTH
 
-1. **Your go-to hangover foods could be making you feel worse - try these swaps instead**
-   - **Published:** Fri, 04 Dec 2026 00:42:54 GMT
-   - **Read Parallel Translation:** [health_article_25_Your_go-to_hangover_foods_could_be_makin.md](health_article_25_Your_go-to_hangover_foods_could_be_makin.md)
+1. **What you eat could be making your hangovers worse - four meal swaps to try instead**
+   - **Published:** Fri, 04 Dec 2026 14:15:13 GMT
+   - **Read Parallel Translation:** [health_article_25_What_you_eat_could_be_making_your_hangov.md](health_article_25_What_you_eat_could_be_making_your_hangov.md)
 
 2. **Got the winter itch? Here's why - and how to treat it**
    - **Published:** Thu, 03 Dec 2026 11:22:38 GMT
@@ -143,41 +143,41 @@ Scraped Feed Mode: `ALL`
 
 ### Section: POLITICS
 
-1. **Burnham says government 'not dragging our feet' over Rosebank decision**
-   - **Published:** Thu, 03 Dec 2026 17:21:29 GMT
-   - **Read Parallel Translation:** [politics_article_29_Burnham_says_government_not_dragging_our.md](politics_article_29_Burnham_says_government_not_dragging_our.md)
+1. **Number of places for each country under UK-EU youth travel scheme revealed**
+   - **Published:** Fri, 04 Dec 2026 17:32:07 GMT
+   - **Read Parallel Translation:** [politics_article_29_Number_of_places_for_each_country_under_.md](politics_article_29_Number_of_places_for_each_country_under_.md)
 
-2. **Director general of No 10 North to leave role**
-   - **Published:** Thu, 03 Dec 2026 18:33:51 GMT
-   - **Read Parallel Translation:** [politics_article_30_Director_general_of_No_10_North_to_leave.md](politics_article_30_Director_general_of_No_10_North_to_leave.md)
+2. **Russia's claims of Burnham-Macron call 'a new low', say UK and France**
+   - **Published:** Fri, 04 Dec 2026 18:34:47 GMT
+   - **Read Parallel Translation:** [politics_article_30_Russias_claims_of_Burnham-Macron_call_a_.md](politics_article_30_Russias_claims_of_Burnham-Macron_call_a_.md)
 
-3. **Licence fee decision will be made with cost of living in mind, PM says**
-   - **Published:** Thu, 03 Dec 2026 21:29:18 GMT
-   - **Read Parallel Translation:** [politics_article_31_Licence_fee_decision_will_be_made_with_c.md](politics_article_31_Licence_fee_decision_will_be_made_with_c.md)
+3. **Relax rules on under-16s working to boost Christmas jobs, Tories say**
+   - **Published:** Fri, 04 Dec 2026 23:45:37 GMT
+   - **Read Parallel Translation:** [politics_article_31_Relax_rules_on_under-16s_working_to_boos.md](politics_article_31_Relax_rules_on_under-16s_working_to_boos.md)
 
-4. **'Landlord tax' to be introduced in Scotland, Gilruth announces in Budget**
-   - **Published:** Thu, 03 Dec 2026 17:44:42 GMT
-   - **Read Parallel Translation:** [politics_article_32_Landlord_tax_to_be_introduced_in_Scotlan.md](politics_article_32_Landlord_tax_to_be_introduced_in_Scotlan.md)
+4. **BBC boss warns of 'real jeopardy' for UK media as licence fee decision looms**
+   - **Published:** Fri, 04 Dec 2026 21:32:30 GMT
+   - **Read Parallel Translation:** [politics_article_32_BBC_boss_warns_of_real_jeopardy_for_UK_m.md](politics_article_32_BBC_boss_warns_of_real_jeopardy_for_UK_m.md)
 
 ---
 
 ### Section: ENTERTAINMENT
 
-1. **Russell Brand lodges appeal after rape and sexual assault convictions**
-   - **Published:** Thu, 03 Dec 2026 22:10:56 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_Russell_Brand_lodges_appeal_after_rape_a.md](entertainment_article_33_Russell_Brand_lodges_appeal_after_rape_a.md)
+1. **Celine Dion announces first UK concerts in eight years**
+   - **Published:** Fri, 04 Dec 2026 12:01:14 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Celine_Dion_announces_first_UK_concerts_.md](entertainment_article_33_Celine_Dion_announces_first_UK_concerts_.md)
 
-2. **David Jason says online allegations of being sexual predator are 'nasty and false'**
-   - **Published:** Thu, 03 Dec 2026 18:44:02 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_David_Jason_says_online_allegations_of_b.md](entertainment_article_34_David_Jason_says_online_allegations_of_b.md)
+2. **BBC boss warns of 'real jeopardy' for UK media as licence fee decision looms**
+   - **Published:** Fri, 04 Dec 2026 21:32:30 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_BBC_boss_warns_of_real_jeopardy_for_UK_m.md](entertainment_article_34_BBC_boss_warns_of_real_jeopardy_for_UK_m.md)
 
-3. **Weather presenter Tomasz Schafernaker to leave BBC after 25 years**
-   - **Published:** Thu, 03 Dec 2026 16:14:27 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_Weather_presenter_Tomasz_Schafernaker_to.md](entertainment_article_35_Weather_presenter_Tomasz_Schafernaker_to.md)
+3. **Trump posthumously pardons jazz legend Billie Holiday**
+   - **Published:** Fri, 04 Dec 2026 21:55:57 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Trump_posthumously_pardons_jazz_legend_B.md](entertainment_article_35_Trump_posthumously_pardons_jazz_legend_B.md)
 
-4. **I had chemo in a room with a picture of me on the wall, says comedian Rhod Gilbert**
-   - **Published:** Thu, 03 Dec 2026 23:02:29 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_I_had_chemo_in_a_room_with_a_picture_of_.md](entertainment_article_36_I_had_chemo_in_a_room_with_a_picture_of_.md)
+4. **Taylor Swift addresses why she has not released photos of her wedding dress**
+   - **Published:** Fri, 04 Dec 2026 00:51:56 GMT
+   - **Read Parallel Translation:** [entertainment_article_36_Taylor_Swift_addresses_why_she_has_not_r.md](entertainment_article_36_Taylor_Swift_addresses_why_she_has_not_r.md)
 
 ---
 

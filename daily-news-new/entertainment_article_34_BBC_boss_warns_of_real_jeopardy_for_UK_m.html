@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBC boss warns of 'real jeopardy' for UK media as licence fee decision looms</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">entertainment</div>
+        <h1>BBC boss warns of 'real jeopardy' for UK media as licence fee decision looms</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 04 Dec 2026 21:32:30 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: There has been a backlash against extending the TV licence to cover streaming services.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Downing Street a déclaré qu'aucune décision n'avait été prise sur les changements possibles au modèle de financement de la chaîne de télévision.</p>
+            <span class="english-block">Downing Street has said no decisions have been made on possible changes to the broadcaster's funding model</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Le directeur général de la BBC a déclaré que c'était "un moment de danger réel" pour les médias britanniques face à la concurrence des entreprises technologiques américaines et chinoises, alors que le débat sur le financement futur de la société fait rage.</p>
+            <span class="english-block">The BBC's director general has said now was "a moment of real jeopardy" for British media in the face of competition from US and Chinese tech companies, as a debate rages about the corporation's future funding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Le gouvernement britannique envisage de réviser les droits de licence de télévision, mais il y a eu des réactions négatives à propos d'une option qu'il envisageait de demander aux utilisateurs de services de streaming de payer des frais en plus de leur abonnement.</p>
+            <span class="english-block">The UK government is weighing how to overhaul the TV licence fee - but there has been a backlash against suggestions an option it was considering might require users of streaming services to pay a fee on top of their subscription.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">De nombreux services de streaming majeurs sont basés aux États-Unis et le département d'État américain a déclaré qu'il était " préoccupé " par ce plan potentiel.</p>
+            <span class="english-block">Many major streaming services are based in the US and the US State Department has said it was "concerned" by this potential plan.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Le directeur général Matt Brittin a appelé à "une BBC bien financée" au milieu de ce qu'il a décrit comme des "spéculations féroces" sur le financement de la société.</p>
+            <span class="english-block">Director general Matt Brittin called for "a well-funded BBC" in the midst of what he described as "feverish speculation" about the corporation's funding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">"Nous sommes dans un moment de danger pour les médias souverains au Royaume-Uni", a-t-il déclaré vendredi à la radio BBC Radio 4 dans le programme Today.</p>
+            <span class="english-block">"We're in a moment of real jeopardy for sovereign media in the UK," he told BBC Radio 4's Today programme on Friday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Brittin a ajouté que la BBC a joué un rôle important lorsque plusieurs entreprises étrangères ont contrôlé "l'accès à l'information" à l'ère de l'intelligence artificielle (IA).</p>
+            <span class="english-block">Brittin added that the BBC played an important role when a number of foreign companies controlled "access to information" in the age of artificial intelligence (AI).</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">La BBC a "100 ans d'infrastructure nationale critique et je pense que nous en avons plus besoin que jamais", a-t-il déclaré.</p>
+            <span class="english-block">The BBC had "100 years of being critical national infrastructure and I think we need it now more than ever", he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">" Nous sommes confrontés à la domination de six entreprises d'IA américaines et chinoises et l'accès à l'information sera contrôlé par elles, et la création d'informations et de désinformation. Les outils qui le font sont construits par elles. "</p>
+            <span class="english-block">"We're facing the dominance of six US and Chinese AI companies and the access to information is going to be controlled by them, and the creation of information and misinformation. The tools that do that are being built by them."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Une licence télévisée coûte 180 £ par an et est actuellement une exigence légale pour regarder des chaînes de télévision ou des services à la demande comme BBC iPlayer.</p>
+            <span class="english-block">A TV licence costs £180 a year and is currently a legal requirement to watch TV channels or on-demand services like BBC iPlayer.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Mais à mesure que de plus en plus de gens utilisent les services de streaming, le nombre de personnes qui paient a diminué, ce qui a réduit les revenus de la société.</p>
+            <span class="english-block">But as more people use streaming services, the number of people paying it has dropped, lowering the corporation's income.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Les ministres ont envisagé de faire payer les téléspectateurs qui s'abonnent à des services tels que Netflix, Amazon Prime et Apple TV les frais de licence en plus de leur abonnement, même s'ils n'utilisent pas les services de la BBC, selon ce qui est entendu.</p>
+            <span class="english-block">Ministers have considered making viewers who subscribe to services such as Netflix, Amazon Prime and Apple TV pay the licence fee on top of their subscription, even if they do not use BBC services, it is understood.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Le Times a rapporté que, en vertu de cette proposition, le prix pourrait être réduit à 150 livres sterling.</p>
+            <span class="english-block">The Times reported that, under that proposal, the fee could be cut to £150.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Mais cette idée a été fortement opposée par la politique et le public, avec plus d'un million de signataires d'une pétition contre elle.</p>
+            <span class="english-block">But there has been strong political and public opposition to the idea, with a more than a million people signing a petition against it.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Brittin a déclaré " vous pouvez voir pourquoi il y a un cas pour étendre les frais de licence à couvrir " la vision de contenu à la demande sur les services de streaming, car la loi exige déjà une licence de télévision pour regarder du contenu en direct sur ces plateformes.</p>
+            <span class="english-block">Brittin said "you can see why there's a case for extending the licence fee to cover" watching on-demand content on streaming services, as the law already requires a TV licence to watch live content on those platforms.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Mais il a ajouté: " Vous pouvez également voir que ce n'est pas toujours populaire, tant au niveau national qu'international. "</p>
+            <span class="english-block">But he added: "You can also see that that's not always popular, both domestically and internationally."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Le département d'État américain a déclaré jeudi soir: " Comme nous l'avons répété à plusieurs reprises à nos homologues étrangers, nous continuons à nous opposer à des mesures qui discriminent les entreprises américaines tout en nuisant aux consommateurs. "</p>
+            <span class="english-block">The US State Department said on Thursday evening: "As we have repeatedly told our foreign counterparts, we continue to oppose measures that discriminate against US companies while also hurting consumers."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">En réponse à ses commentaires, Brittin a déclaré: "Les États-Unis ont été préoccupés par les droits sur leurs services internationaux, y compris les taxes sur Amazon, Google et d'autres dans le passé.</p>
+            <span class="english-block">Responding to its comments, Brittin said: "The US has been concerned about levies on its international services, including taxes on Amazon, Google and others in the past. So I think you'd expect them to have a similar view here."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Il a toutefois mis en garde contre une "spirale de déclin" si les droits de licence ne sont pas révisés pour éviter une réduction continue des fonds.</p>
+            <span class="english-block">But he warned of a "spiral of decline" were the licence fee not overhauled to prevent a continued reduction in funding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Une autre option est une taxe sur les ménages.</p>
+            <span class="english-block">Another option is for a household levy.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Le Guardian a précédemment rapporté, jeudi, que Andy Burnham avait "expressé un intérêt renouvelé" pour une taxe obligatoire sur les ménages pour financer la BBC qui serait inférieure aux frais de licence actuels, après que le premier ministre ait déclaré que le coût de la vie était dans son esprit lors de la prise de cette décision.</p>
+            <span class="english-block">The Guardian earlier reported, external on Thursday that Andy Burnham had "expressed renewed interest" in a compulsory household levy to fund the BBC that would be lower than the current licence fee, after the prime minister said the cost of living was on his mind while making this decision.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Brittin a noté que ce type de taxe était déjà en place dans certains pays européens - "mais il y a évidemment des défis parce que vous êtes vous exige effectivement les gens de payer une taxe pour quelque chose qu'ils ne peuvent pas consommer".</p>
+            <span class="english-block">Brittin noted that this sort of levy was already in place in some European countries -  "but obviously it's got challenges because you're you're effectively requiring people to pay a fee for something which they may not consume".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Il a également été suggéré que la taxe de licence pourrait être réduite soit pour tout le monde, soit pour certains ménages à faible revenu.</p>
+            <span class="english-block">It has also been suggested that the licence fee could be reduced either for everyone or for some lower-income households.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Downing Street a déclaré qu'aucune décision n'avait encore été prise sur le financement futur de la BBC.</p>
+            <span class="english-block">Downing Street said "no decision" had yet been made about the BBC's future funding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Burnham avait déjà déclaré qu'une forte BBC était "plus importante que jamais" à une époque de désinformation.</p>
+            <span class="english-block">Burnham earlier said that a strong BBC was "more important than ever" in an era of misinformation.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">"Je pense que nos ennemis dans le monde entier, en particulier le Kremlin, ne voudraient rien de plus que voir la BBC tomber en déclin parce que cela augmentera leur chance de diffuser de fausses informations".</p>
+            <span class="english-block">"I think our enemies around the world, particularly the Kremlin, would like nothing more than seeing the BBC fall into decline because it will then increase their opportunity to spread misinformation."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Plus tôt cette année, la BBC a annoncé qu'elle devait réduire ses budgets de 10% pour réaliser des économies de 500 millions de livres sterling, car elle fait face à des "pressions financières importantes".</p>
+            <span class="english-block">Earlier this year, the BBC announced it would have to cut budgets by 10% to make £500m in savings as it faces "significant financial pressures".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Le secrétaire aux Affaires britanniques, Jonathan Reynolds, a décrit la BBC comme un atout "tremblant" et a déclaré que le Royaume-Uni avait "un bon dialogue" avec les États-Unis "sur toute une gamme de choses" qui comprenaient parfois un échange de "visions franches".</p>
+            <span class="english-block">Business Secretary Jonathan Reynolds described the BBC as a "tremendous" asset and said the UK had "a good dialogue" with the US "on a whole range of things" that sometimes included an exchange of "frank views".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Interrogé sur la position de l'administration Trump, le Département du numérique, de la culture, des médias et du sport a déclaré: " La BBC doit être financée par un modèle durable et équitable pour tous ceux qui la paient.</p>
+            <span class="english-block">Asked about the Trump administration's position, the Department for Digital, Culture, Media and Sport said: "The BBC must be funded by a model that is sustainable and fair to all those that are paying it.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">"A travers l'examen de la Charte, nous examinons une série d'options, y compris la façon dont les droits de licence pourraient être réformés".</p>
+            <span class="english-block">"Through the Charter Review, we are looking at a range of options, including how the licence fee could be reformed."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Un livre blanc du gouvernement sur le renouvellement de la charte devrait être publié avant Noël, qui définira comment la société sera gouvernée, réglementée et financée à partir de 2028.</p>
+            <span class="english-block">A government White Paper on the charter renewal is expected to be published before Christmas, which will set out how the corporation will be governed, regulated and funded from 2028.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Avez-vous des commentaires ou des questions sur cette histoire ?</p>
+            <span class="english-block">Do you have any comments or questions about this story?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">La décision de la taxe de licence sera prise en tenant compte du coût de la vie, a déclaré le Premier ministre.</p>
+            <span class="english-block">Licence fee decision will be made with cost of living in mind, PM says</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Le financement de la BBC doit être " équitable pour tous ", a déclaré le Premier ministre après la spéculation sur les frais de licence</p>
+            <span class="english-block">BBC funding must be 'fair to everyone', PM says after licence fee speculation</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">La prochaine série de coupes de la BBC sera plus visible pour le public, prévient le rapport</p>
+            <span class="english-block">Next round of BBC cuts will be more noticeable to audiences, report warns</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">La BBC trois, la BBC Écosse et Radio 4 feront leur service de radiodiffusion supplémentaire</p>
+            <span class="english-block">BBC Three, BBC Scotland and Radio 4 Extra broadcast channels to close</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
