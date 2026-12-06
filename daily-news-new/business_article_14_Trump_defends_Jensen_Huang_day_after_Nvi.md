@@ -27,17 +27,17 @@
 
 ### Section 3
 
-**🇬🇧 EN:** He said that after watching Huang's hearing with the Senate banking committee on Thursday, he saw "nothing criminal, certainly", adding "I'd hate to see what would happen to Nvidia without him".
+**🇬🇧 EN:** He said that after watching Huang's hearing with the Senate banking committee on Thursday, he saw "nothing criminal, certainly", adding: "I'd hate to see what would happen to Nvidia without him."
 
-**🇫🇷 FR:** *Il a dit qu'après avoir assisté à l'audience de Huang avec le comité bancaire du Sénat jeudi, il n'a vu "rien de criminel, certainement", ajoutant "Je déteste voir ce qui arriverait à Nvidia sans lui".*
+**🇫🇷 FR:** *Il a dit qu'après avoir assisté à l'audience de Huang avec le comité bancaire du Sénat jeudi, il n'avait "rien de criminel, certainement", ajoutant: "Je déteste voir ce qui arriverait à Nvidia sans lui".*
 
 ---
 
 ### Section 4
 
-**🇬🇧 EN:** The president made the comments outside the White House on his way to Arizona to visit a manufacturing plant for chips, which he called "the most powerful weapon in the world".
+**🇬🇧 EN:** Trump made the comments outside the White House on his way to Arizona to visit a manufacturing plant for chips, which he called "the most powerful weapon in the world".
 
-**🇫🇷 FR:** *Le président a fait ces commentaires devant la Maison Blanche en se rendant en Arizona pour visiter une usine de fabrication de puces, qu'il a qualifiée de "l'arme la plus puissante du monde".*
+**🇫🇷 FR:** *Trump a fait ces commentaires devant la Maison Blanche en se rendant en Arizona pour visiter une usine de fabrication de puces, qu'il a qualifiée de "l'arme la plus puissante du monde".*
 
 ---
 
@@ -99,9 +99,9 @@
 
 ### Section 12
 
-**🇬🇧 EN:** He reiterated his belief that whoever wins the AI race, which Trump refers to as "super intelligence", wins global dominance, and bragged that the US remains ahead of China.
+**🇬🇧 EN:** He reiterated his belief that whoever won the race for dominance in artificial intelligence (AI), which Trump refers to as "super intelligence", wins global dominance, and bragged that the US remained ahead of China.
 
-**🇫🇷 FR:** *Il a réitéré sa conviction que celui qui gagne la course à l'IA, que Trump appelle "super intelligence", gagne la domination mondiale, et se vante que les États-Unis restent devant la Chine.*
+**🇫🇷 FR:** *Il a réitéré sa conviction que celui qui a gagné la course pour la domination de l'intelligence artificielle (IA), que Trump appelle "super intelligence", gagne la domination mondiale, et se vante que les États-Unis sont restés devant la Chine.*
 
 ---
 
@@ -139,7 +139,7 @@
 
 ### Section 17
 
-**🇬🇧 EN:** The notice of the delay also disclosed that Nvidia was still investigating, external Huang over whether his extramarital affair "resulted in any violation of U.S. law or its policies, including its Code of Conduct and Conflict of Interest Policy".
+**🇬🇧 EN:** The notice of the delay also disclosed that Nvidia was still investigating, external Huang over whether his extramarital affair "resulted in any violation of US law or its policies, including its Code of Conduct and Conflict of Interest Policy".
 
 **🇫🇷 FR:** *L'avis du retard révèle également que Nvidia enquête toujours, à l'extérieur de Huang, sur la question de savoir si son affaire extraconjugale "a entraîné une violation de la loi américaine ou de ses politiques, y compris son Code de conduite et sa Politique de conflit d'intérêts".*
 
@@ -155,7 +155,7 @@
 
 ### Section 19
 
-**🇬🇧 EN:** In the notice Nvidia said it will be reviewing whether there were violations of export control rules as part of the probe.
+**🇬🇧 EN:** In the notice, Nvidia said it will be reviewing whether there were violations of export control rules as part of the probe.
 
 **🇫🇷 FR:** *Dans l'avis, Nvidia a déclaré qu'elle examinerait s'il y avait eu violations des règles de contrôle des exportations dans le cadre de l'enquête.*
 
@@ -171,9 +171,9 @@
 
 ### Section 21
 
-**🇬🇧 EN:** Lawmakers have been almost unanimously unified in their criticism of Huang since the scandal, with critics coming from both sides of the aisle on Thursday.
+**🇬🇧 EN:** Lawmakers have been unified in their criticism of Huang since the scandal, with critics coming from both sides of the aisle on Thursday.
 
-**🇫🇷 FR:** *Les législateurs ont été presque unanimes dans leur critique de Huang depuis le scandale, avec des critiques venant des deux côtés de l'allée jeudi.*
+**🇫🇷 FR:** *Les législateurs ont été unis dans leur critique de Huang depuis le scandale, avec des critiques venant des deux côtés de l'allée jeudi.*
 
 ---
 
@@ -227,29 +227,13 @@
 
 ### Section 28
 
-**🇬🇧 EN:** With additional reporting from Rachel Clun
-
-**🇫🇷 FR:** *Avec des rapports supplémentaires de Rachel Clun*
-
----
-
-### Section 29
-
-**🇬🇧 EN:** US President Donald Trump speaking to reporters outside the White House on 4 December
-
-**🇫🇷 FR:** *Le président américain Donald Trump s'exprimant devant les journalistes devant la Maison Blanche le 4 décembre*
-
----
-
-### Section 30
-
 **🇬🇧 EN:** Nvidia shares tumble and US markets slide on ongoing AI concerns
 
 **🇫🇷 FR:** *Les actions de Nvidia chutent et les marchés américains glissent en raison des préoccupations persistantes liées à l'IA*
 
 ---
 
-### Section 31
+### Section 29
 
 **🇬🇧 EN:** Jensen Huang says AI chips were smuggled into China in bruising Senate hearing
 

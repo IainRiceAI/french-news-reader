@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From floods to wildfires, how El Niño is driving severe weather around the world</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">science</div>
+        <h1>From floods to wildfires, how El Niño is driving severe weather around the world</h1>
+        <div class="meta-info">
+            <span>📅 Sat, 05 Dec 2026 10:09:33 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/weather/articles/cvlyj1px1kggo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: The strongest El Niño on record is helping to drive extremes of weather around the world as Ben Rich explains.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">L'Équateur a été frappé par des inondations de pluie alors que El Niño a rassemblé sa force dans le Pacifique</p>
+            <span class="english-block">Ecuador has been hit by flooding rain as El Niño has gathered strength in the Pacific</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Le record d'El Niño dans le Pacifique devrait atteindre son apogée ce mois-ci ou en janvier, mais ses impacts météorologiques sont déjà ressentis dans le monde entier.</p>
+            <span class="english-block">The record-breaking strong El Niño in the Pacific is expected to peak this month or January, but its weather impacts are already being felt around the globe.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Des pluies inondantes ont frappé les côtes du Pacifique en Amérique du Sud et du Nord, tandis que des sécheresses et des incendies de forêt ont emporté certaines parties de l'Indonésie.</p>
+            <span class="english-block">Flooding rains have battered the Pacific coasts of South and North America, while drought and wildfires have gripped parts of Indonesia.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Cependant, l'Australie, qui aurait pu s'attendre à un temps chaud et sec, a connu le printemps El Niño le plus humide jamais enregistré.</p>
+            <span class="english-block">However, Australia - which might have expected hot and dry weather - experienced its wettest El Niño spring on record.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Les données provisoires mondialisent que les températures moyennes mondiales ont atteint plus de 2°C au-dessus des niveaux préindustriels en novembre.</p>
+            <span class="english-block">Global average temperatures reached more than 2C above pre-industrial levels during November, according to provisional data.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">C'est la première fois qu'un mois atteint ce seuil, car le réchauffement naturel d'El Niño agit en plus du changement climatique provoqué par l'homme.</p>
+            <span class="english-block">It is the first time a month has reached this threshold, as El Niño's natural warming acts on top of human-induced climate change.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">El Niño se produit dans le Pacifique tropical lorsque les vents commerciaux de l'est s'affaiblissent ou s'inverseront et que l'eau chaude se répandra vers l'est à travers l'océan.</p>
+            <span class="english-block">El Niño occurs in the tropical Pacific as easterly trade winds weaken or reverse and warm water spreads eastwards across the ocean.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">La chaleur libérée de l'océan chaud dans l'atmosphère fournit de l'énergie qui peut entraîner de fortes pluies dans le sud et l'ouest des États-Unis.</p>
+            <span class="english-block">The heat released from the warm ocean into the atmosphere provides energy that can drive heavy downpours in the south and west of the US.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Une tempête hivernale lente a fait pleuvoir dans certaines parties de la Californie pendant plus d'un mois en 24 heures, avec des inondations généralisées qui ont fait une mort et causé de graves perturbations au transport routier et aérien.</p>
+            <span class="english-block">A slow-moving winter storm brought parts of California over a month's worth of rain in 24 hours, with widespread flooding that left one person dead and caused extensive disruption to road and air transport.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Le Service météorologique national américain a déclaré que Furnace Creek dans la vallée de la mort a connu le jour le plus humide de décembre jamais enregistré.</p>
+            <span class="english-block">The US National Weather Service said Furnace Creek in Death Valley had its wettest December day on record. Nearly 80% of its average annual rainfall fell during the storm.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Le système de tempête s'est étendu sur des centaines de kilomètres, avec de fortes pluies et inondations affectant également des parties du nord-ouest du Mexique.</p>
+            <span class="english-block">The storm system extended across hundreds of miles, with heavy rain and flooding also affecting parts of north-western Mexico.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Les fortes pluies ont été apportées par une rivière atmosphérique, un pipeline d'humidité qui plonge dans la côte ouest, et non directement par El Niño.</p>
+            <span class="english-block">The heavy rainfall was delivered by an atmospheric river, a pipeline of moisture ploughing into the west coast, and not directly by El Niño.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Cependant, El Niño tend à renforcer le jet stream et le déplacer vers le sud, augmentant ainsi les chances de tempêtes comme celle-ci affectant la Californie.</p>
+            <span class="english-block">However, El Niño does tend to strengthen the jet stream and shift it southwards, increasing the chance of storms like this one affecting California.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Que pourrait signifier El Niño pour le temps d'hiver aux États-Unis et au Canada?</p>
+            <span class="english-block">What could El Niño mean for winter weather in the US and Canada?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Les marées exceptionnellement élevées qui ont frappé la côte ouest la semaine de Thanksgiving ont également été renforcées par El Niño par quelque chose appelé une vague Kelvin.</p>
+            <span class="english-block">Exceptionally high tides which hit the west coast in Thanksgiving week were also enhanced by El Niño through something called a Kelvin wave.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Il s'agit d'une augmentation du niveau de la mer à grande échelle qui se produit lorsque l'eau de mer poussant vers l'est à travers le Pacifique atteint la côte ouest des Amériques et n'a nulle part ailleurs.</p>
+            <span class="english-block">This is a large-scale rise in sea level that occurs when sea water pushing eastwards across the Pacific reaches the west coast of the Americas and has nowhere else to go.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Le pouls résultant des niveaux plus élevés de la mer se répand ensuite le long de la côte.</p>
+            <span class="english-block">The resulting pulse of higher sea levels then spreads along the coast.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Le El Niño a également tendance à provoquer des pluies et des orages sur la côte Pacifique de l'Amérique du Sud.</p>
+            <span class="english-block">El Niño also tends to bring enhanced showers and thunderstorms to the Pacific coast of South America. Both Ecuador and Peru have experienced significant flooding over the last few months.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Selon l'Organisation météorologique mondiale, l'état d'urgence a été déclaré dans des centaines de districts du Pérou ainsi que dans certaines parties de l'Équateur.</p>
+            <span class="english-block">The World Meteorological Organization reports, external a state of emergency has been declared in hundreds of districts across Peru as well as parts of Ecuador. Flooding has also hit parts of Chile.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">La ville de Piura, au Pérou, a été partiellement inondée par des pluies torrentielles en novembre.</p>
+            <span class="english-block">The city of Piura, Peru, was partially flooded due to heavy rain in November.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">À l'inverse, d'autres régions d'Amérique centrale et du Sud sont confrontées à la sécheresse, notamment au Salvador, au Honduras, en Colombie et au Panama.</p>
+            <span class="english-block">Conversely, other parts of Central and South America are dealing with drought, including El Salvador, Honduras, Colombia and Panama.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">De grandes parties de l'Amazonie brésilienne sont également en sécheresse, ce qui devient plus probable en années d'El Niño.</p>
+            <span class="english-block">Large parts of the Brazilian Amazon are also in drought, something which becomes more likely in El Niño years.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">De l'autre côté du Pacifique, l'Indonésie occidentale a été frappée par une période exceptionnellement chaude et sèche, ce qui a contribué à alimenter les incendies de forêt généralisés.</p>
+            <span class="english-block">On the other side of the Pacific, western Indonesia has been gripped by an exceptionally hot and dry spell, helping to fuel widespread wildfires.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">La surveillance par satellite suggère que 2,9 millions d'hectares de terres ont été brûlés - environ 1,4 fois la taille du Pays de Galles - ce qui a provoqué une brume de pollution atmosphérique dans des zones du sud-est de l'Asie.</p>
+            <span class="english-block">Satellite monitoring suggests that 2.9 million hectares of land has been burned - around 1.4 times the size of Wales - sending a haze of air pollution across swathes of south-east Asia.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Des images tirées par des drones montrent des incendies de forêt qui brûlent sur des tourbières à Kalimantan occidental, en Indonésie, en août.</p>
+            <span class="english-block">Drone footage shows wildfires burning across peatland in West Kalimantan, Indonesia, in August.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Les scientifiques de World Weather Attribution estiment que El Niño a réduit l'intensité des précipitations saisonnières de cette année de 50%, tandis que le changement climatique provoqué par l'homme - causé par la combustion de combustibles fossiles - est également estimé à avoir réduit les précipitations de 15%.</p>
+            <span class="english-block">Scientists at World Weather Attribution, external estimate that El Niño has decreased the intensity of this year's seasonal rainfall by 50%, while human-induced climate change - caused by the burning of fossil fuels - is also estimated to have reduced rainfall by 15%.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Cependant, les experts disent que El Niño n'est pas le seul coupable.</p>
+            <span class="english-block">However experts say El Niño is not the sole culprit.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"El Niño a été un déclencheur plutôt que la cause profonde", déclare le Dr Thomas Smith, chercheur en incendies de forêt à l'École d'économie de Londres.</p>
+            <span class="english-block">"El Niño was a trigger rather than the root cause," says Dr Thomas Smith, a wildfire scientist at the London School of Economics.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">"Des décennies de drainage et de déforestation ont laissé les écosystèmes de tourbières prêts à brûler".</p>
+            <span class="english-block">"Decades of drainage and deforestation have left peatland ecosystems primed to burn."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Même l'arrivée du temps humide n'éteindra pas immédiatement les feux, selon le Dr Smith: " Une fois que la tourbe s'enflamme, elle peut se calmer pendant des semaines, même sous la pluie. "</p>
+            <span class="english-block">Even the arrival of wet weather will not immediately put out the fires, according to Dr Smith: "Once peat ignites it can smoulder for weeks, even through rain."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Brûlures sur le Bornéo: la vie sur la première ligne de la brume toxique de l'Asie du Sud-Est</p>
+            <span class="english-block">Borneo burning: Life on the frontline of South East Asia's toxic haze</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Tous les modèles météorologiques mondiaux n'ont pas suivi le script habituel d'El Niño.</p>
+            <span class="english-block">Not all global weather patterns have been following the usual El Niño script.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Le Bureau australien de météorologie a confirmé que le pays a connu le printemps El Niño le plus humide jamais enregistré, contrairement aux attentes habituelles de temps plus chaud et plus secs que la normale.</p>
+            <span class="english-block">Australia's Bureau of Meteorology has confirmed the country has seen its wettest El Niño spring on record - in contrast to the usual expectations of hotter and drier weather than normal.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">C'est un exemple de la façon dont El Niño ne garantit pas qu'un type particulier de météo se produira, il augmente simplement les chances, et aucun événement n'est le même.</p>
+            <span class="english-block">It is an example of how El Niño does not guarantee any particular type of weather will occur, it just increases the odds, and no two events are the same.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Les raisons de cette situation sont complexes, mais les températures élevées de la mer dans l'océan Indien ont peut-être contribué à fournir plus d'énergie et d'humidité.</p>
+            <span class="english-block">The reasons for this are complex, but high sea temperatures in the Indian Ocean may have played a part in providing more energy and moisture.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Le passage au début de l'été a apporté un changement marqué, avec des températures atteignant près de 42°C dans certaines parties de Sydney vendredi et des avertissements de vague de chaleur sévère à extrême émis dans certaines parties de la Nouvelle-Galles du Sud.</p>
+            <span class="english-block">Moving into the start of summer has brought a marked change, with temperatures reaching almost 42C in parts of Sydney on Friday and severe to extreme heatwave warnings issued across parts of New South Wales.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">La chaleur pourrait être un signe de choses à venir, avec des prévisions à long terme, extérieures du Bureau de météorologie indiquant une chance accrue de températures inhabituellement élevées dans une grande partie de l'Australie cet été.</p>
+            <span class="english-block">The heat could be a sign of things to come, with long-range forecasts, external from the Bureau of Meteorology indicating an increased chance of unusually high temperatures across much of Australia this summer.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Les régions du nord et du sud-est du pays seront également plus secs que d'habitude.</p>
+            <span class="english-block">Northern and south-eastern parts of the country are also likely to be drier than normal.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Il y a des preuves qu'El Niño envoie des ondes à travers les modèles météorologiques partout dans le monde.</p>
+            <span class="english-block">There is evidence El Niño is sending ripples through weather patterns right around the globe.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">La saison des ouragans de l'Atlantique a apporté moins d'activité que la normale avec 10 tempêtes nommées dont un seul ouragan, Isaias.</p>
+            <span class="english-block">The Atlantic hurricane season brought less activity than normal with 10 named storms including just one hurricane, Isaias. In contrast the Pacific hurricane season was the most active on record, affecting places like Mexico and Hawaii.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">Les fortes pluies au Japon ont laissé Tokyo sur la bonne voie pour son année la plus humide jamais enregistrée, bien que dans ce cas les liens avec El Niño soient moins déterminants - avec de nombreux facteurs météorologiques complexes impliqués.</p>
+            <span class="english-block">Bouts of heavy rain in Japan have left Tokyo on course for its wettest year on record, although in this case the links with El Niño are less decisive - with many complex weather drivers involved.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">C'est également le cas au Royaume-Uni, où les prévisions initiales à long terme d'une fin douce et tempête de l'automne - rendues plus probables par El Niño - ne se sont pas réalisées.</p>
+            <span class="english-block">This is also the case in the UK, where initial long-range predictions of a mild and stormy end to autumn - made more likely by El Niño - did not come to pass.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Le mois de novembre a fini par être plus sec que d'habitude et a été le premier mois plus froid que la moyenne depuis janvier.</p>
+            <span class="english-block">November ended up drier than normal and was the first colder-than-average month since January.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">Les effets d'El Niño dureront longtemps jusqu'en 2027, les prévisionnistes disant que ce sera probablement l'année la plus chaude jamais enregistrée dans le monde.</p>
+            <span class="english-block">The effects of El Niño will linger long into 2027, with forecasters saying it is likely to be the hottest year on record globally.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">Le froid, la neige et la glace sont plus susceptibles, selon les prévisions hivernales du Met Office</p>
+            <span class="english-block">Cold, snow and ice more likely, according to Met Office winter forecast</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Le El Niño et le vortex polaire apporteront-ils de la neige au Royaume-Uni cet hiver ?</p>
+            <span class="english-block">Will El Niño and the polar vortex bring snow to the UK this winter?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">Les météorologues s'attendent à moins de gel et à plus de chauds jours à mesure que les saisons changent au Royaume-Uni.</p>
+            <span class="english-block">Expect fewer frosts and more hot days as UK seasons shift, says Met Office</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

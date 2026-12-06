@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the goats soft-launching Scottish-grown cashmere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">science</div>
+        <h1>Meet the goats soft-launching Scottish-grown cashmere</h1>
+        <div class="meta-info">
+            <span>📅 Sat, 05 Dec 2026 22:37:56 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: A herd of goats on an Angus farm is helping bring Scottish-grown cashmere back to life.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Iona porte le foulard du Commonwealth fait de cachemire de son troupeau familial, y compris (photo à droite) Heidi, Gloria et la sœur d'Iona, Isla</p>
+            <span class="english-block">Iona wears the Commonwealth scarf made with cashmere from her family flock, including (pictured from the right) Heidi, Gloria and Iona's sister Isla</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Le cashmere, doux, léger et célèbre pour son coût, est l'une des fibres naturelles les plus recherchées au monde.</p>
+            <span class="english-block">Soft, lightweight and famously expensive, cashmere is one of the world's most sought-after natural fibres.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Mais chaque écharpe ou jumper de cachemire commence par une chèvre.</p>
+            <span class="english-block">But every cashmere scarf or jumper starts with a goat.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Les usines textiles écossaises sont mondialement connues pour produire des vêtements de cachemire de luxe, mais la fibre elle-même provient généralement de pays comme la Mongolie et la Chine.</p>
+            <span class="english-block">Scotland's textile mills are world-famous for producing luxury cashmere garments, but the fibre itself is usually sourced from countries such as Mongolia and China.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Une ferme sur la côte d'Angus essaie d'offrir une alternative.</p>
+            <span class="english-block">Now, a farm on the Angus coast is trying to offer an alternative.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Dans la ferme de Lunan Bay du Dr Jillian McEwan, un troupeau en pleine croissance aide à relancer une ambition de plusieurs décennies de création d'une industrie du cachemire écossais cultivée à domicile.</p>
+            <span class="english-block">At Dr Jillian McEwan's Lunan Bay Farm, a growing herd is helping revive a decades-old ambition to create a home-grown Scottish cashmere industry.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Le Dr Jillian McEwan a introduit à l'origine des chèvres comme Honey (photo) à la ferme de Lunan Bay dans le cadre d'un projet visant à améliorer la santé du sol et à restaurer la terre.</p>
+            <span class="english-block">Dr Jillian McEwan originally introduced goats like Honey (pictured) to Lunan Bay Farm as part of a project aimed at improving soil health and restoring the land</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Lorsque Jillian et son mari Neil ont repris et étendu leur ferme familiale en 2016, la production de cachemire n'était pas partie du plan.</p>
+            <span class="english-block">When Jillian and her husband Neil took over and expanded his family farm in 2016, producing cashmere was not part of the plan.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Le couple a introduit des chèvres dans le cadre d'un projet agricole " régénératif ", espérant que les chèvres de pâturage aideraient à gérer la végétation et à réduire le risque d'incendie de forêt.</p>
+            <span class="english-block">The couple introduced goats as part of a "regenerative" farming project, hoping the grazing goats would help manage vegetation and reduce wildfire risk.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Ce qui a commencé comme un projet environnemental a rapidement pris une nouvelle direction.</p>
+            <span class="english-block">What began as an environmental project soon took on a new direction.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Jillian, qui a une formation en biochimie, a réalisé que les chèvres produisaient ce qu'elle décrit comme une "fibre précieuse étonnante" - et elle a commencé à explorer si la production de cachemire pouvait être réanimée en Écosse.</p>
+            <span class="english-block">Jillian, who has a background in biochemistry, realised the goats were producing what she describes as an "amazing precious fibre" - and she began exploring whether cashmere production could be revived in Scotland.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">"Toutes les chèvres produisent du cachemire pour se garder au chaud pendant les mois les plus froids et le jeter naturellement au printemps", a déclaré Jillian.</p>
+            <span class="english-block">"All goats produce cashmere as a way of keeping themselves warm during the colder months and naturally cast it in the spring," Jillian said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">"Les chèvres de cachemire sont spécialement élevées pour produire plus de cachemire".</p>
+            <span class="english-block">"Cashmere goats are specifically bred to produce more cashmere."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Jillian et Neil, qui ont commencé avec 30 chèvres mais ont maintenant élevé leur troupeau à environ 150, ont commencé à les élever spécifiquement pour le cachemire en 2022.</p>
+            <span class="english-block">Jillian and Neil, who started with 30 goats but have now grown their herd to about 150, began breeding them specifically for cashmere in 2022.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Rencontrez les chèvres écossaises qui produisent le meilleur cachemire.</p>
+            <span class="english-block">Meet the Scottish goats producing the finest cashmere</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">" Nous avions beaucoup de sourcils élevés de fermes voisines pensant que vous devez être fou ", a déclaré Jillian.</p>
+            <span class="english-block">"We had a lot of raised eyebrows from neighbouring farms thinking 'you must be crazy'," Jillian said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Le scepticisme était compréhensible, car les chèvres avaient la réputation d'être difficiles à gérer, avec le talent de trouver des voies à travers, sous ou au-dessus de clôtures.</p>
+            <span class="english-block">The scepticism was understandable as goats have a reputation for being difficult to manage, with a talent for finding ways through, under or over fences.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Mais Jillian croit que beaucoup de leurs bizarreries sont mal compris et ce qu'ils manquent d'obéissance, ils le compensent dans la personnalité.</p>
+            <span class="english-block">But Jillian believes many of their quirks are misunderstood and what they lack in obedience they make up for in personality.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">"Ce sont des animaux très curieux, très curieux, et ils ne sont pas timides", a dit Jillian.</p>
+            <span class="english-block">"They're very inquisitive animals, very curious, and they're not shy," Jillian said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">"Nous les décrivons plus comme des chiens avec des cornes".</p>
+            <span class="english-block">"We describe them more as dogs with horns."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Glynis est la reine du troupeau, et "se rend compte que tout le monde le sait"</p>
+            <span class="english-block">Glynis is the herd queen, and "makes sure everyone knows it"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">La raison principale pour laquelle les agriculteurs doutaient de l'entreprise de Jillian et Neil est que les chèvres ne produisent qu'une fraction de la fibre produite par les moutons.</p>
+            <span class="english-block">The main reason that farmers were doubtful about Jillian and Neil's venture is that goats produce only a fraction of the fibre yielded by sheep.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Alors que chaque brebis écossaise de 6,5 millions peut produire entre trois et cinq kilogrammes de laine par an, une chèvre de cachemire ne produit que 100 à 200 grammes, dont seulement la moitié est adaptée à l'usage dans les vêtements.</p>
+            <span class="english-block">While each of Scotland's 6.5 million sheep can produce between three and five kilograms of fleece a year, a cashmere goat yields just 100 to 200 grammes, with only about half of that suitable for use in garments.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">En conséquence, il faut la laine annuelle de quatre à six chèvres pour produire suffisamment de fibres pour un seul jumper.</p>
+            <span class="english-block">As a result, it takes the annual fleece of four to six goats to produce enough fibre for a single jumper.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">"C'est ce qui rend le cachemire si précieux", a dit Jillian.</p>
+            <span class="english-block">"That's what makes cashmere so precious," Jillian said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">"C'est léger et mou comme un nuage, c'est absolument beau".</p>
+            <span class="english-block">"It's light and fluffy like a cloud, it's absolutely beautiful."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Les chèvres de cachemire cultivent un sous-vêtement dense pendant les mois d'hiver pour les protéger du froid.</p>
+            <span class="english-block">Cashmere goats grow a dense undercoat during the winter months to protect them from the cold.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Le cachemire fraîchement récolté contient à la fois des poils de garde à la fois mous et grossiers, qui doivent être séparés pendant la transformation.</p>
+            <span class="english-block">Freshly harvested cashmere contains both the soft-fibre and coarser guard hairs, which must be separated during processing.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Après nettoyage et décapitation, la fine fibre de cachemire est prête à être tournée en fil et transformée en vêtements</p>
+            <span class="english-block">After cleaning and dehairing, the fine cashmere fibre is ready to be spun into yarn and transformed into garments</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Le cashmere utilisable d'une seule chèvre étant si rare, la production de la ferme reste sélective, avec des produits tels que des fils de cashmere tressés à la main et des bottes de bébé en cashmere tricotées à la main.</p>
+            <span class="english-block">With usable cashmere from a single goat so scarce, the farm's output remains select, with products such as hand-spun cashmere yarns and hand-knitted cashmere baby booties.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Cette exclusivité a permis d'attirer un nombre considérable de fidèles.</p>
+            <span class="english-block">That exclusivity has helped attract a dedicated following.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Jillian dit que les amateurs de fibres voyagent régulièrement depuis les États-Unis pour visiter la ferme, attirés par l'occasion de rencontrer les chèvres, de voir où le cachemire est produit et d'acheter des fibres avec une lignée écossaise entièrement traçable.</p>
+            <span class="english-block">Jillian says fibre enthusiasts regularly travel from as far afield as the United States to visit the farm, drawn by the chance to meet the goats, see where the cashmere is produced, and buy fibre with a fully traceable Scottish lineage.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Mais alors que beaucoup arrivent intéressés par la fibre, Jillian dit qu'ils partent souvent en parlant des chèvres.</p>
+            <span class="english-block">But while many arrive interested in the fibre, Jillian says they often leave talking about the goats.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">"Ce qui surprend tout le monde quand ils viennent nous voir, c'est leur amitié", a- t- elle dit.</p>
+            <span class="english-block">"What surprises everyone when they come and visit is how friendly they are," she said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">"Ils ont le plus merveilleux tempérament et la plus merveilleuse personnalité".</p>
+            <span class="english-block">"They've got the most wonderful temperament and personality."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Pour certains visiteurs, cette connexion devient le point culminant du voyage.</p>
+            <span class="english-block">For some visitors, that connection becomes the highlight of the trip.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">"Je pense que les gens en tirent beaucoup et le côté thérapeutique d'être autour des chèvres", a dit Jillian.</p>
+            <span class="english-block">"I think people get a lot out of them and the therapeutic side of being around goats," Jillian said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">"Vous avez une journée fatigante devant votre ordinateur et vous venez ici et vous vous asseyez avec les chèvres et vous vous sentez tellement plus détendu".</p>
+            <span class="english-block">"You have a tiring day in front of your computer and you come here and sit with the goats and you just feel so much more relaxed."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">"Les chèvres sont si spéciales parce qu'elles sont des animaux très curieux, très curieux et comme vous pouvez le voir, elles ne sont pas timides", a dit Jillian</p>
+            <span class="english-block">"Goats are so special because they're very inquisitive animals, very curious and as you can see, they're not shy," said Jillian</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">L'idée de produire du cachemire écossais n'était pas tout à fait nouvelle.</p>
+            <span class="english-block">The idea of producing Scottish cashmere was not entirely new.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">À partir des années 1980, les producteurs écossais ont travaillé avec des chercheurs et des usines textiles pour établir une industrie du cachemire cultivé à domicile.</p>
+            <span class="english-block">Starting in the 1980s, Scottish growers worked with researchers and textile mills to establish a home-grown cashmere industry.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Le projet s'est appuyé sur la génétique des chèvres de l'Écosse, de l'Islande, de la Nouvelle-Zélande, de la Tasmanie et de la Sibérie, dans le but de développer des chèvres capables de produire du cachemire de haute qualité en Écosse, comparable au cachemire asiatique.</p>
+            <span class="english-block">The project drew on goat genetics from Scotland, Iceland, New Zealand, Tasmania and Siberia, in an effort to develop goats capable of producing high-quality cashmere in Scotland, comparable to Asian cashmere.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Mais les fluctuations des prix et les défis de transformation ont finalement amené de nombreux agriculteurs à abandonner la production de cachemire au début des années 2000.</p>
+            <span class="english-block">But fluctuating prices and processing challenges eventually led many farmers to abandon cashmere production in the early 2000s.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">Certaines chèvres de ce projet ont survécu longtemps après la disparition de l'industrie, et les descendants de ces animaux ont formé les fondations du troupeau de la ferme de la baie de Lunan.</p>
+            <span class="english-block">Some of the goats from that project survived long after the industry faded, and descendants of those animals formed the foundations of the herd at Lunan Bay Farm.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">Iona (à gauche) est une fille de cachemire de huit mois. Isobel (à droite) est également de huit mois et un bébé à bouteille "qui pense être plus humaine que chèvre".</p>
+            <span class="english-block">Iona (left) is an eight-month-old cashmere kid. Isobel (right) is also eight months old and a bottle baby "who thinks she's more human than goat."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Jillian pense que les attitudes ont changé depuis ces premières tentatives de créer une industrie du cachemire écossais.</p>
+            <span class="english-block">Jillian believes attitudes have changed since those first attempts to create a Scottish cashmere industry.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">Elle dit que l'intérêt croissant pour la mode durable et les textiles traçables contribue à stimuler la demande, les visiteurs désireux de voir les animaux derrière le produit fini et de comprendre le voyage de la chèvre au vêtement.</p>
+            <span class="english-block">She says growing interest in sustainable fashion and traceable textiles is helping drive demand, with visitors keen to see the animals behind the finished product and understand the journey from goat to garment.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="235.0" data-end="240.0">
+            <p class="french-block">"L'Écosse est si incroyable dans la fabrication et l'ingénierie, nous avons développé tous les équipements spécialisés pour transformer ce qui est effectivement une poignée de plume de sous-vêtements de chèvre en ces vêtements finis étonnants pour lesquels nous sommes célèbres", a- t- elle dit.</p>
+            <span class="english-block">"Scotland's so amazing at manufacturing and engineering, we developed all the specialist equipment to turn what's effectively a handful of fluff from the undercoat of a goat into these amazing finished garments that we're famous for," she said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="240.0" data-end="245.0">
+            <p class="french-block">"Ce que nous faisons ici en Écosse est très unique.</p>
+            <span class="english-block">"It's very unique what we're doing here in Scotland.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="245.0" data-end="250.0">
+            <p class="french-block">"Je pense que nous sommes au bord d'une vague de gens qui apprécient vraiment les textiles écossais durables".</p>
+            <span class="english-block">"I think we're on the cusp of a wave of people really valuing sustainable Scottish textiles."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="250.0" data-end="255.0">
+            <p class="french-block">La reine Glynis frappe régulièrement les visiteurs pour leur faire gratter l'oreille ou leur faire frapper la barbe.</p>
+            <span class="english-block">Queen Glynis regularly paws at visitors to demand an ear scratch or a beard stroke</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="255.0" data-end="260.0">
+            <p class="french-block">Plus tôt cette année, la ferme a atteint une étape importante avec le lancement de la Commonwealth Scarf, créée avec Johnstons d'Elgin, la moulinée de cachemire écossaise fondée en 1797.</p>
+            <span class="english-block">Earlier this year, the farm reached a major milestone with the launch of the Commonwealth Scarf, created with Johnstons of Elgin, the Scottish cashmere mill founded in 1797.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="260.0" data-end="265.0">
+            <p class="french-block">Il utilise du cachemire de la ferme de Lunan Bay et d'autres producteurs du Commonwealth, que Jillian a décrit comme "un moment énorme pour nous".</p>
+            <span class="english-block">It uses cashmere from Lunan Bay Farm and other Commonwealth producers, which Jillian described as "a huge moment for us".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="265.0" data-end="270.0">
+            <p class="french-block">"Quand nous avons peigné la première chèvre il y a plusieurs années, qui aurait pensé que nous pouvions produire du cachemire à partir d'une de nos chèvres?" a- t- elle dit.</p>
+            <span class="english-block">"Who would have thought several years ago when we were combing out the first goat and thought, 'could we actually produce cashmere from one of our goats?'," she said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="270.0" data-end="275.0">
+            <p class="french-block">Gloria, 4 ans, se bat pour la place de Glynis comme reine du troupeau.</p>
+            <span class="english-block">Gloria, 4, is said to be vying for Glynis's spot as herd queen</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="275.0" data-end="280.0">
+            <p class="french-block">L'intérêt croissant pour le cachemire écossais signifie que les ambitions de Jillian sont loin d'être terminées.</p>
+            <span class="english-block">Growing interest in Scottish-grown cashmere means Jillian's ambitions are far from over.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="280.0" data-end="285.0">
+            <p class="french-block">S'appuyant sur l'expertise scientifique qui l'a amenée à la recherche en biochimie et biotechnologie dans l'agriculture, elle espère étendre le troupeau à entre 300 et 400 chèvres, tout en utilisant des techniques de reproduction avancées, semblables à la FIV, pour produire plus d'animaux avec des fibres de haute qualité.</p>
+            <span class="english-block">Drawing on the scientific expertise that took her from biochemistry and biotechnology research into farming, she hopes to expand the herd to between 300 and 400 goats, while using advanced breeding techniques, similar to IVF, to produce more animals with high quality fibre.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="285.0" data-end="290.0">
+            <p class="french-block">Si elle réussit, elle pourrait aider à accroître l'offre de cachemire écossais à un moment où de plus en plus de consommateurs recherchent des textiles produits localement et entièrement traçables.</p>
+            <span class="english-block">If successful, it could help increase the supply of Scottish cashmere at a time when more consumers are seeking locally produced and fully-traceable textiles.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="290.0" data-end="295.0">
+            <p class="french-block">"C'est un moment passionnant pour être impliqué dans la production de cachemire", a déclaré Jillian.</p>
+            <span class="english-block">"It's an exciting time to be involved with cashmere production," said Jillian.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
