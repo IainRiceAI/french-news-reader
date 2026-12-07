@@ -1,7 +1,7 @@
 # Meet the goats soft-launching Scottish-grown cashmere
 
 **BBC Original Link:** [https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss](https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss)  
-**Published:** Sat, 05 Dec 2026 22:37:56 GMT  
+**Published:** Sun, 06 Dec 2026 08:02:46 GMT  
 
 ---
 
@@ -219,7 +219,7 @@
 
 ### Section 27
 
-**🇬🇧 EN:** Cashmere goats grow a dense undercoat during the winter months to protect them from the cold.
+**🇬🇧 EN:** Cashmere goats grow a dense undercoat during the winter months to protect them from the cold
 
 **🇫🇷 FR:** *Les chèvres de cachemire cultivent un sous-vêtement dense pendant les mois d'hiver pour les protéger du froid.*
 

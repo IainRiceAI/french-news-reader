@@ -1,7 +1,7 @@
 # Five celestial events to look out for this winter
 
 **BBC Original Link:** [https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=rss](https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=rss)  
-**Published:** Sun, 06 Dec 2026 00:49:54 GMT  
+**Published:** Sun, 06 Dec 2026 09:49:06 GMT  
 
 ---
 
@@ -75,9 +75,9 @@
 
 ### Section 9
 
-**🇬🇧 EN:** NASA defines a supermoon as a full Moon that occurs when the Moon is within 90% of its closest approach to Earth.  For observers, the most noticeable difference will be the Moon's brightness.
+**🇬🇧 EN:** Although not an official astronomical term, a supermoon is generally used to describe a full Moon that occurs when the Moon is at or near its closest point to Earth in its orbit, known as perigee. It can appear slightly larger and brighter than usual.
 
-**🇫🇷 FR:** *La NASA définit une superlune comme une pleine lune qui se produit lorsque la Lune est à moins de 90% de son approche la plus proche de la Terre.*
+**🇫🇷 FR:** *Bien que ce ne soit pas un terme astronomique officiel, une superlune est généralement utilisée pour décrire une pleine lune qui se produit lorsque la Lune est à ou près de son point le plus proche de la Terre dans son orbite, connu sous le nom de périge.*
 
 ---
 
@@ -115,13 +115,29 @@
 
 ### Section 14
 
-**🇬🇧 EN:** It is when the Earth's axis is tilted at its furthest point from the Sun. On the winter solstice, the UK only sees seven hours, 49 minutes and 41 seconds of daylight – almost nine hours fewer than during the summer solstice.
+**🇬🇧 EN:** It occurs when the northern hemisphere is tilted furthest away from the Sun.
 
-**🇫🇷 FR:** *Le soleil est le plus proche de la Terre. Le solstice d'hiver, le Royaume-Uni ne voit que sept heures, 49 minutes et 41 secondes de lumière du jour.*
+**🇫🇷 FR:** *Elle survient lorsque l'hémisphère nord est le plus éloigné du Soleil.*
 
 ---
 
 ### Section 15
+
+**🇬🇧 EN:** The amount of daylight on the winter solstice varies across the UK, with fewer hours of daylight the further north you go.
+
+**🇫🇷 FR:** *La quantité de lumière du jour au solstice d'hiver varie dans tout le Royaume-Uni, avec moins d'heures de lumière du jour au nord.*
+
+---
+
+### Section 16
+
+**🇬🇧 EN:** London will see around seven hours and 50 minutes of daylight, almost nine hours fewer than during the summer solstice, while Lerwick in Shetland will see just five hours and 49 minutes.
+
+**🇫🇷 FR:** *Londres verra environ sept heures et 50 minutes de lumière du jour, soit près de neuf heures de moins que pendant le solstice d'été, tandis que Lerwick, dans les Shetlands, ne verra que cinq heures et 49 minutes.*
+
+---
+
+### Section 17
 
 **🇬🇧 EN:** The solstice is actually a specific moment in time, not a whole day, and in 2026 it happens at 20:50 GMT on 21 December.
 
@@ -129,31 +145,39 @@
 
 ---
 
-### Section 16
-
-**🇬🇧 EN:** We have solstices because the Earth is tilted on its axis by 23.5 degrees, which affects which part of the planet's surface the Sun is directly overhead at any given time.
-
-**🇫🇷 FR:** *Nous avons des solstices parce que la Terre est inclinée sur son axe de 23,5 degrés, ce qui affecte la partie de la surface de la planète où le Soleil est directement au-dessus à un moment donné.*
-
----
-
-### Section 17
-
-**🇬🇧 EN:** Technically it is not something you can go out and watch but as celestial events go it is a moment a lot of people really look forward to, marking the slow shift away from shorter, darker days.
-
-**🇫🇷 FR:** *Techniquement, ce n'est pas quelque chose que vous pouvez sortir et regarder, mais à mesure que les événements célestes se déroulent, c'est un moment que beaucoup de gens attendent vraiment, marquant le lent changement de jour plus court et plus sombre.*
-
----
-
 ### Section 18
 
-**🇬🇧 EN:** Many travel to watch the sunrise at the ancient monument Stonehenge, which was built to align with the sun on the solstices.  This year, there is free entry to Stonehenge on the morning of 22 December so people can watch the sunrise that falls closest to the moment of the winter solstice.
+**🇬🇧 EN:** We have solstices because the Earth is tilted on its axis by approximately 23.5 degrees, which affects which part of the planet's surface the Sun is directly overhead at any given time.
 
-**🇫🇷 FR:** *Beaucoup de gens se rendent à Stonehenge pour voir le lever du soleil, dans l'ancien monument de Stonehenge, qui a été construit pour s'aligner sur le soleil lors des solstices.*
+**🇫🇷 FR:** *Nous avons des solstices parce que la Terre est inclinée sur son axe d'environ 23,5 degrés, ce qui affecte la partie de la surface de la planète où le Soleil est directement au-dessus à un moment donné.*
 
 ---
 
 ### Section 19
+
+**🇬🇧 EN:** Technically it is not something you can go out and watch but as celestial events go it is a moment a lot of people really look forward to, marking the gradual return of longer, lighter days.
+
+**🇫🇷 FR:** *Techniquement, ce n'est pas quelque chose que vous pouvez sortir et regarder, mais à mesure que les événements célestes se déroulent, c'est un moment que beaucoup de gens attendent vraiment, marquant le retour graduel de jours plus longs et plus légers.*
+
+---
+
+### Section 20
+
+**🇬🇧 EN:** Many travel to watch the sunrise at the ancient monument Stonehenge, which was built to align with the Sun on the solstices.
+
+**🇫🇷 FR:** *Beaucoup voyagent pour voir le lever du soleil à l'ancienne statue de Stonehenge, construite pour s'aligner sur le Soleil lors des solstices.*
+
+---
+
+### Section 21
+
+**🇬🇧 EN:** This year, there is free entry to Stonehenge on the morning of 22 December so people can watch the sunrise that falls closest to the moment of the winter solstice.
+
+**🇫🇷 FR:** *Cette année, l'entrée à Stonehenge est libre le matin du 22 décembre, afin que les gens puissent observer le lever du soleil qui tombe le plus près du moment du solstice d'hiver.*
+
+---
+
+### Section 22
 
 **🇬🇧 EN:** This is one of the most famous and unusual comets in the solar system.
 
@@ -161,7 +185,7 @@
 
 ---
 
-### Section 20
+### Section 23
 
 **🇬🇧 EN:** It is named after the German astronomer Johann Franz Encke, who calculated its orbit in the early 19th century and discovered Comet 2P/Encke's small, planet-like path around the Sun, which is rare for a comet.
 
@@ -169,7 +193,7 @@
 
 ---
 
-### Section 21
+### Section 24
 
 **🇬🇧 EN:** Current comet forecasts suggest that Comet 2P/Encke could become one of the brighter comets visible from the UK during early 2027.
 
@@ -177,7 +201,7 @@
 
 ---
 
-### Section 22
+### Section 25
 
 **🇬🇧 EN:** You will need to stay across the latest weather forecast to find the clearest skies.
 
@@ -185,7 +209,7 @@
 
 ---
 
-### Section 23
+### Section 26
 
 **🇬🇧 EN:** Meteor showers are expected from December to January
 
@@ -193,7 +217,7 @@
 
 ---
 
-### Section 24
+### Section 27
 
 **🇬🇧 EN:** Meteors, or shooting stars, are tiny pieces of debris from a comet or an asteroid that pass through the Earth's atmosphere, at speeds of up to 150,000mph (241,000km/h). They vaporise and create beautiful streaks of light as they disintegrate.
 
@@ -201,7 +225,7 @@
 
 ---
 
-### Section 25
+### Section 28
 
 **🇬🇧 EN:** The first of three meteor showers this winter, the Geminids, will be visible from 4 December, peaking on the 14 December. This is possibly one of the best meteor showers to light up UK skies, with up to 120 meteors per hour visible at its peak under dark skies.
 
@@ -209,7 +233,7 @@
 
 ---
 
-### Section 26
+### Section 29
 
 **🇬🇧 EN:** This year offers particularly favourable viewing, with minimal moonlight interference expected on 14 December. A waxing crescent moon will set early in the evening, around 21:20 GMT in the UK, leaving dark skies for the peak viewing hours after midnight.
 
@@ -217,7 +241,7 @@
 
 ---
 
-### Section 27
+### Section 30
 
 **🇬🇧 EN:** The Ursid meteor shower then runs between 17 to 26 December, peaking around 22 December. It generally has a rate of just five to ten shooting stars an hour, so is not easy to spot with the naked eye even on a clear night.
 
@@ -225,7 +249,7 @@
 
 ---
 
-### Section 28
+### Section 31
 
 **🇬🇧 EN:** However, the Quadrantids are active from 28 December until mid-January and are one of the strongest meteor showers of the year. They peak over the UK between 3 and 4 January 2027.
 
@@ -233,7 +257,7 @@
 
 ---
 
-### Section 29
+### Section 32
 
 **🇬🇧 EN:** Mars is expected to be clearly visible in the night sky when the red planet reaches opposition on 19 February 2027
 
@@ -241,47 +265,55 @@
 
 ---
 
-### Section 30
-
-**🇬🇧 EN:** When a planet is in 'opposition', it is at its closest point in its orbit to Earth.
-
-**🇫🇷 FR:** *Quand une planète est en "opposition", elle est au point le plus proche de la Terre.*
-
----
-
-### Section 31
-
-**🇬🇧 EN:** You will need your telescopes at the ready to start 2027, as several planets will be visible after dark.
-
-**🇫🇷 FR:** *Vous aurez besoin de vos télescopes prêts pour le début de 2027, car plusieurs planètes seront visibles après la tombée de la nuit.*
-
----
-
-### Section 32
-
-**🇬🇧 EN:** Look out for Venus beaming in the pre-dawn sky, as it reaches its greatest western elongation on 3 January.
-
-**🇫🇷 FR:** *Attention à la Vénus qui rayonne dans le ciel avant l'aube, car elle atteint son plus grand allongement occidental le 3 janvier.*
-
----
-
 ### Section 33
 
-**🇬🇧 EN:** Jupiter will be approaching opposition on 11 February and dazzling as it does so. Mars is also expected to illuminate the night sky when the red planet reaches opposition on 19 February 2027.
+**🇬🇧 EN:** When a planet is in 'opposition', it appears opposite the Sun in the sky as viewed from Earth. This occurs when Earth passes between the Sun and a planet whose orbit lies outside Earth's own.
 
-**🇫🇷 FR:** *Jupiter approchera de l'opposition le 11 février et brille à mesure qu'il le fait. Mars devrait également éclairer le ciel nocturne lorsque la planète rouge atteindra l'opposition le 19 février 2027.*
+**🇫🇷 FR:** *Lorsqu'une planète est en "opposition", elle apparaît en face du Soleil dans le ciel vu depuis la Terre.*
 
 ---
 
 ### Section 34
 
-**🇬🇧 EN:** All planets within the Solar System follow an orbital path around the Sun. At specific intervals, Earth aligns directly between the Sun and another planet.
+**🇬🇧 EN:** The planet is generally near its closest approach to Earth, making it a particularly good time to observe it.
 
-**🇫🇷 FR:** *Toutes les planètes du système solaire suivent une trajectoire orbitale autour du Soleil.*
+**🇫🇷 FR:** *La planète est généralement proche de sa proximité avec la Terre, ce qui en fait un bon moment pour l'observer.*
 
 ---
 
 ### Section 35
+
+**🇬🇧 EN:** There will be plenty for planet watchers to enjoy at the start of 2027, with several planets visible to the naked eye.
+
+**🇫🇷 FR:** *Il y aura beaucoup à apprécier pour les observateurs de planètes au début de 2027, avec plusieurs planètes visibles à l'œil nu.*
+
+---
+
+### Section 36
+
+**🇬🇧 EN:** Look out for Venus beaming in the pre-dawn sky as it reaches its greatest western elongation on 3 January, when it appears furthest west of the Sun in the sky.
+
+**🇫🇷 FR:** *Attention à Vénus qui rayonne dans le ciel avant l'aube, car il atteint son allongement occidental le 3 janvier, quand il apparaît le plus à l'ouest du Soleil dans le ciel.*
+
+---
+
+### Section 37
+
+**🇬🇧 EN:** Jupiter will be dazzling in the night sky as it reaches opposition on 11 February. Mars is also expected to illuminate the night sky when the red planet reaches opposition on 19 February 2027.
+
+**🇫🇷 FR:** *Jupiter sera éblouissant dans le ciel nocturne alors qu'il atteint l'opposition le 11 février. Mars devrait également éclairer le ciel nocturne lorsque la planète rouge atteindra l'opposition le 19 février 2027.*
+
+---
+
+### Section 38
+
+**🇬🇧 EN:** While all three planets are visible to the naked eye, binoculars or a telescope will allow you to see more detail.
+
+**🇫🇷 FR:** *Bien que les trois planètes soient visibles à l'œil nu, un binocule ou un télescope vous permettra de voir plus de détails.*
+
+---
+
+### Section 39
 
 **🇬🇧 EN:** Geminid meteor shower to bring up to 120 multi-coloured meteors per hour to UK skies
 
@@ -289,7 +321,7 @@
 
 ---
 
-### Section 36
+### Section 40
 
 **🇬🇧 EN:** Expect fewer frosts and more hot days as UK seasons shift, says Met Office
 
