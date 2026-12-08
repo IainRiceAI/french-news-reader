@@ -1,183 +1,183 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-12-07 06:01:07  
+Generated on: 2026-12-08 06:01:03  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **Hospital bosses given one month to draw up plans to end corridor care**
-   - **Published:** Mon, 07 Dec 2026 00:56:27 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_Hospital_bosses_given_one_month_to_draw_.md](top-stories_article_1_Hospital_bosses_given_one_month_to_draw_.md)
+1. **Watch: What we know about UK's under-16s social media ban**
+   - **Published:** Mon, 07 Dec 2026 22:27:46 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_Watch_What_we_know_about_UKs_under-16s_s.md](top-stories_article_1_Watch_What_we_know_about_UKs_under-16s_s.md)
 
-2. **Eisenkot says he's ready to form Israeli government**
-   - **Published:** Mon, 07 Dec 2026 01:32:32 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_Eisenkot_says_hes_ready_to_form_Israeli_.md](top-stories_article_2_Eisenkot_says_hes_ready_to_form_Israeli_.md)
+2. **Girl awarded George Cross for heroism during Southport attack**
+   - **Published:** Tue, 08 Dec 2026 00:56:17 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_Girl_awarded_George_Cross_for_heroism_du.md](top-stories_article_2_Girl_awarded_George_Cross_for_heroism_du.md)
 
-3. **Watch: What hurdles remain for Eisenkot to become Israel's next PM?**
-   - **Published:** Sun, 06 Dec 2026 22:51:59 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Watch_What_hurdles_remain_for_Eisenkot_t.md](top-stories_article_3_Watch_What_hurdles_remain_for_Eisenkot_t.md)
+3. **Has Burnham's pledge to end homelessness by Christmas hit a rough patch?**
+   - **Published:** Tue, 08 Dec 2026 01:23:26 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_Has_Burnhams_pledge_to_end_homelessness_.md](top-stories_article_3_Has_Burnhams_pledge_to_end_homelessness_.md)
 
-4. **Kevin Godley: 10cc star and music video pioneer dies aged 81**
-   - **Published:** Sun, 06 Dec 2026 21:45:56 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_Kevin_Godley_10cc_star_and_music_video_p.md](top-stories_article_4_Kevin_Godley_10cc_star_and_music_video_p.md)
+4. **AI told the BBC how to build and detonate a bomb**
+   - **Published:** Mon, 07 Dec 2026 22:59:23 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_AI_told_the_BBC_how_to_build_and_detonat.md](top-stories_article_4_AI_told_the_BBC_how_to_build_and_detonat.md)
 
-5. **Why reading to kids can boost their life chances**
-   - **Published:** Mon, 07 Dec 2026 00:08:46 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_Why_reading_to_kids_can_boost_their_life.md](top-stories_article_5_Why_reading_to_kids_can_boost_their_life.md)
+5. **Nasa publishes first images of the Universe from new space telescope**
+   - **Published:** Mon, 07 Dec 2026 21:42:06 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_Nasa_publishes_first_images_of_the_Unive.md](top-stories_article_5_Nasa_publishes_first_images_of_the_Unive.md)
 
-6. **Fighter jet downed near Hormuz was 'friendly fire' incident, US military says**
-   - **Published:** Mon, 07 Dec 2026 00:45:21 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_Fighter_jet_downed_near_Hormuz_was_frien.md](top-stories_article_6_Fighter_jet_downed_near_Hormuz_was_frien.md)
+6. **Stars of Avengers: Doomsday keep it spoiler-free at UK fan event**
+   - **Published:** Mon, 07 Dec 2026 23:30:17 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Stars_of_Avengers_Doomsday_keep_it_spoil.md](top-stories_article_6_Stars_of_Avengers_Doomsday_keep_it_spoil.md)
 
-7. **New plot lines and corners of Hogwarts – Harry Potter cast on the new TV show**
-   - **Published:** Mon, 07 Dec 2026 01:20:04 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_New_plot_lines_and_corners_of_Hogwarts__.md](top-stories_article_7_New_plot_lines_and_corners_of_Hogwarts__.md)
+7. **I'm A Celebrity 2026 winner crowned in series final**
+   - **Published:** Mon, 07 Dec 2026 22:47:03 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Im_A_Celebrity_2026_winner_crowned_in_se.md](top-stories_article_7_Im_A_Celebrity_2026_winner_crowned_in_se.md)
 
-8. **'No doubt' Man City chairman knew of disguised funding, says new 958-page document**
-   - **Published:** Sun, 06 Dec 2026 18:46:09 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_No_doubt_Man_City_chairman_knew_of_disgu.md](top-stories_article_8_No_doubt_Man_City_chairman_knew_of_disgu.md)
+8. **Pentagon prepares to pull troops from Europe and halt Ukraine aid if US government shuts down**
+   - **Published:** Tue, 08 Dec 2026 03:23:34 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_Pentagon_prepares_to_pull_troops_from_Eu.md](top-stories_article_8_Pentagon_prepares_to_pull_troops_from_Eu.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Eisenkot says he's ready to form Israeli government**
-   - **Published:** Mon, 07 Dec 2026 01:32:32 GMT
-   - **Read Parallel Translation:** [world_article_9_Eisenkot_says_hes_ready_to_form_Israeli_.md](world_article_9_Eisenkot_says_hes_ready_to_form_Israeli_.md)
+1. **Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM**
+   - **Published:** Mon, 07 Dec 2026 15:21:07 GMT
+   - **Read Parallel Translation:** [world_article_9_Eisenkot_in_talks_to_broaden_coalition_a.md](world_article_9_Eisenkot_in_talks_to_broaden_coalition_a.md)
 
-2. **Fighter jet downed near Hormuz was 'friendly fire' incident, US military says**
-   - **Published:** Mon, 07 Dec 2026 00:45:21 GMT
-   - **Read Parallel Translation:** [world_article_10_Fighter_jet_downed_near_Hormuz_was_frien.md](world_article_10_Fighter_jet_downed_near_Hormuz_was_frien.md)
+2. **Eisenkot's plan could make him Israel's next PM - but it's a gamble**
+   - **Published:** Mon, 07 Dec 2026 13:10:26 GMT
+   - **Read Parallel Translation:** [world_article_10_Eisenkots_plan_could_make_him_Israels_ne.md](world_article_10_Eisenkots_plan_could_make_him_Israels_ne.md)
 
-3. **One year on from Bondi Beach shooting, Australia remembers**
-   - **Published:** Sun, 06 Dec 2026 13:04:25 GMT
-   - **Read Parallel Translation:** [world_article_11_One_year_on_from_Bondi_Beach_shooting_Au.md](world_article_11_One_year_on_from_Bondi_Beach_shooting_Au.md)
+3. **Nvidia shares fall further as Huang's affair delays financial filing**
+   - **Published:** Mon, 07 Dec 2026 21:16:30 GMT
+   - **Read Parallel Translation:** [world_article_11_Nvidia_shares_fall_further_as_Huangs_aff.md](world_article_11_Nvidia_shares_fall_further_as_Huangs_aff.md)
 
-4. **New 23-hour-a-day Wall Street trading kicks off in Asia**
-   - **Published:** Mon, 07 Dec 2026 04:25:00 GMT
-   - **Read Parallel Translation:** [world_article_12_New_23-hour-a-day_Wall_Street_trading_ki.md](world_article_12_New_23-hour-a-day_Wall_Street_trading_ki.md)
+4. **Belgian murderer swaps clothes with daughter to escape prison**
+   - **Published:** Mon, 07 Dec 2026 17:08:23 GMT
+   - **Read Parallel Translation:** [world_article_12_Belgian_murderer_swaps_clothes_with_daug.md](world_article_12_Belgian_murderer_swaps_clothes_with_daug.md)
 
 ---
 
 ### Section: BUSINESS
 
-1. **New 23-hour-a-day Wall Street trading kicks off in Asia**
-   - **Published:** Mon, 07 Dec 2026 04:25:00 GMT
-   - **Read Parallel Translation:** [business_article_13_New_23-hour-a-day_Wall_Street_trading_ki.md](business_article_13_New_23-hour-a-day_Wall_Street_trading_ki.md)
+1. **'Not good' - Nvidia's top lawyer details finding out about Jensen Huang's affair with alleged spy**
+   - **Published:** Tue, 08 Dec 2026 01:09:29 GMT
+   - **Read Parallel Translation:** [business_article_13_Not_good_-_Nvidias_top_lawyer_details_fi.md](business_article_13_Not_good_-_Nvidias_top_lawyer_details_fi.md)
 
-2. **Will more budget airlines go bankrupt and ticket prices go up?**
-   - **Published:** Mon, 07 Dec 2026 00:05:38 GMT
-   - **Read Parallel Translation:** [business_article_14_Will_more_budget_airlines_go_bankrupt_an.md](business_article_14_Will_more_budget_airlines_go_bankrupt_an.md)
+2. **Social media to be banned for under-16s from May**
+   - **Published:** Mon, 07 Dec 2026 22:30:03 GMT
+   - **Read Parallel Translation:** [business_article_14_Social_media_to_be_banned_for_under-16s_.md](business_article_14_Social_media_to_be_banned_for_under-16s_.md)
 
-3. **Dodging rounds and ditching impulse buys – three ways to save in December**
-   - **Published:** Mon, 07 Dec 2026 00:05:33 GMT
-   - **Read Parallel Translation:** [business_article_15_Dodging_rounds_and_ditching_impulse_buys.md](business_article_15_Dodging_rounds_and_ditching_impulse_buys.md)
+3. **Nvidia shares fall further as Huang's affair delays financial filing**
+   - **Published:** Mon, 07 Dec 2026 21:16:30 GMT
+   - **Read Parallel Translation:** [business_article_15_Nvidia_shares_fall_further_as_Huangs_aff.md](business_article_15_Nvidia_shares_fall_further_as_Huangs_aff.md)
 
-4. **Business secretary warns against laws to slow AI development**
-   - **Published:** Sun, 06 Dec 2026 14:43:37 GMT
-   - **Read Parallel Translation:** [business_article_16_Business_secretary_warns_against_laws_to.md](business_article_16_Business_secretary_warns_against_laws_to.md)
+4. **Moment French billionaire is slapped in the face as he arrives at court**
+   - **Published:** Tue, 08 Dec 2026 02:05:35 GMT
+   - **Read Parallel Translation:** [business_article_16_Moment_French_billionaire_is_slapped_in_.md](business_article_16_Moment_French_billionaire_is_slapped_in_.md)
 
 ---
 
 ### Section: TECHNOLOGY
 
-1. **India wants to be a chip powerhouse. What's standing in its way?**
-   - **Published:** Mon, 07 Dec 2026 00:28:13 GMT
-   - **Read Parallel Translation:** [technology_article_17_India_wants_to_be_a_chip_powerhouse_What.md](technology_article_17_India_wants_to_be_a_chip_powerhouse_What.md)
+1. **'Not good' - Nvidia's top lawyer details finding out about Jensen Huang's affair with alleged spy**
+   - **Published:** Tue, 08 Dec 2026 01:09:29 GMT
+   - **Read Parallel Translation:** [technology_article_17_Not_good_-_Nvidias_top_lawyer_details_fi.md](technology_article_17_Not_good_-_Nvidias_top_lawyer_details_fi.md)
 
-2. **Hits, misses and hidden gems - the games that made 2026**
-   - **Published:** Sun, 06 Dec 2026 10:17:43 GMT
-   - **Read Parallel Translation:** [technology_article_18_Hits_misses_and_hidden_gems_-_the_games_.md](technology_article_18_Hits_misses_and_hidden_gems_-_the_games_.md)
+2. **Seven key questions about the UK's social media ban for under-16s**
+   - **Published:** Mon, 07 Dec 2026 22:30:14 GMT
+   - **Read Parallel Translation:** [technology_article_18_Seven_key_questions_about_the_UKs_social.md](technology_article_18_Seven_key_questions_about_the_UKs_social.md)
 
-3. **OpenAI and Anthropic say their discovery prompted US encryption warning**
-   - **Published:** Sat, 05 Dec 2026 20:56:26 GMT
-   - **Read Parallel Translation:** [technology_article_19_OpenAI_and_Anthropic_say_their_discovery.md](technology_article_19_OpenAI_and_Anthropic_say_their_discovery.md)
+3. **Social media to be banned for under-16s from May**
+   - **Published:** Mon, 07 Dec 2026 22:30:03 GMT
+   - **Read Parallel Translation:** [technology_article_19_Social_media_to_be_banned_for_under-16s_.md](technology_article_19_Social_media_to_be_banned_for_under-16s_.md)
 
-4. **Keep AI under human control or risk extinction, Anthropic investor warns**
-   - **Published:** Sat, 05 Dec 2026 10:59:40 GMT
-   - **Read Parallel Translation:** [technology_article_20_Keep_AI_under_human_control_or_risk_exti.md](technology_article_20_Keep_AI_under_human_control_or_risk_exti.md)
+4. **Nvidia shares fall further as Huang's affair delays financial filing**
+   - **Published:** Mon, 07 Dec 2026 21:16:30 GMT
+   - **Read Parallel Translation:** [technology_article_20_Nvidia_shares_fall_further_as_Huangs_aff.md](technology_article_20_Nvidia_shares_fall_further_as_Huangs_aff.md)
 
 ---
 
 ### Section: SCIENCE
 
-1. **Five celestial events to look out for this winter**
-   - **Published:** Sun, 06 Dec 2026 09:49:06 GMT
-   - **Read Parallel Translation:** [science_article_21_Five_celestial_events_to_look_out_for_th.md](science_article_21_Five_celestial_events_to_look_out_for_th.md)
+1. **AI told the BBC how to build and detonate a bomb**
+   - **Published:** Mon, 07 Dec 2026 23:02:57 GMT
+   - **Read Parallel Translation:** [science_article_21_AI_told_the_BBC_how_to_build_and_detonat.md](science_article_21_AI_told_the_BBC_how_to_build_and_detonat.md)
 
-2. **Meet the goats soft-launching Scottish-grown cashmere**
-   - **Published:** Sun, 06 Dec 2026 08:02:46 GMT
-   - **Read Parallel Translation:** [science_article_22_Meet_the_goats_soft-launching_Scottish-g.md](science_article_22_Meet_the_goats_soft-launching_Scottish-g.md)
+2. **AI told the BBC how to build and detonate a bomb**
+   - **Published:** Mon, 07 Dec 2026 22:59:23 GMT
+   - **Read Parallel Translation:** [science_article_22_AI_told_the_BBC_how_to_build_and_detonat.md](science_article_22_AI_told_the_BBC_how_to_build_and_detonat.md)
 
-3. **'An extraordinary year' for UK weather**
-   - **Published:** Sun, 06 Dec 2026 06:25:01 GMT
-   - **Read Parallel Translation:** [science_article_23_An_extraordinary_year_for_UK_weather.md](science_article_23_An_extraordinary_year_for_UK_weather.md)
+3. **Nasa publishes first images of the Universe from new space telescope**
+   - **Published:** Mon, 07 Dec 2026 21:42:06 GMT
+   - **Read Parallel Translation:** [science_article_23_Nasa_publishes_first_images_of_the_Unive.md](science_article_23_Nasa_publishes_first_images_of_the_Unive.md)
 
-4. **From floods to wildfires, how El Niño is driving severe weather around the world**
-   - **Published:** Sat, 05 Dec 2026 10:09:33 GMT
-   - **Read Parallel Translation:** [science_article_24_From_floods_to_wildfires_how_El_Niño_is_.md](science_article_24_From_floods_to_wildfires_how_El_Niño_is_.md)
+4. **Why are data centres such a big deal in Scotland?**
+   - **Published:** Mon, 07 Dec 2026 15:56:02 GMT
+   - **Read Parallel Translation:** [science_article_24_Why_are_data_centres_such_a_big_deal_in_.md](science_article_24_Why_are_data_centres_such_a_big_deal_in_.md)
 
 ---
 
 ### Section: HEALTH
 
-1. **Hospital bosses given one month to draw up plans to end corridor care**
-   - **Published:** Mon, 07 Dec 2026 00:56:27 GMT
-   - **Read Parallel Translation:** [health_article_25_Hospital_bosses_given_one_month_to_draw_.md](health_article_25_Hospital_bosses_given_one_month_to_draw_.md)
+1. **Allow scientists to experiment on more advanced embryos, says major report**
+   - **Published:** Tue, 08 Dec 2026 00:28:25 GMT
+   - **Read Parallel Translation:** [health_article_25_Allow_scientists_to_experiment_on_more_a.md](health_article_25_Allow_scientists_to_experiment_on_more_a.md)
 
-2. **Heart surgeon linked to seven patient deaths sacked by NHS**
+2. **Nigeria declared free of Ebola after 42-day monitoring period**
+   - **Published:** Mon, 07 Dec 2026 11:52:50 GMT
+   - **Read Parallel Translation:** [health_article_26_Nigeria_declared_free_of_Ebola_after_42-.md](health_article_26_Nigeria_declared_free_of_Ebola_after_42-.md)
+
+3. **Hospitals given two years to eradicate corridor care**
+   - **Published:** Mon, 07 Dec 2026 09:20:26 GMT
+   - **Read Parallel Translation:** [health_article_27_Hospitals_given_two_years_to_eradicate_c.md](health_article_27_Hospitals_given_two_years_to_eradicate_c.md)
+
+4. **Heart surgeon linked to seven patient deaths sacked by NHS**
    - **Published:** Sat, 05 Dec 2026 08:53:14 GMT
-   - **Read Parallel Translation:** [health_article_26_Heart_surgeon_linked_to_seven_patient_de.md](health_article_26_Heart_surgeon_linked_to_seven_patient_de.md)
-
-3. **Your go-to hangover food could be making you feel worse - four swaps to try instead**
-   - **Published:** Fri, 04 Dec 2026 14:15:13 GMT
-   - **Read Parallel Translation:** [health_article_27_Your_go-to_hangover_food_could_be_making.md](health_article_27_Your_go-to_hangover_food_could_be_making.md)
-
-4. **Got the winter itch? Here's why - and how to treat it**
-   - **Published:** Thu, 03 Dec 2026 11:22:38 GMT
-   - **Read Parallel Translation:** [health_article_28_Got_the_winter_itch_Heres_why_-_and_how_.md](health_article_28_Got_the_winter_itch_Heres_why_-_and_how_.md)
+   - **Read Parallel Translation:** [health_article_28_Heart_surgeon_linked_to_seven_patient_de.md](health_article_28_Heart_surgeon_linked_to_seven_patient_de.md)
 
 ---
 
 ### Section: POLITICS
 
-1. **Criticism grows of potential BBC funding proposal as licence fee decision looms**
-   - **Published:** Sun, 06 Dec 2026 15:00:43 GMT
-   - **Read Parallel Translation:** [politics_article_29_Criticism_grows_of_potential_BBC_funding.md](politics_article_29_Criticism_grows_of_potential_BBC_funding.md)
+1. **Social media to be banned for under-16s from May**
+   - **Published:** Mon, 07 Dec 2026 22:30:03 GMT
+   - **Read Parallel Translation:** [politics_article_29_Social_media_to_be_banned_for_under-16s_.md](politics_article_29_Social_media_to_be_banned_for_under-16s_.md)
 
-2. **Business secretary warns against laws to slow AI development**
-   - **Published:** Sun, 06 Dec 2026 14:43:37 GMT
-   - **Read Parallel Translation:** [politics_article_30_Business_secretary_warns_against_laws_to.md](politics_article_30_Business_secretary_warns_against_laws_to.md)
+2. **MPs back Burnham's EU reset bill as Brexit divisions return**
+   - **Published:** Mon, 07 Dec 2026 23:15:11 GMT
+   - **Read Parallel Translation:** [politics_article_30_MPs_back_Burnhams_EU_reset_bill_as_Brexi.md](politics_article_30_MPs_back_Burnhams_EU_reset_bill_as_Brexi.md)
 
-3. **Burnham's meetings with Man City to be published 'shortly', minister says**
-   - **Published:** Sun, 06 Dec 2026 12:58:27 GMT
-   - **Read Parallel Translation:** [politics_article_31_Burnhams_meetings_with_Man_City_to_be_pu.md](politics_article_31_Burnhams_meetings_with_Man_City_to_be_pu.md)
+3. **UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William**
+   - **Published:** Mon, 07 Dec 2026 17:46:32 GMT
+   - **Read Parallel Translation:** [politics_article_31_UK_to_provide_more_Storm_Shadow_missiles.md](politics_article_31_UK_to_provide_more_Storm_Shadow_missiles.md)
 
-4. **MI6 chief accuses Russia of sabotage, assassinations and cyber attacks**
-   - **Published:** Sat, 05 Dec 2026 12:57:42 GMT
-   - **Read Parallel Translation:** [politics_article_32_MI6_chief_accuses_Russia_of_sabotage_ass.md](politics_article_32_MI6_chief_accuses_Russia_of_sabotage_ass.md)
+4. **Hospitals given two years to eradicate corridor care**
+   - **Published:** Mon, 07 Dec 2026 09:20:26 GMT
+   - **Read Parallel Translation:** [politics_article_32_Hospitals_given_two_years_to_eradicate_c.md](politics_article_32_Hospitals_given_two_years_to_eradicate_c.md)
 
 ---
 
 ### Section: ENTERTAINMENT
 
-1. **New plot lines and corners of Hogwarts – Harry Potter cast on the new TV show**
+1. **I'm A Celebrity 2026 winner crowned in series final**
+   - **Published:** Mon, 07 Dec 2026 22:47:03 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Im_A_Celebrity_2026_winner_crowned_in_se.md](entertainment_article_33_Im_A_Celebrity_2026_winner_crowned_in_se.md)
+
+2. **The Odyssey leads Golden Globe nominations as Hollywood awards race kicks off**
+   - **Published:** Mon, 07 Dec 2026 15:58:57 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_The_Odyssey_leads_Golden_Globe_nominatio.md](entertainment_article_34_The_Odyssey_leads_Golden_Globe_nominatio.md)
+
+3. **Golden Globes: The full list of nominations**
+   - **Published:** Mon, 07 Dec 2026 21:08:03 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Golden_Globes_The_full_list_of_nominatio.md](entertainment_article_35_Golden_Globes_The_full_list_of_nominatio.md)
+
+4. **New plot lines and corners of Hogwarts – Harry Potter cast on the new TV show**
    - **Published:** Mon, 07 Dec 2026 01:20:04 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_New_plot_lines_and_corners_of_Hogwarts__.md](entertainment_article_33_New_plot_lines_and_corners_of_Hogwarts__.md)
-
-2. **Kevin Godley: 10cc star and music video pioneer dies aged 81**
-   - **Published:** Sun, 06 Dec 2026 21:45:56 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_Kevin_Godley_10cc_star_and_music_video_p.md](entertainment_article_34_Kevin_Godley_10cc_star_and_music_video_p.md)
-
-3. **The Disney star who turned Eurovision setback into pop success**
-   - **Published:** Sun, 06 Dec 2026 00:19:34 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_The_Disney_star_who_turned_Eurovision_se.md](entertainment_article_35_The_Disney_star_who_turned_Eurovision_se.md)
-
-4. **Chicago Med star Marlyne Barrett dies aged 48**
-   - **Published:** Sun, 06 Dec 2026 12:09:52 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_Chicago_Med_star_Marlyne_Barrett_dies_ag.md](entertainment_article_36_Chicago_Med_star_Marlyne_Barrett_dies_ag.md)
+   - **Read Parallel Translation:** [entertainment_article_36_New_plot_lines_and_corners_of_Hogwarts__.md](entertainment_article_36_New_plot_lines_and_corners_of_Hogwarts__.md)
 
 ---
 
