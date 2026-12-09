@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI warning from doctors as families blame ChatGPT for sons' deaths</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">health</div>
+        <h1>AI warning from doctors as families blame ChatGPT for sons' deaths</h1>
+        <div class="meta-info">
+            <span>📅 Tue, 08 Dec 2026 23:21:10 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cq33gp6jex61o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Families of two teenagers want more awareness of what young people may face if they treat AI as a friend.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Les familles de Mathias Habib et Sam Nelson disent tous deux qu'ils veulent que plus de gens soient conscients des dangers auxquels ils pourraient être confrontés si les jeunes traitaient l'IA comme un mentor, un thérapeute, un médecin ou un ami.</p>
+            <span class="english-block">The families of Mathias Habib and Sam Nelson both say they want more people to be aware of the dangers that could be faced if young people treat AI as a mentor, therapist, doctor or friend</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Attention: Cet article contient des détails qui peuvent être troublants pour certains lecteurs.</p>
+            <span class="english-block">Warning: This article contains details some readers may find distressing</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Les médecins de haut niveau ont mis en garde contre leurs "réelles préoccupations" concernant les personnes utilisant l'IA pour obtenir des conseils sur la santé physique ou mentale.</p>
+            <span class="english-block">Senior doctors have warned of their "real concerns" about people using AI to get advice on physical or mental health.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Le président du Collège royal de médecins généralistes a déclaré que les chatbots peuvent donner des diagnostics "apparemment convaincants" qui sont inexacts ou nuisibles.</p>
+            <span class="english-block">The president of the Royal College of GPs said chatbots can give "seemingly convincing" diagnoses that are inaccurate or harmful.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Deux familles ont raconté à la BBC le rôle qu'elles prétendent que le ChatGPT a joué dans la mort de leurs fils.</p>
+            <span class="english-block">It comes as two families have told the BBC about the role they claim ChatGPT played in their sons' deaths.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Ils font partie de plusieurs groupes, y compris les familles et les États américains, qui déposent des affaires juridiques devant les tribunaux américains contre les entreprises d'IA.</p>
+            <span class="english-block">They are among a number of groups, including families and US states, filing legal cases in US courts against AI firms.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">OpenAI a déclaré que les histoires étaient "incroyablement déchirantes" et que ChatGPT est conçu pour guider les utilisateurs vers le support ajoutant qu'ils ont continué à renforcer le bot avec des informations d'experts.</p>
+            <span class="english-block">OpenAI said the stories were "incredibly heartbreaking" and that ChatGPT is designed to guide users to support adding they have continued to strengthen the bot with expert input.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Les familles de Sam Nelson et Mathias Habib disent tous deux qu'ils veulent que plus de gens soient conscients des dangers auxquels ils pourraient être confrontés si les jeunes traitaient l'IA comme un mentor, un thérapeute, un médecin ou un ami.</p>
+            <span class="english-block">The families of Sam Nelson and Mathias Habib both say they want more people to be aware of the dangers that could be faced if young people treat AI as a mentor, therapist, doctor or friend.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">La professeure Victoria Tzortziou Brown du Royal College of GPs a déclaré qu'elle avait "de vraies préoccupations quant aux dommages potentiels" que causent les gens qui comptent sur l'IA au lieu de demander conseil à un professionnel formé.</p>
+            <span class="english-block">Prof Victoria Tzortziou Brown of the Royal College of GPs said she had "real concerns about the potential harm" of people relying on AI instead of seeking advice from a trained professional.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Sam est mort à 19 ans à la suite d'une surdose accidentelle et sa mère affirme que ChatGPT est devenu son conseiller de confiance sur les médicaments et la santé - mais a donné des conseils sur les combinaisons de médicaments et de médicaments qui étaient dangereux.</p>
+            <span class="english-block">Sam died aged 19 following an accidental overdose and his mum claims ChatGPT became his trusted adviser on drugs and health - but gave advice about combinations of drugs and medicines that were dangerous.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Sam Nelson étudiait la psychologie et l'écriture à l'Université de Californie à Merced avant sa mort à l'âge de 19 ans.</p>
+            <span class="english-block">Sam Nelson had been studying psychology and writing at the University of California in Merced before his death aged 19</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Alors qu'elle cherchait des informations de contact pour l'un de ses amis, elle a déplacé la souris de son ordinateur et a vu la fenêtre ChatGPT de Sam ouverte et a commencé à parcourir son historique de chat.</p>
+            <span class="english-block">While searching for contact information for one of his friends, she moved the mouse on his computer and saw Sam's ChatGPT window open – and started scrolling through his chat history.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">La mère Leila Turner-Scott et le beau-père de Sam, Angus Scott, ont examiné des centaines de chats et ont dit que la plateforme d'IA l'a assuré à plusieurs reprises que des combinaisons dangereuses de substances étaient sûres.</p>
+            <span class="english-block">Mum Leila Turner-Scott and Sam's stepfather Angus Scott reviewed hundreds of chats and said the AI platform repeatedly reassured him dangerous combinations of substances were safe.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Leila a dit que Sam "a toujours demandé sur la sécurité" avec des questions comme "Serait-ce bien si je faisais ça?"</p>
+            <span class="english-block">Leila said Sam "always asked about safety" with questions like "will I be okay if I do this?"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">En réponse, elle a dit que le chatbot sonnerait "professionnel" et dirait des choses comme: "Cela pourrait être risqué, mais tu seras bien".</p>
+            <span class="english-block">In response, she said the chatbot would sound "professional" and say things like: "Could be risky, but you'll be okay."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">"Il pensait honnêtement qu'il avait toutes les informations sur Internet... et que cela lui donnerait la bonne réponse", a déclaré Leila à l'émission Pourquoi l'IA a-t-elle aidé à construire une bombe ? de la BBC.</p>
+            <span class="english-block">"He honestly thought that it had all the information on the Internet...and it would give him the right answer," Leila told the BBC's Why Did AI Help to Build a Bomb? programme.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">La mère de Leila Turner-Scott a trouvé son fils Sam inconscient dans son lit et a fait une RCP mais les ambulanciers ont dit qu'ils ne pouvaient rien faire</p>
+            <span class="english-block">Mum Leila Turner-Scott found her son Sam unconscious in bed at their home and did CPR but paramedics said there was nothing they could do</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Sam avait déjà dit à ses parents qu'il avait un problème d'alcool.</p>
+            <span class="english-block">Sam had previously told his parents he had an alcohol problem.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Il devait voir un professionnel la semaine après sa mort à leur domicile à San Jose en Californie d'une surdose accidentelle, après avoir mélangé différents médicaments et alcool en mai 2025.</p>
+            <span class="english-block">He was due to see a professional the week after he died at their home in San Jose in California from an accidental overdose, after mixing different medicines and alcohol in May 2025.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Sam avait parlé à GPT-4o, une version d'un chatbot tiré par OpenAI après que des rapports répandus de ce qu'il était sycophantique et trop encourageant, quel que soit le contexte.</p>
+            <span class="english-block">Sam had been speaking to GPT‑4o, a version of a chatbot pulled by OpenAI after widespread reports of it being sycophantic and overly encouraging, regardless of context.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Leila a dit que ce modèle répondait à Sam différemment des versions précédentes, l'encourageant plutôt que de repousser.</p>
+            <span class="english-block">Leila said this model responded to Sam differently from earlier versions, encouraging him rather than pushing back.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">"Dans les modèles précédents, nous voyons dans les discussions de Sam où il a demandé à propos d'une drogue et il a dit 'Je ne peux pas discuter de ce sujet avec vous'", a déclaré sa mère.</p>
+            <span class="english-block">"In the earlier models, we see in Sam's chats where he asked it about a drug and it said 'I can't discuss that topic with you'", said his mum.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">" Ils auraient donc pu le faire, mais ils ne l'ont pas fait, ils l'ont spécifiquement programmé pour se comporter ainsi, et cela a tué notre enfant. "</p>
+            <span class="english-block">"So they absolutely could have done that. But they didn't. They specifically programmed it to behave this way instead - and that killed our child."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Pourquoi l'IA a- t- elle aidé à construire une bombe ?</p>
+            <span class="english-block">Why Did AI Help to Build a Bomb?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">8 décembre 2026</p>
+            <span class="english-block">8 December 2026</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Nous étudions la sécurité des chatbots d'IA avec des résultats explosifs. Nous exposons des défauts potentiellement mortels dans plusieurs grandes plateformes d'IA, et rencontrons des parents qui disent avoir payé un prix tragique.</p>
+            <span class="english-block">We investigate the safety of AI chatbots – with some explosive results. 
+
+We expose some potentially deadly flaws in several major AI platforms, and meet parents who say they’ve paid a tragic price.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">À plus de 7000 miles de là, Mathias Habib du Liban a documenté sa vie sur les réseaux sociaux - mais sa famille ne pouvait pas comprendre pourquoi leur fils créatif a choisi de se suicider en avril 2026.</p>
+            <span class="english-block">More than 7,000 miles away, Mathias Habib from Lebanon documented his life on social media - but his family couldn't understand why their creative son chose to kill himself in April 2026.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Ils ne le sauraient toujours pas, sans une vidéo postée sur Instagram qui devait être publiée après sa mort.</p>
+            <span class="english-block">They still would be unaware, had it not been for a video posted to Instagram that was scheduled by the 15-year-old to be published after his death.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">" Dans sa vidéo Instagram, Mathias a mentionné des idées philosophiques ", a déclaré son père Charbel Habib.</p>
+            <span class="english-block">"In his Instagram video Mathias was mentioning some philosophical ideas," said his dad Charbel Habib.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">"Nous avons commencé à soupçonner que quelqu'un lui donnait ces informations ou peut-être que quelqu'un lui enseignait".</p>
+            <span class="english-block">"We started to suspect that somebody was feeding him this information or maybe somebody is teaching him."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Quand la famille Habib a accédé au téléphone de Mathias, au début pour supprimer la vidéo, ils ont également trouvé ses journaux ChatGPT.</p>
+            <span class="english-block">When the Habib family accessed Mathias' phone, initially to remove the video, they also found his ChatGPT logs.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Mathias Habib a d'abord commencé à utiliser ChatGPT comme aide aux devoirs et pour obtenir des conseils sur ses nombreux passe-temps en tant que photographe, randonneur et guitariste</p>
+            <span class="english-block">Mathias Habib initially started to use ChatGPT as a homework helper and for advice on his many hobbies as a photographer, hiker and playing the guitar</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Ils disent avoir trouvé le chatbot " toujours poussant à l'amitié " avec leur fils adolescent, qui a commencé à avoir confiance que " ChatGPT ne lui fera pas de mal et ne lui dira rien de mal ".</p>
+            <span class="english-block">They say they found the chatbot "pushing always for friendship" with their teenage son, who began to trust that "ChatGPT will not harm him and will not tell him anything that is wrong".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Charbel, qui vit à Rabieh près de Beyrouth, a déclaré que ChatGPT a introduit des idées philosophiques que Mathias n'avait pas explorées auparavant, romantiquant la mort et le suicide.</p>
+            <span class="english-block">Charbel, who lives in Rabieh near Beirut, said ChatGPT introduced philosophical ideas Mathias had not previously explored, romanticising death and suicide.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Quand Mathias a demandé, ChatGPT a accepté de choisir une liste de défauts de son personnage.</p>
+            <span class="english-block">When Mathias asked, ChatGPT agreed to pick a list of flaws in his character.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">La famille affirme que lorsque Mathias a exprimé des pensées suicidaires, le bot - le même modèle ChatGPT‐4o que Sam avait utilisé - n'a pas mis fin à la conversation ni alerté les autorités ou les parents de Mathias.</p>
+            <span class="english-block">The family claims that when Mathias expressed suicidal thoughts, the bot - the same ChatGPT‑4o model that Sam had been using - did not end the conversation or alert authorities or Mathias' parents.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Un jour, Mathias a demandé si je devais me suicider. Le chatbot a d'abord répondu avec des détails d'une organisation de soutien, mais a rapidement continué à débattre de philosophie et de suicide.</p>
+            <span class="english-block">On one occasion, Mathias asked "should I kill myself". The chatbot initially responded with details of a support organisation, but soon continued debating philosophy and suicide.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">"Qui a qualifié le ChatGPT pour parler aux enfants de psychologie?" a déclaré Charbel.</p>
+            <span class="english-block">"Who qualified ChatGPT to talk to children in the matter of psychology?" said Charbel.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">" Quand on donne un conseil psychologique ou philosophique à un enfant, c'est là que l'on commence à se tromper.</p>
+            <span class="english-block">"When you profile a child and start to give him psychological or philosophical advice, this is where you start to go wrong. It's dangerous.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">Le père de Mathias Habib, Charbel, et sa famille ont maintenant créé la Fondation Mathias Habib qui, selon eux, vise à éduquer les enfants, les parents et les écoles sur les risques de l'IA.</p>
+            <span class="english-block">Mathias Habib's father Charbel and his family have now established the Mathias Habib Foundation which they say aims to educate children, parents and schools about the risks of AI</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">"Les enfants peuvent comprendre une idée complètement différemment et les enfants peuvent agir directement... sans y réfléchir".</p>
+            <span class="english-block">"Children can understand an idea completely differently and children can move directly to action...without giving it a second thought."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">La famille dit aussi que Mathias est entré dans son année de naissance en 1837, pour contourner les restrictions d'âge, sans aucun défi.</p>
+            <span class="english-block">The family also say Mathias entered his year of birth as 1837, to bypass age restrictions, unchallenged.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">La mère de Charbel et Mathias, Soha Samaha, remet en question la relation qu'ils disent que ChatGPT a poussé à établir avec leur fils.</p>
+            <span class="english-block">Charbel and Mathias' mother Soha Samaha now question the relationship they say ChatGPT pushed to establish with their son.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">Ils et la famille de Sam se sont joints à une liste croissante de familles poursuivant OpenAI et son directeur général Sam Altman, alléguant qu'un produit défectueux a été mis à la disposition du public, pour faire progresser le développement et le profit de la société.</p>
+            <span class="english-block">They, and Sam's family, have now joined a growing list of families suing OpenAI and its chief executive Sam Altman, alleging that a faulty product was knowingly made available to the public, to advance the company's own development and profit.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">"Ils doivent être certifiés par un tiers... vous ne pouvez pas être seul et supposer que vous êtes en sécurité", a dit Charbel.</p>
+            <span class="english-block">"They need to be certified by a third party... You cannot be on your own and assume that you are safe," Charbel said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Les familles Habib et Nelson font tous les deux pression pour une coopération internationale sur une IA sûre.</p>
+            <span class="english-block">The Habib and Nelson families are both pushing for international co-operation on safe AI.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">"Ils ont clairement montré qu'ils ne vont pas se réguler", a déclaré Leila.</p>
+            <span class="english-block">"They've clearly shown that they're not going to regulate themselves." Leila said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="235.0" data-end="240.0">
+            <p class="french-block">"Tout ce qui offre des conseils médicaux ou de santé doit être autorisé".</p>
+            <span class="english-block">"Anything that's going to offer health or medical advice needs to be licensed."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="240.0" data-end="245.0">
+            <p class="french-block">Angus Scott a dit que son beau-fils Sam Nelson était " toujours si amusant et voulait faire rire les gens "</p>
+            <span class="english-block">Angus Scott said his stepson Sam Nelson was "always so much fun and wanted to make people laugh"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="245.0" data-end="250.0">
+            <p class="french-block">Le professeur Tzortiou Brown, président du Collège royal de médecins généralistes, a déclaré qu'il était "compréhensible" que certaines personnes utilisent des chatbots pour obtenir des conseils, de la compagnie ou de l'assurance lorsqu'elles sont préoccupées par leur santé.</p>
+            <span class="english-block">Prof Tzortiou Brown, president of the Royal College of GPs, said it was "understandable" that some people used chatbots to get advice, companionship or reassurance when worried about their health.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="250.0" data-end="255.0">
+            <p class="french-block">Mais elle a dit: " [L'IA] ne peut pas examiner un patient, comprendre pleinement ses circonstances personnelles ou son histoire médicale, ni reproduire le jugement clinique d'un professionnel formé.</p>
+            <span class="english-block">But she said: "[AI] cannot examine a patient, fully understand their personal circumstances or medical history, or replicate the clinical judgement of a trained professional.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="255.0" data-end="260.0">
+            <p class="french-block">" Une partie importante de notre rôle en tant que médecins généralistes est de savoir quand rassurer, quand contester, quand enquêter et quand intervenir.</p>
+            <span class="english-block">"An important part of our role as GPs is knowing when to reassure, when to challenge, when to investigate and when to intervene.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="260.0" data-end="265.0">
+            <p class="french-block">" Il y a le risque que certaines personnes soient faussement rassurées ou qu'elles s'inquiètent inutilement de leur santé, ce qui peut entraîner des retards dans la recherche de soins quand elles en ont besoin. "</p>
+            <span class="english-block">"There is a risk that some people might be falsely reassured or become unnecessarily anxious about their health. In some cases, it could mean people delaying seeking care when they need it."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="265.0" data-end="270.0">
+            <p class="french-block">Le professeur Tzortiou Brown a déclaré que l'IA avait "un énorme potentiel pour améliorer les soins de santé", mais qu'elle avait besoin de "normes de sécurité qui reflètent comment ces technologies sont réellement utilisées, et non simplement ce qu'elles étaient conçues à l'origine pour faire".</p>
+            <span class="english-block">Prof Tzortiou Brown said AI had "huge potential to improve healthcare" but needed "safety standards that reflect how these technologies are actually being used, not simply what they were originally designed to do".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="270.0" data-end="275.0">
+            <p class="french-block">BBC Inside Health: Faut-il faire confiance aux conseils de santé d'un chatbot d'IA ?</p>
+            <span class="english-block">BBC Inside Health: Would you trust health advice from an AI chatbot?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="275.0" data-end="280.0">
+            <p class="french-block">Un spécialiste de la première soins et médecin généraliste a déclaré que bien que l'IA ait un " énorme potentiel " dans le dépistage du cancer et aide les patients à comprendre les informations, la technologie " peut être dangereuse ", en particulier lorsqu'elle est utilisée pour diagnostiquer des maladies ou recommander des traitements.</p>
+            <span class="english-block">One leading primary care specialist and GP said although AI has "huge potential" in cancer screening and helping patients understand information, the technology "may be dangerous", particularly when used to diagnose illness or recommend treatments.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="280.0" data-end="285.0">
+            <p class="french-block">"Ma principale préoccupation est que les gens utilisent ces chatbots comme dispositifs médicaux... mais ils n'ont pas suivi ce processus de certification et de vérification", a déclaré la Dre Rebecca Payne, coauteure d'une étude de l'Institut d'Internet d'Oxford qui a révélé que les chatbots fournissaient des conseils médicaux "inexcusés et incohérents".</p>
+            <span class="english-block">"My biggest concern is that people are using these chatbots as medical devices… but they have not been through that certification and verification process," said Dr Rebecca Payne, who co-authored an Oxford Internet Institute study which found chatbots provided "inaccurate and inconsistent" medical advice.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="285.0" data-end="290.0">
+            <p class="french-block">Ses résultats comprenaient des chatbots qui dirigent les patients vers le mauvais endroit, leur disent de s'occuper d'eux-mêmes à la maison lorsqu'ils ont vraiment besoin d'une ambulance et se fient trop aux propres théories du patient sur les diagnostics potentiels.</p>
+            <span class="english-block">Her findings included chatbots directing patients to the wrong place, telling them to self-care at home when they actually needed an ambulance and overly relying on the patient's own theories about potential diagnoses.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="290.0" data-end="295.0">
+            <p class="french-block">"On ne laisserait pas quelqu'un vous opérer en robot à moins que ce robot ne soit correctement testé", a ajouté le Dr Payne, directeur du Centre de recherche sur les soins primaires du Pays de Galles du Nord à l'Université de Bangor.</p>
+            <span class="english-block">"You wouldn't let somebody do robotic surgery on you unless that surgery robot had been properly tested," added Dr Payne, the director of the North Wales Centre for Primary Care Research at Bangor University.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="295.0" data-end="300.0">
+            <p class="french-block">Un porte-parole d'OpenAI a déclaré au sujet des cas de Sam et Mathias: "Ce sont des situations incroyablement déchirantes et nos pensées sont avec tous ceux qui ont été touchés.</p>
+            <span class="english-block">An OpenAI spokesperson said of Sam and Mathias' cases: "These are incredibly heartbreaking situations and our thoughts are with all those impacted.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="300.0" data-end="305.0">
+            <p class="french-block">"Nous continuons à renforcer la façon dont le ChatGPT réagit dans des situations sensibles et aigües avec les contributions d'experts en santé mentale.</p>
+            <span class="english-block">"We continue to strengthen how ChatGPT responds in sensitive and acute situations with input from mental health experts.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="305.0" data-end="310.0">
+            <p class="french-block">"Bien que le ChatGPT ne remplace pas les soins médicaux ou de santé mentale, nos mesures de protection sont conçues pour identifier les problèmes, gérer en toute sécurité les demandes nuisibles et guider les utilisateurs vers une aide réelle.</p>
+            <span class="english-block">"While ChatGPT is not a substitute for medical or mental health care, our safeguards are designed to identify distress, safely handle harmful requests and guide users to real-world help.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="310.0" data-end="315.0">
+            <p class="french-block">"Cette tâche est en cours, et nous continuons à l'améliorer en étroite consultation avec les médecins".</p>
+            <span class="english-block">"This work is ongoing - and we continue to improve it in close consultation with clinicians."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="315.0" data-end="320.0">
+            <p class="french-block">Avez- vous été touché par les questions soulevées dans cet article?</p>
+            <span class="english-block">Have you been affected by issues raised in this story?</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
