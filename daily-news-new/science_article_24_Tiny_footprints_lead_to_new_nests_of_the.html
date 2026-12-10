@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiny footprints lead to new nests of the elusive dormouse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">science</div>
+        <h1>Tiny footprints lead to new nests of the elusive dormouse</h1>
+        <div class="meta-info">
+            <span>📅 Wed, 09 Dec 2026 11:25:28 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cmz742w13v29o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: More than 30 volunteers spent six months on the Gower Peninsula looking for signs of the fluffy creature.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">La souris dortoire fait son retour depuis 2020</p>
+            <span class="english-block">The dormouse has been making a comeback since 2020</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Un mammifère de forêt échappe à la trace a été retrouvé sur trois nouveaux sites de la péninsule de Gower après que des chercheurs aient suivi leurs minuscules empreintes.</p>
+            <span class="english-block">An elusive woodland mammal has been found at three new sites on the Gower Peninsula after researchers tracked their tiny footprints.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Les volontaires ont passé six mois à chercher les signes de la hazel dormeuse à queue mouillée et à joues grasses connue pour sonner toute la journée, passant la moitié de l'année en hibernation.</p>
+            <span class="english-block">Volunteers spent six months looking for signs of the fluffy-tailed, chubby-cheeked hazel dormice known for snoozing all day, spending half the year hibernating.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Après des décennies de déclin de nombre en raison de la perte d'habitat, la seule espèce de souris dormant du Royaume-Uni fait un retour en arrière au Pays de Galles et en Angleterre depuis 2020.</p>
+            <span class="english-block">After decades of declining numbers due to habitat loss, the UK's only dormouse species has been making something of a comeback in Wales and England since 2020.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">"Les dormices sont une espèce importante, ce qui signifie qu'elles sont un signe de forêts saines et bien connectées", a déclaré l'écologiste Di Clark, qui a travaillé sur l'enquête Gower.</p>
+            <span class="english-block">"Dormice are an important indicator species, meaning they are a sign of healthy and well-connected woodlands," said ecologist Di Clark, who worked on the Gower survey.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">On pensait que les habitants de la forêt avaient disparu de la péninsule jusqu'à ce qu'une population soit retrouvée en 2024 à la réserve naturelle de Gelli Hir du Wildlife Trust.</p>
+            <span class="english-block">The forest dwellers were thought to have vanished from the peninsula until a population was found in 2024 at the Wildlife Trust's Gelli Hir nature reserve.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Les volontaires de la Wildlife Trust du Sud et de l'Ouest du Pays de Galles (WTSWW) ont commencé à trouver d'autres populations l'année suivante, en plaçant des " tunnels de dortoirs " - de courts tuyaux de drainage en plastique bordés de palettes d'encre - sur des branches d'arbres à huit endroits.</p>
+            <span class="english-block">Volunteers from the Wildlife Trust of South and West Wales (WTSWW) set out to find further populations the following year, placing "dormice tunnels" - short plastic drainpipes lined with ink pads - on tree branches at eight locations.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Ils ont vérifié les tunnels toutes les deux semaines de mai à octobre, en trouvant les empreintes dans trois endroits, y compris la réserve naturelle de Cartersford, une forêt qui est en cours de restauration après une histoire de détachement illégal des arbres.</p>
+            <span class="english-block">They checked the tunnels every two weeks from May to October, finding the footprints in three places including the Wildlife Trust's Cartersford nature reserve, a woodland which is being restored after a history of illegal tree felling.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Les "tunnels dormis" ont été attachés à des branches à huit endroits à travers le Gower</p>
+            <span class="english-block">"Dormice tunnels" were attached to branches at eight locations across the Gower</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">"Il est prometteur de voir la terre revenir à la vie et la faune revenir", a déclaré Paul Thornton, directeur des réserves de WTSWW.</p>
+            <span class="english-block">"It's promising to see the land coming back to life and wildlife returning," said Paul Thornton, a reserves manager for WTSWW.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">"Cartersford joue un rôle important dans la récupération de la population de souris dormant sur Gower.</p>
+            <span class="english-block">"Cartersford has an important role to play in the recovery of the dormouse population on Gower.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">"Il agit comme un corridor reliant les différentes forêts, offrant aux populations des possibilités de croissance et d'expansion".</p>
+            <span class="english-block">"It acts as a corridor connecting different woodlands, providing opportunities for their population to grow and expand."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Clark a dit qu'elle croyait que l'espèce avait probablement survécu à Gower sans être remarquée.</p>
+            <span class="english-block">Clark said she believed the species had probably survived on Gower unnoticed.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">"Je pense qu'ils étaient là tout le temps", a-t-elle déclaré à BBC Radio Wales Breakfast.</p>
+            <span class="english-block">"I think they were there the whole time," she told BBC Radio Wales Breakfast .</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"Nous n'avions pas cherché les autres".</p>
+            <span class="english-block">"We just hadn't been looking for them."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Elle a félicité l'"armée de volontaires étonnants" pour avoir trouvé les empreintes à Cartersford et sur un autre site, "ce qui a été fantastique".</p>
+            <span class="english-block">She praised the "army of amazing volunteers" for finding the footprints at Cartersford and another site as well, "which has been fantastic".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">"Ce que nous espérons vraiment, c'est de mieux comprendre où ils se trouvent sur Gower", a-t-elle ajouté.</p>
+            <span class="english-block">"What we're really hoping is to develop more of an idea of where they are on Gower," she added.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">La Wildlife Trust prévoit d'autres enquêtes en 2027 pour établir à quel point l'espèce est répandue dans toute la péninsule.</p>
+            <span class="english-block">The Wildlife Trust plans further surveys in 2027 to establish how widespread the species is across the peninsula.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">La souris dormante de la gazellette est la seule espèce de souris dormante au Royaume-Uni.</p>
+            <span class="english-block">The hazel dormouse is the UK's only dormouse species</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">J'ai appris que j'avais un cancer de l'intestin incurable à 21 ans. Tu n'es jamais trop jeune.</p>
+            <span class="english-block">I found out I had incurable bowel cancer at 21 - you're never 'too young'</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Un seul train par semaine s'arrêtera à la plus nouvelle gare du Royaume-Uni.</p>
+            <span class="english-block">Only one train a week will stop at the UK's newest station - for now</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Les loutres reviennent dans les rivières après 50 ans</p>
+            <span class="english-block">Otters make 'remarkable' return to rivers after 50 years</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
