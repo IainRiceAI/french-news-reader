@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drivers charged up to 12p more per litre for petrol in 'blackspots'</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">business</div>
+        <h1>Drivers charged up to 12p more per litre for petrol in 'blackspots'</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 11 Dec 2026 00:00:21 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cky97rvwd9eyo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: The competition regulator said garages charged more in areas where there were fewer retailers competing.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Les chauffeurs sont facturés 10 à 12 pence de plus par litre d'essence dans des régions du pays où il y avait moins de détaillants, a averti le régulateur de la concurrence.</p>
+            <span class="english-block">Drivers are being charged 10 to 12 pence more per litre of petrol in parts of the country where there were fewer retailers to choose from, the competition regulator has warned.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">L'Autorité de la concurrence et des marchés (ACM) a constaté que les détaillants fixaient des prix plus élevés dans certains " points noirs " où il y avait moins d'options pour les conducteurs, ce qu'elle a décrit comme une " loterie de code postal " pour les conducteurs.</p>
+            <span class="english-block">The Competition and Markets Authority (CMA) found retailers were setting higher prices in some "blackspots" where there were fewer options for drivers, describing it as a "postcode lottery" for drivers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Le régulateur a recommandé que certains conducteurs puissent économiser jusqu'à 200 livres par an en utilisant des outils de comparaison des prix du carburant.</p>
+            <span class="english-block">The regulator advised that some drivers could save up to £200 per year by using fuel price comparison tools.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">L'organisation automobile, l'AA, a déclaré que le rapport était une "accusation dévastatrice" de la façon dont l'industrie opérait.</p>
+            <span class="english-block">Motoring organisation, the AA, said the report was a "devastating indictment" of the way the industry operated.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Une autre organisation automobile, le RAC, a déclaré que les résultats étaient "décevante", surtout compte tenu de la contrainte continue sur les budgets des ménages.</p>
+            <span class="english-block">Another motoring organisation, the RAC, said the findings were "disappointing", especially given the ongoing squeeze on household budgets.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">L'Association des détaillants de pétrole a été contactée pour obtenir des commentaires.</p>
+            <span class="english-block">The Petrol Retailers' Association has been approached for comment.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Les points noirs - où les stations-service facturent des prix plus élevés en raison de la concurrence plus faible dans leurs emplacements - sont dispersés à travers le pays et apparaissent dans la plupart des régions, plutôt que de se concentrer dans une partie du Royaume-Uni.</p>
+            <span class="english-block">The blackspots - where petrol stations charge higher prices due to weaker competition in their locations - are dispersed across the country and appear in most regions, rather than being concentrated in one part of the UK. Some are in remote areas, but they were also found in relatively populated places such as Braintree in Essex, and Hull.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">L'Agence a déclaré que, bien que le coût de gros du carburant soit le même pour les vendeurs, elle a constaté de grandes différences de prix entre eux, notamment des disparités de prix au sein des réseaux nationaux des détaillants, avec des écarts significatifs entre leurs sites moins chers et plus chers.</p>
+            <span class="english-block">The CMA said despite the wholesale cost of fuel being the same for sellers, it found large price differences between them. That included price disparities within retailers' own national networks, with significant gaps between their cheaper and more expensive sites.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">"L'analyse de l'AMC montre que les prix sont fortement influencés par la concurrence à un niveau hyperlocal, plutôt que par les différences dans le coût de l'approvisionnement en carburant", a déclaré l'AMC. Cela signifie que dans les zones où la concurrence était faible, les détaillants ont pu augmenter les prix pour augmenter leurs marges bénéficiaires, a-t-elle déclaré.</p>
+            <span class="english-block">"The CMA's analysis shows that prices are heavily influenced by competition at a hyper-local level, rather than differences in the cost of supplying fuel," the CMA said. That meant that in areas where there was weak competition retailers were able to raise prices to boost their profit margins, it said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">"C'est le cas même des supermarchés , alors que, bien qu'ils offrent souvent les prix les moins chers localement, les conducteurs ne peuvent pas supposer qu'un supermarché particulier sera toujours le plus bon marché", a-t-il ajouté.</p>
+            <span class="english-block">"This is the case even for supermarkets – so, while they often offer the cheapest prices locally, drivers cannot assume that any particular supermarket will always be the cheapest," it added.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">"Même dans les zones où les quatre supermarchés vendent du carburant, une gamme d'autres détaillants étaient parfois les moins chers, donc les conducteurs devraient comparer les prix chaque fois qu'ils remplissent", a-t-il conseillé.</p>
+            <span class="english-block">"Even in areas with all four supermarkets that sell fuel, a range of other retailers were also the cheapest at times, so drivers should compare prices each time they fill up," it advised.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">La CMA a déclaré que de nombreux conducteurs pourraient réaliser des économies "signifiantes" en utilisant des outils de comparaison des prix soutenus par Fuel Finder, le système du gouvernement qui surveille les prix des pompes à essence en direct dans une gamme de stations de carburant.</p>
+            <span class="english-block">The CMA said many drivers could make "significant" savings by using price comparison tools backed by Fuel Finder, the government's scheme that monitors live petrol pump prices at a range of fuel stations.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Il estime que les conducteurs qui utilisent régulièrement des stations-service à essence coûteuses pourraient, en moyenne, économiser environ 200 livres sterling en essence ou 145 livres sterling en diesel par an en passant à un garage moins cher à 10 minutes de route.</p>
+            <span class="english-block">It calculates that drivers regularly using high-priced petrol stations could, on average, save around £200 on petrol or £145 on diesel a year by switching to a cheaper garage within a 10-minute drive.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Bien que les prix des carburants aient connu une baisse record en novembre, ils restent plus élevés qu'avant le déclenchement du conflit entre les États-Unis et Israël plus tôt cette année, ce qui a provoqué une hausse des prix du pétrole et du gaz.</p>
+            <span class="english-block">Though fuel prices saw a record fall in November, they remain higher than before the outbreak of the US-Israel conflict earlier this year, which sent oil and gas prices soaring.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Sarah Cardell, directrice générale de l'AEM, a déclaré: " Plus les gens comparent les prix, plus les détaillants sont pressés de proposer de meilleures offres. "</p>
+            <span class="english-block">Sarah Cardell, chief executive at the CMA, said: "The more people compare prices, the more pressure retailers face to offer better deals."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Simon Williams, de l'ACR, a ajouté qu'une des "toutes astuces" était de ne pas remplir votre voiture près de chez vous.</p>
+            <span class="english-block">The RAC's Simon Williams added that one "top tip" was not to only fill your car close to where you live.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">"J'ai gardé une feuille de calcul des prix du carburant pendant 16 ans"</p>
+            <span class="english-block">'I've kept a spreadsheet of fuel prices for 16 years'</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Les prix de l'essence ont chuté de 16p en novembre, la plus forte baisse mensuelle jamais enregistrée</p>
+            <span class="english-block">Petrol prices fall 16p in November in biggest monthly drop on record</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,183 +1,183 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-12-10 06:01:22  
+Generated on: 2026-12-11 06:01:19  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **Next year 'virtually certain' to be world's hottest on record, says Met Office**
-   - **Published:** Thu, 10 Dec 2026 00:31:09 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_Next_year_virtually_certain_to_be_worlds.md](top-stories_article_1_Next_year_virtually_certain_to_be_worlds.md)
+1. **Israeli PM Gadi Eisenkot chairs first cabinet meeting after ousting Netanyahu**
+   - **Published:** Fri, 11 Dec 2026 04:22:31 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_Israeli_PM_Gadi_Eisenkot_chairs_first_ca.md](top-stories_article_1_Israeli_PM_Gadi_Eisenkot_chairs_first_ca.md)
 
-2. **Why this super El Niño is raising new questions about our changing climate**
-   - **Published:** Thu, 10 Dec 2026 00:27:23 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_Why_this_super_El_Niño_is_raising_new_qu.md](top-stories_article_2_Why_this_super_El_Niño_is_raising_new_qu.md)
+2. **Gadi Eisenkot is Israel's new PM – how could it change the country?**
+   - **Published:** Fri, 11 Dec 2026 00:12:22 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_Gadi_Eisenkot_is_Israels_new_PM__how_cou.md](top-stories_article_2_Gadi_Eisenkot_is_Israels_new_PM__how_cou.md)
 
-3. **Every pregnant woman in England to have named midwife in maternity overhaul**
-   - **Published:** Thu, 10 Dec 2026 02:38:14 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Every_pregnant_woman_in_England_to_have_.md](top-stories_article_3_Every_pregnant_woman_in_England_to_have_.md)
+3. **Government investigating breach appearing to expose royals and ex-PMs' passports**
+   - **Published:** Fri, 11 Dec 2026 05:24:33 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_Government_investigating_breach_appearin.md](top-stories_article_3_Government_investigating_breach_appearin.md)
 
-4. **Israeli parliament expected to approve new government with Eisenkot replacing Netanyahu as PM**
-   - **Published:** Thu, 10 Dec 2026 05:49:20 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_Israeli_parliament_expected_to_approve_n.md](top-stories_article_4_Israeli_parliament_expected_to_approve_n.md)
+4. **Worst A&Es for corridor care revealed - is your local hospital one of them?**
+   - **Published:** Fri, 11 Dec 2026 01:04:29 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_Worst_AEs_for_corridor_care_revealed_-_i.md](top-stories_article_4_Worst_AEs_for_corridor_care_revealed_-_i.md)
 
-5. **Inside the BBC funding crisis: Could it still clinch the deal it wants?**
-   - **Published:** Wed, 09 Dec 2026 21:52:36 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_Inside_the_BBC_funding_crisis_Could_it_s.md](top-stories_article_5_Inside_the_BBC_funding_crisis_Could_it_s.md)
+5. **Professional footballers face 'double the risk' of motor neurone disease**
+   - **Published:** Fri, 11 Dec 2026 00:18:04 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_Professional_footballers_face_double_the.md](top-stories_article_5_Professional_footballers_face_double_the.md)
 
-6. **Apprentice star made 'millions' selling unproven treatment for illness and disease**
-   - **Published:** Thu, 10 Dec 2026 00:54:07 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_Apprentice_star_made_millions_selling_un.md](top-stories_article_6_Apprentice_star_made_millions_selling_un.md)
+6. **Watch: Key moments in the career of American Pie singer Don McLean, who has died aged 81**
+   - **Published:** Thu, 10 Dec 2026 22:16:10 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Watch_Key_moments_in_the_career_of_Ameri.md](top-stories_article_6_Watch_Key_moments_in_the_career_of_Ameri.md)
 
-7. **Watch: A close up look at the four Turner Prize contenders**
-   - **Published:** Thu, 10 Dec 2026 04:55:22 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_Watch_A_close_up_look_at_the_four_Turner.md](top-stories_article_7_Watch_A_close_up_look_at_the_four_Turner.md)
+7. **Is a white Christmas forecast for the UK this year?**
+   - **Published:** Fri, 11 Dec 2026 01:06:13 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Is_a_white_Christmas_forecast_for_the_UK.md](top-stories_article_7_Is_a_white_Christmas_forecast_for_the_UK.md)
 
-8. **Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal**
-   - **Published:** Thu, 10 Dec 2026 03:59:52 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md](top-stories_article_8_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md)
+8. **Tributes pour in for TV presenter Eamonn Holmes after he dies aged 67**
+   - **Published:** Thu, 10 Dec 2026 21:08:33 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_Tributes_pour_in_for_TV_presenter_Eamonn.md](top-stories_article_8_Tributes_pour_in_for_TV_presenter_Eamonn.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party**
-   - **Published:** Wed, 09 Dec 2026 21:41:34 GMT
-   - **Read Parallel Translation:** [world_article_9_Israels_Eisenkot_expands_coalition_ahead.md](world_article_9_Israels_Eisenkot_expands_coalition_ahead.md)
+1. **Israeli PM Gadi Eisenkot chairs first cabinet meeting after ousting Netanyahu**
+   - **Published:** Fri, 11 Dec 2026 04:22:31 GMT
+   - **Read Parallel Translation:** [world_article_9_Israeli_PM_Gadi_Eisenkot_chairs_first_ca.md](world_article_9_Israeli_PM_Gadi_Eisenkot_chairs_first_ca.md)
 
-2. **Why this super El Niño is raising new questions about our changing climate**
-   - **Published:** Thu, 10 Dec 2026 00:27:23 GMT
-   - **Read Parallel Translation:** [world_article_10_Why_this_super_El_Niño_is_raising_new_qu.md](world_article_10_Why_this_super_El_Niño_is_raising_new_qu.md)
+2. **Gadi Eisenkot is Israel's new PM – how could it change the country?**
+   - **Published:** Fri, 11 Dec 2026 00:12:22 GMT
+   - **Read Parallel Translation:** [world_article_10_Gadi_Eisenkot_is_Israels_new_PM__how_cou.md](world_article_10_Gadi_Eisenkot_is_Israels_new_PM__how_cou.md)
 
-3. **Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal**
-   - **Published:** Thu, 10 Dec 2026 03:59:52 GMT
-   - **Read Parallel Translation:** [world_article_11_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md](world_article_11_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md)
+3. **Anthony Albanese reassures Australians after high profile cyber attacks**
+   - **Published:** Fri, 11 Dec 2026 03:11:04 GMT
+   - **Read Parallel Translation:** [world_article_11_Anthony_Albanese_reassures_Australians_a.md](world_article_11_Anthony_Albanese_reassures_Australians_a.md)
 
-4. **Can $34,000 buy you a decent job in China? This family thought so**
-   - **Published:** Wed, 09 Dec 2026 23:05:22 GMT
-   - **Read Parallel Translation:** [world_article_12_Can_34000_buy_you_a_decent_job_in_China_.md](world_article_12_Can_34000_buy_you_a_decent_job_in_China_.md)
+4. **Who is Time Person of The Year Dario Amodei?**
+   - **Published:** Fri, 11 Dec 2026 04:44:15 GMT
+   - **Read Parallel Translation:** [world_article_12_Who_is_Time_Person_of_The_Year_Dario_Amo.md](world_article_12_Who_is_Time_Person_of_The_Year_Dario_Amo.md)
 
 ---
 
 ### Section: BUSINESS
 
-1. **Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal**
-   - **Published:** Thu, 10 Dec 2026 03:59:52 GMT
-   - **Read Parallel Translation:** [business_article_13_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md](business_article_13_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md)
+1. **Drivers charged up to 12p more per litre for petrol in 'blackspots'**
+   - **Published:** Fri, 11 Dec 2026 00:00:21 GMT
+   - **Read Parallel Translation:** [business_article_13_Drivers_charged_up_to_12p_more_per_litre.md](business_article_13_Drivers_charged_up_to_12p_more_per_litre.md)
 
-2. **Federal Reserve hikes US interest rate and signals further rises likely in 2027**
-   - **Published:** Wed, 09 Dec 2026 21:02:37 GMT
-   - **Read Parallel Translation:** [business_article_14_Federal_Reserve_hikes_US_interest_rate_a.md](business_article_14_Federal_Reserve_hikes_US_interest_rate_a.md)
+2. **Should you always go to work socials?**
+   - **Published:** Fri, 11 Dec 2026 00:01:36 GMT
+   - **Read Parallel Translation:** [business_article_14_Should_you_always_go_to_work_socials.md](business_article_14_Should_you_always_go_to_work_socials.md)
 
-3. **Businesses told to patch systems over vulnerability in Microsoft software**
-   - **Published:** Wed, 09 Dec 2026 19:05:08 GMT
-   - **Read Parallel Translation:** [business_article_15_Businesses_told_to_patch_systems_over_vu.md](business_article_15_Businesses_told_to_patch_systems_over_vu.md)
+3. **Huang says Nvidia will overhaul chip sales model amid smuggling concerns**
+   - **Published:** Fri, 11 Dec 2026 02:42:20 GMT
+   - **Read Parallel Translation:** [business_article_15_Huang_says_Nvidia_will_overhaul_chip_sal.md](business_article_15_Huang_says_Nvidia_will_overhaul_chip_sal.md)
 
-4. **NI numbers and account information stolen in Hargreaves Lansdown cyber-attack**
-   - **Published:** Wed, 09 Dec 2026 19:19:54 GMT
-   - **Read Parallel Translation:** [business_article_16_NI_numbers_and_account_information_stole.md](business_article_16_NI_numbers_and_account_information_stole.md)
+4. **Who is Time Person of The Year Dario Amodei?**
+   - **Published:** Fri, 11 Dec 2026 04:44:15 GMT
+   - **Read Parallel Translation:** [business_article_16_Who_is_Time_Person_of_The_Year_Dario_Amo.md](business_article_16_Who_is_Time_Person_of_The_Year_Dario_Amo.md)
 
 ---
 
 ### Section: TECHNOLOGY
 
-1. **Nvidia cuts Jensen Huang's pay to $1 and warns of potential fines after alleged China spy scandal**
-   - **Published:** Thu, 10 Dec 2026 03:59:52 GMT
-   - **Read Parallel Translation:** [technology_article_17_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md](technology_article_17_Nvidia_cuts_Jensen_Huangs_pay_to_1_and_w.md)
+1. **Government investigating breach appearing to expose royals and ex-PMs' passports**
+   - **Published:** Fri, 11 Dec 2026 05:24:33 GMT
+   - **Read Parallel Translation:** [technology_article_17_Government_investigating_breach_appearin.md](technology_article_17_Government_investigating_breach_appearin.md)
 
-2. **More kids on Instagram and TikTok than before Australia's social media ban, survey shows**
-   - **Published:** Thu, 10 Dec 2026 03:04:24 GMT
-   - **Read Parallel Translation:** [technology_article_18_More_kids_on_Instagram_and_TikTok_than_b.md](technology_article_18_More_kids_on_Instagram_and_TikTok_than_b.md)
+2. **Who is Time Person of The Year Dario Amodei?**
+   - **Published:** Fri, 11 Dec 2026 04:44:15 GMT
+   - **Read Parallel Translation:** [technology_article_18_Who_is_Time_Person_of_The_Year_Dario_Amo.md](technology_article_18_Who_is_Time_Person_of_The_Year_Dario_Amo.md)
 
-3. **NI numbers and account information stolen in Hargreaves Lansdown cyber-attack**
-   - **Published:** Wed, 09 Dec 2026 19:19:54 GMT
-   - **Read Parallel Translation:** [technology_article_19_NI_numbers_and_account_information_stole.md](technology_article_19_NI_numbers_and_account_information_stole.md)
+3. **Why packaging is becoming collectable**
+   - **Published:** Fri, 11 Dec 2026 00:02:31 GMT
+   - **Read Parallel Translation:** [technology_article_19_Why_packaging_is_becoming_collectable.md](technology_article_19_Why_packaging_is_becoming_collectable.md)
 
-4. **Businesses told to patch systems over vulnerability in Microsoft software**
-   - **Published:** Wed, 09 Dec 2026 19:05:08 GMT
-   - **Read Parallel Translation:** [technology_article_20_Businesses_told_to_patch_systems_over_vu.md](technology_article_20_Businesses_told_to_patch_systems_over_vu.md)
+4. **AI firms want Australia to change copyright laws - artists are crying foul**
+   - **Published:** Thu, 10 Dec 2026 19:28:58 GMT
+   - **Read Parallel Translation:** [technology_article_20_AI_firms_want_Australia_to_change_copyri.md](technology_article_20_AI_firms_want_Australia_to_change_copyri.md)
 
 ---
 
 ### Section: SCIENCE
 
-1. **2027 'virtually certain' to be world's hottest on record, says Met Office**
-   - **Published:** Thu, 10 Dec 2026 00:31:09 GMT
-   - **Read Parallel Translation:** [science_article_21_2027_virtually_certain_to_be_worlds_hott.md](science_article_21_2027_virtually_certain_to_be_worlds_hott.md)
+1. **Second terminal to reopen at Holyhead Port in the new year**
+   - **Published:** Thu, 10 Dec 2026 12:09:06 GMT
+   - **Read Parallel Translation:** [science_article_21_Second_terminal_to_reopen_at_Holyhead_Po.md](science_article_21_Second_terminal_to_reopen_at_Holyhead_Po.md)
 
-2. **Why this super El Niño is raising new questions about our changing climate**
-   - **Published:** Thu, 10 Dec 2026 00:27:23 GMT
-   - **Read Parallel Translation:** [science_article_22_Why_this_super_El_Niño_is_raising_new_qu.md](science_article_22_Why_this_super_El_Niño_is_raising_new_qu.md)
+2. **Why Met office scientists 'truly shocked' by record 2027 heat forecast**
+   - **Published:** Thu, 10 Dec 2026 11:22:42 GMT
+   - **Read Parallel Translation:** [science_article_22_Why_Met_office_scientists_truly_shocked_.md](science_article_22_Why_Met_office_scientists_truly_shocked_.md)
 
-3. **Elephant grave offers rare glimpse into life of early humans**
-   - **Published:** Wed, 09 Dec 2026 16:15:16 GMT
-   - **Read Parallel Translation:** [science_article_23_Elephant_grave_offers_rare_glimpse_into_.md](science_article_23_Elephant_grave_offers_rare_glimpse_into_.md)
+3. **Tax rebates to help councils clear up illegal waste sites**
+   - **Published:** Thu, 10 Dec 2026 11:10:54 GMT
+   - **Read Parallel Translation:** [science_article_23_Tax_rebates_to_help_councils_clear_up_il.md](science_article_23_Tax_rebates_to_help_councils_clear_up_il.md)
 
-4. **Tiny footprints lead to new nests of the elusive dormouse**
-   - **Published:** Wed, 09 Dec 2026 11:25:28 GMT
-   - **Read Parallel Translation:** [science_article_24_Tiny_footprints_lead_to_new_nests_of_the.md](science_article_24_Tiny_footprints_lead_to_new_nests_of_the.md)
+4. **Elephants join search for Indian tiger on the loose for six days**
+   - **Published:** Thu, 10 Dec 2026 09:53:36 GMT
+   - **Read Parallel Translation:** [science_article_24_Elephants_join_search_for_Indian_tiger_o.md](science_article_24_Elephants_join_search_for_Indian_tiger_o.md)
 
 ---
 
 ### Section: HEALTH
 
-1. **Every pregnant woman in England to have named midwife in maternity overhaul**
-   - **Published:** Thu, 10 Dec 2026 02:38:14 GMT
-   - **Read Parallel Translation:** [health_article_25_Every_pregnant_woman_in_England_to_have_.md](health_article_25_Every_pregnant_woman_in_England_to_have_.md)
+1. **More than £9bn lost to Covid fraud still to be recovered, MPs warn**
+   - **Published:** Fri, 11 Dec 2026 01:34:21 GMT
+   - **Read Parallel Translation:** [health_article_25_More_than_9bn_lost_to_Covid_fraud_still_.md](health_article_25_More_than_9bn_lost_to_Covid_fraud_still_.md)
 
-2. **Burnham holds cross-party talks on social care ahead of review**
-   - **Published:** Wed, 09 Dec 2026 17:18:29 GMT
-   - **Read Parallel Translation:** [health_article_26_Burnham_holds_cross-party_talks_on_socia.md](health_article_26_Burnham_holds_cross-party_talks_on_socia.md)
+2. **Worst A&Es for corridor care revealed - is your local hospital one of them?**
+   - **Published:** Fri, 11 Dec 2026 01:04:29 GMT
+   - **Read Parallel Translation:** [health_article_26_Worst_AEs_for_corridor_care_revealed_-_i.md](health_article_26_Worst_AEs_for_corridor_care_revealed_-_i.md)
 
-3. **AI warning from doctors as families blame ChatGPT for sons' deaths**
-   - **Published:** Wed, 09 Dec 2026 13:09:45 GMT
-   - **Read Parallel Translation:** [health_article_27_AI_warning_from_doctors_as_families_blam.md](health_article_27_AI_warning_from_doctors_as_families_blam.md)
+3. **Professional footballers face 'double the risk' of motor neurone disease**
+   - **Published:** Fri, 11 Dec 2026 00:18:04 GMT
+   - **Read Parallel Translation:** [health_article_27_Professional_footballers_face_double_the.md](health_article_27_Professional_footballers_face_double_the.md)
 
-4. **Allow scientists to experiment on more advanced embryos, says major report**
-   - **Published:** Tue, 08 Dec 2026 00:28:25 GMT
-   - **Read Parallel Translation:** [health_article_28_Allow_scientists_to_experiment_on_more_a.md](health_article_28_Allow_scientists_to_experiment_on_more_a.md)
+4. **Every pregnant woman in England to have named midwifery team in maternity overhaul**
+   - **Published:** Thu, 10 Dec 2026 16:15:03 GMT
+   - **Read Parallel Translation:** [health_article_28_Every_pregnant_woman_in_England_to_have_.md](health_article_28_Every_pregnant_woman_in_England_to_have_.md)
 
 ---
 
 ### Section: POLITICS
 
-1. **Authorities warn adding BBC levy to council tax could see non-payment rise**
-   - **Published:** Wed, 09 Dec 2026 22:27:25 GMT
-   - **Read Parallel Translation:** [politics_article_29_Authorities_warn_adding_BBC_levy_to_coun.md](politics_article_29_Authorities_warn_adding_BBC_levy_to_coun.md)
+1. **More than £9bn lost to Covid fraud still to be recovered, MPs warn**
+   - **Published:** Fri, 11 Dec 2026 01:34:21 GMT
+   - **Read Parallel Translation:** [politics_article_29_More_than_9bn_lost_to_Covid_fraud_still_.md](politics_article_29_More_than_9bn_lost_to_Covid_fraud_still_.md)
 
-2. **Every pregnant woman in England to have named midwife in maternity overhaul**
-   - **Published:** Thu, 10 Dec 2026 02:38:14 GMT
-   - **Read Parallel Translation:** [politics_article_30_Every_pregnant_woman_in_England_to_have_.md](politics_article_30_Every_pregnant_woman_in_England_to_have_.md)
+2. **Chris Mason: Five big moments for PM before Christmas break**
+   - **Published:** Fri, 11 Dec 2026 01:53:50 GMT
+   - **Read Parallel Translation:** [politics_article_30_Chris_Mason_Five_big_moments_for_PM_befo.md](politics_article_30_Chris_Mason_Five_big_moments_for_PM_befo.md)
 
-3. **Labour Party investigating potential hack of members' details**
-   - **Published:** Thu, 10 Dec 2026 01:10:17 GMT
-   - **Read Parallel Translation:** [politics_article_31_Labour_Party_investigating_potential_hac.md](politics_article_31_Labour_Party_investigating_potential_hac.md)
+3. **Burnham insists Man City records will show he acted 'in the right way'**
+   - **Published:** Thu, 10 Dec 2026 16:25:32 GMT
+   - **Read Parallel Translation:** [politics_article_31_Burnham_insists_Man_City_records_will_sh.md](politics_article_31_Burnham_insists_Man_City_records_will_sh.md)
 
-4. **UK government drops JCB from event after claims it sold diggers to Russia**
-   - **Published:** Wed, 09 Dec 2026 20:30:14 GMT
-   - **Read Parallel Translation:** [politics_article_32_UK_government_drops_JCB_from_event_after.md](politics_article_32_UK_government_drops_JCB_from_event_after.md)
+4. **Construction jobs shielded as visa rules tightened further**
+   - **Published:** Thu, 10 Dec 2026 19:49:11 GMT
+   - **Read Parallel Translation:** [politics_article_32_Construction_jobs_shielded_as_visa_rules.md](politics_article_32_Construction_jobs_shielded_as_visa_rules.md)
 
 ---
 
 ### Section: ENTERTAINMENT
 
-1. **Authorities warn adding BBC levy to council tax could see non-payment rise**
-   - **Published:** Wed, 09 Dec 2026 22:27:25 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_Authorities_warn_adding_BBC_levy_to_coun.md](entertainment_article_33_Authorities_warn_adding_BBC_levy_to_coun.md)
+1. **Justice: 'We made more music for GTA 6 than all our previous albums combined'**
+   - **Published:** Fri, 11 Dec 2026 00:00:39 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Justice_We_made_more_music_for_GTA_6_tha.md](entertainment_article_33_Justice_We_made_more_music_for_GTA_6_tha.md)
 
-2. **Inside the BBC funding crisis: Could it still clinch the deal it wants?**
-   - **Published:** Wed, 09 Dec 2026 21:52:36 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_Inside_the_BBC_funding_crisis_Could_it_s.md](entertainment_article_34_Inside_the_BBC_funding_crisis_Could_it_s.md)
+2. **Don McLean, singer of American Pie, dies at 81**
+   - **Published:** Fri, 11 Dec 2026 01:06:31 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_Don_McLean_singer_of_American_Pie_dies_a.md](entertainment_article_34_Don_McLean_singer_of_American_Pie_dies_a.md)
 
-3. **'It doesn't feel real yet': Robert Pattinson on Bond - as he makes his Dune debut**
-   - **Published:** Wed, 09 Dec 2026 22:53:02 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_It_doesnt_feel_real_yet_Robert_Pattinson.md](entertainment_article_35_It_doesnt_feel_real_yet_Robert_Pattinson.md)
+3. **Tributes pour in for TV presenter Eamonn Holmes after he dies aged 67**
+   - **Published:** Thu, 10 Dec 2026 21:08:33 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Tributes_pour_in_for_TV_presenter_Eamonn.md](entertainment_article_35_Tributes_pour_in_for_TV_presenter_Eamonn.md)
 
-4. **Diana's iconic 'revenge dress' sells for $5.8m at New York auction**
-   - **Published:** Wed, 09 Dec 2026 19:29:10 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_Dianas_iconic_revenge_dress_sells_for_58.md](entertainment_article_36_Dianas_iconic_revenge_dress_sells_for_58.md)
+4. **Eamonn Holmes: The Belfast charmer who made broadcasting look effortless**
+   - **Published:** Thu, 10 Dec 2026 15:35:47 GMT
+   - **Read Parallel Translation:** [entertainment_article_36_Eamonn_Holmes_The_Belfast_charmer_who_ma.md](entertainment_article_36_Eamonn_Holmes_The_Belfast_charmer_who_ma.md)
 
 ---
 
