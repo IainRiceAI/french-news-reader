@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flaws exposed by an 'ethical hacker' highlight increasingly fragile-looking cyber systems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">technology</div>
+        <h1>Flaws exposed by an 'ethical hacker' highlight increasingly fragile-looking cyber systems</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 11 Dec 2026 16:21:44 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c6gm3dmwye4yo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Eaton Zveare is a hacker who tries to find weaknesses before criminals can - but AI is changing the game.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Il n'était pas " trop difficile " d'accéder aux données de passeport dans six pays, a déclaré un chercheur en sécurité à la BBC</p>
+            <span class="english-block">It was 'not too difficult' to access passport data across six countries, security researcher tells the BBC</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Une fois, j'ai eu mon passeport volé pendant mes vacances en Floride.</p>
+            <span class="english-block">I once had my passport stolen, while I was on holiday in Florida.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Je me suis soucie immédiatement de savoir comment rentrer au Royaume-Uni, de l'aviser à l'ambassade britannique et de payer pour un passeport temporaire.</p>
+            <span class="english-block">My immediate concern was how I was going to get back home to the UK. I had to notify the British embassy and pay for a temporary passport.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">J'espérais que c'était la fin, mais quelques mois plus tard, un garage américain m'a contacté et m'a retrouvé parce que quelqu'un avait acheté une voiture à mon nom.</p>
+            <span class="english-block">I hoped that was the end of it, but a few months later I was contacted by a US-based garage. It tracked me down because someone had bought a car there, in my name.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Je n'ai pas trouvé le coupable, j'ai été sur le point de voir si celui qui avait mon passeport allait faire autre chose en utilisant mon identité.</p>
+            <span class="english-block">The culprit was never found. I was on edge for a long time after that, waiting to see whether whoever had my passport was going to do anything else using my identity.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Je n'ai jamais entendu parler de rien d'autre mais je ne sais peut-être jamais avec certitude. C'est un petit exemple de la puissance du document dans les mauvaises mains et de la stressante expérience de savoir que quelqu'un d'autre est là-bas avec le vôtre.</p>
+            <span class="english-block">I never heard about anything else but I may never know for sure. It's a small example of how powerful the document can be in the wrong hands – and how stressful it is to know somebody else is out there with yours.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Les détails du passeport des royaux et des dirigeants du monde ont apparemment été divulgués alors que Burnham mettait en garde contre les implications pour la sécurité britannique</p>
+            <span class="english-block">Royals and world leaders' passport details apparently leaked as Burnham warns of UK security implications</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Je n'ai aucune idée de combien de copies numériques existent maintenant dans les systèmes frontaliers des endroits que je visite, alors que je scanne mon passeport pour aller et venir quand je voyage.</p>
+            <span class="english-block">And that was a physical copy. I have no idea how many digital copies of it now exist in the border systems of the places I visit, as I scan my passport to come and go when I travel.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Il était donc préoccupant d'apprendre que le chercheur en sécurité Eaton Zveare avait réussi à obtenir des images de passeports de 830 000 personnes, en accédant aux systèmes officiels d'immigration gouvernementaux du Sri Lanka, du Ghana, de la Zambie, du Nigeria, des Fidji et de l'Éthiopie.</p>
+            <span class="english-block">So it was concerning to learn that the security researcher Eaton Zveare had managed to obtain images of 830,000 people's passports, by accessing the official government immigration systems of Sri Lanka, Ghana, Zambia, Nigeria, Fiji and Ethiopia.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Heureusement Zveare est ce qu'on appelle parfois un "hacker éthique" (bien qu'il ne l'ait pas toujours été, il a également été condamné pour avoir piraté Electronic Arts en 2016).</p>
+            <span class="english-block">Fortunately Zveare is what's sometimes called an "ethical hacker" (although he wasn't always, he also has a conviction for hacking into Electronic Arts in 2016). This is basically someone who exposes hidden weaknesses to help find them before criminals do.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Il a choisi d'avertir les autorités compétentes et les faiblesses qu'il a trouvées ont été corrigées avant de publier son travail.</p>
+            <span class="english-block">He chose to alert the relevant authorities, and the weaknesses he found were fixed before he published his work. Nigeria has said there is "no real cause for alarm".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Je ne suis pas sûr de ça.</p>
+            <span class="english-block">I'm less certain about that.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Bien que la recherche ait pris du temps, Zveare affirme qu'il n'a pas besoin de la puissance de l'IA pour l'aider.</p>
+            <span class="english-block">While the research took Zveare some time, he claims he did not need the might of AI to help him. The vulnerabilities he was able to exploit – which included gaining the power to accept or reject visa applications – were found using traditional techniques.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Il a admis que l'utilisation de l'IA aurait rendu le processus plus rapide.</p>
+            <span class="english-block">He conceded that using AI would have made the process faster.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Alors que les capacités cybernétiques de l'IA augmentent, de nombreuses alarmes sonnent fortement, les pays et les entreprises étant avertis de se préparer à une nouvelle ère de cyberrésilience alors que la technologie devient infiniment meilleure à trouver des faiblesses dans les systèmes que les équipes de sécurité de l'information n'ont pas repérés.</p>
+            <span class="english-block">As AI's cyber capabilities grow, there are many loud alarm bells ringing, with countries and companies being warned to prepare for a new age of cyber resilience as the tech gets infinitely better at finding weaknesses in systems that information security teams haven't spotted.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Mais dans ce cas, comme dans d'autres que nous avons vus récemment, la puissance de feu de l'IA n'était pas nécessaire.</p>
+            <span class="english-block">But in this case as well as others we have seen recently, AI firepower was not required.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Comme le dit Rik Ferguson, vice-président de la société de cyber-sécurité Rapid7: "Couvrir le bouton permettant à un agent d'immigration d'approuver un visa n'est pas la même chose que d'empêcher quelqu'un d'approuver un visa".</p>
+            <span class="english-block">As Rik Ferguson, VP from the cyber security firm Rapid7 puts it: "Hiding the button that allows an immigration official to approve a visa is not the same as preventing someone from approving a visa."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Nous savons que de nombreux services publics luttent avec des budgets faibles et des systèmes obsolètes qui risquent de les rendre une cible facile, que ce soit pour un criminel qui veut bénéficier financièrement ou un État hostile qui cherche à provoquer le chaos.</p>
+            <span class="english-block">We know a lot of public services are struggling with low budgets and old, patchwork systems which are in danger of making them an easy target - whether it's for a criminal wanting to benefit financially, or a hostile state seeking to cause chaos.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Zweare a publié un blog de ses découvertes et a inclus des exemples de vrais passeports de détenteurs de passeports de haut niveau qu'il a trouvés.</p>
+            <span class="english-block">Zweare published a blog of his findings, and included examples of the real passports of high profile passport holders that he found.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Des noms de famille tels que le duc et la duchesse de Sussex, Angelina Jolie, Boris Johnson et Sam Altman étaient parmi ceux qui ont été nommés.</p>
+            <span class="english-block">Household names like the Duke and Duchess of Sussex, Angelina Jolie, Boris Johnson and Sam Altman were amongst those named.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">C'était un moyen sûr d'attirer l'attention des médias, mais tout le monde n'est pas d'accord pour dire que c'était le plus intelligent.</p>
+            <span class="english-block">It was a sure-fire way to get media attention – but not everybody agrees it was the smartest move.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">"Le fait que le chercheur ait pu accéder aux détails des passeports de personnes importantes montre certainement les conséquences potentielles", a déclaré Ferguson.</p>
+            <span class="english-block">"The fact that the researcher was able to access the passport details of prominent individuals is certainly illustrative of the potential consequences," said Ferguson.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Mais la sécurité et la vie privée de ces personnes ne devraient pas être plus ou moins importantes que celles de tout autre voyageur. "</p>
+            <span class="english-block">"But the security and privacy of those individuals should be no more or less important than those of any other traveller."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Zveare a dit qu'il voulait mettre en évidence les risques pour tout le monde, et les images ont été partiellement éditées.</p>
+            <span class="english-block">Zveare said he wanted to highlight the risks to everyone, and the images were partially redacted.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">La plupart des célébrités n'ont pas commenté l'histoire, mais OpenAI a déclaré que son patron Sam Altman avait depuis acquis un nouveau passeport, et il n'y avait rien qui suggère que celui affecté avait été mal utilisé.</p>
+            <span class="english-block">Most of the celebrities have not commented on the story, but OpenAI said its boss Sam Altman had since acquired a new passport, and there was nothing to suggest the affected one had been misused.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Le monde se prépare à une attaque cybernétique et à des perturbations technologiques à une échelle différente de celle que nous avons vue auparavant.</p>
+            <span class="english-block">The world is bracing for an onslaught of cyber attacks and tech disruptions on a different scale to what we have seen before.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">On pourrait dire que cela a déjà commencé - il a certainement augmenté ces derniers mois.</p>
+            <span class="english-block">You could argue it has already started - it has certainly escalated in the last couple of months.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Il y a un nouveau mot que j'ai entendu deux fois: " patchpocalypse ", ce qui signifie que les faiblesses et les bugs sont maintenant trouvés plus rapidement que les organisations ne peuvent les réparer en toute sécurité.</p>
+            <span class="english-block">There's a new word I've heard a couple of times now: "patchpocalypse", which means weaknesses and bugs are now being found more quickly than organisations can safely fix them.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Le travail de Zveare ressemble à un autre coup de pied dans une armure qui semble de plus en plus fragile.</p>
+            <span class="english-block">Zveare's work feels like yet another chink in an armour which is increasingly looking rather fragile.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Les passeports de Harry, Meghan et d'anciens premiers ministres semblent avoir été exposés à la violation.</p>
+            <span class="english-block">Harry, Meghan and ex-PMs' passports appear to have been exposed in breach</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Les données de 1,7 million de passagers volées dans l'aéroport de Changi à Singapour</p>
+            <span class="english-block">Data of 1.7 million passengers stolen in Singapore Changi airport hack</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Numéros et informations de compte volés dans l'attaque cyber Hargreaves Lansdown</p>
+            <span class="english-block">NI numbers and account information stolen in Hargreaves Lansdown cyber-attack</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

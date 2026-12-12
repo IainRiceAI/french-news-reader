@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryanair reports data breach, affecting half a million passengers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">business</div>
+        <h1>Ryanair reports data breach, affecting half a million passengers</h1>
+        <div class="meta-info">
+            <span>📅 Sat, 12 Dec 2026 00:28:04 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cwgkl47djn35o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: UK sales platform Gumtree also reported a "cyber-security incident" affecting private customer information.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Ryanair, Gumtree et Wizz Air sont devenues les dernières entreprises à signaler que les données des clients ont été compromises dans le cadre d'un incident de cybersécurité.</p>
+            <span class="english-block">Ryanair, Gumtree, and Wizz Air have become the latest companies to report that customer data has been compromised in a cyber-security incident.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">La compagnie aérienne irlandaise low-cost Ryanair a déclaré vendredi qu'une violation de données au service de paiement tiers APEXX avait affecté les informations personnelles d'un demi-million de passagers, mais qu'aucune information de paiement n'avait été consultée, a-t-elle déclaré.</p>
+            <span class="english-block">The low-cost Irish airline Ryanair said on Friday that a data breach at third-party payment service APEXX had affected the personal information of up to half a million passengers, but no payment information had been accessed, it said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">La plateforme de vente britannique Gumtree a également signalé vendredi un "incident de cybersécurité" affectant les informations privées des clients.</p>
+            <span class="english-block">UK sales platform Gumtree also reported a "cyber-security incident" on Friday affecting private customer information.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Les violations suivent de multiples problèmes similaires, dont plusieurs jours de perturbations au ministère du Travail et des Pensions le mois dernier, et une série d'autres événements au Royaume-Uni et dans le monde depuis.</p>
+            <span class="english-block">The breaches follow multiple similar problems, including several days of disruption at the Department for Work and Pensions last month, and a string of other events in the UK and worldwide since.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Cette semaine seulement, Woolworths en Australie et Australia Post ont subi des cyberattaques affectant des millions de clients.</p>
+            <span class="english-block">This week alone Woolworths in Australia and Australia Post experienced cyber-attacks affecting millions of customers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">L'aéroport de Changi à Singapour a déclaré que les données personnelles d'environ 1,7 million de passagers avaient été volées.</p>
+            <span class="english-block">Changi airport in Singapore said the personal data of about 1.7 million passengers had been stolen.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">La compagnie aérienne hongroise Wizz Air a confirmé que plusieurs comptes de clients avaient été touchés par un incident de sécurité jeudi.</p>
+            <span class="english-block">Hungarian low-cost airline Wizz Air has confirmed several customer accounts were affected in a security incident on Thursday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Le fabricant d'aliments Nestlé a également confirmé jeudi que des pirates avaient accédé à certaines de ses données, y compris des informations sur le personnel et les clients.</p>
+            <span class="english-block">Food manufacturer Nestle also confirmed on Thursday that hackers had accessed some of its data, including information about staff and customers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Au Royaume-Uni, des violations de données ont eu lieu sur la plateforme d'investissement Hargreaves Lansdow et le commerçant Travis Perkins.</p>
+            <span class="english-block">In the UK there have been data breaches at the investment platform Hargreaves Lansdow and, builders merchant Travis Perkins. On Thursday some customers of Tesco's Whoosh service were told a third-party delivery partner had experienced a data breach affecting personal information but not payment details or passwords.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Le géant de la vente au détail Woolworths et l'Australie Post ont été touchés par des cyberattaques présumées</p>
+            <span class="english-block">Retail giant Woolworths and Australia Post hit by suspected cyber-attacks</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Les données de 1,7 million de passagers volées dans l'aéroport de Changi à Singapour</p>
+            <span class="english-block">Data of 1.7 million passengers stolen in Singapore Changi airport hack</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Le marchand de construction Travis Perkins a été attaqué par cyberattaque.</p>
+            <span class="english-block">Builders merchant Travis Perkins hit by cyber-attack</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Numéros et informations de compte volés dans l'attaque cyber Hargreaves Lansdown</p>
+            <span class="english-block">NI numbers and account information stolen in Hargreaves Lansdown cyber-attack</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Le 22 février, Ryanair a déclaré que l'incident avait eu lieu dans le cadre de la plateforme de paiement tierce, APEXX, et qu'il avait arrêté le traitement des paiements "en attendant une résolution complète".</p>
+            <span class="english-block">On Friday Ryanair said the incident had taken place within the third-party payment platform, APEXX, and it had put a halt to the processing of payments "pending a full resolution".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Les données compromises comprennent les noms, les coordonnées et les numéros de référence de réservation d'environ 500 000 passagers, mais aucun détail de paiement et n'ont pas affecté les systèmes informatiques de Ryanair, a indiqué la compagnie aérienne.</p>
+            <span class="english-block">The compromised data includes names, contact details, and booking reference numbers of around 500,000 passengers, but no payment details and had not affected Ryanair's IT systems, the airline said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">"Nous informons tous les clients concernés et mettons en œuvre des mesures pour protéger ces réservations contre les interférences non autorisées", a déclaré la société.</p>
+            <span class="english-block">"We are notifying all affected customers and implementing measures to protect these bookings from unauthorised interference," the company said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Gumtree a déclaré que "certaines données ont été copiées", y compris les coordonnées et les mots de passe du compte, dans un format protégé, mais aucune information financière ou de paiement.</p>
+            <span class="english-block">Gumtree said "some data was copied" including contact details and account passwords in a protected format, but no financial or payment information.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Gumtree a déclaré qu'il conseillait aux clients de changer leurs mots de passe "en tant que précaution".</p>
+            <span class="english-block">Gumtree said it advised customers to change their passwords "as a precaution".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Wizz Air, une autre des plus grandes compagnies aériennes budgétaires d'Europe, a déclaré qu'un " tiers non autorisé avait accédé aux adresses e-mail " liées aux comptes de clients de wizzair.com.</p>
+            <span class="english-block">Wizz Air, another one of Europe's biggest budget airlines, said an "unauthorised third party had accessed the email addresses" linked to wizzair.com customer accounts.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">La compagnie aérienne a déclaré qu'elle "a agi immédiatement pour sécuriser le système affecté et arrêter l'accès non autorisé".</p>
+            <span class="english-block">The airline said it "acted immediately to secure the affected system and stop the unauthorised access".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Il a demandé aux clients touchés de changer leurs mots de passe de compte et de se renseigner sur "tout courriel, appel ou message texte inattendu prétendant provenir de Wizz Air".</p>
+            <span class="english-block">It has asked customers affected to change their account passwords and to be aware of "any unexpected emails, calls or text messages claiming to be from Wizz Air".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Une dépendance croissante de la technologie numérique signifie qu'il existe plus d'opportunités pour les pirates informatiques d'exploiter, potentiellement aggravées par les échecs de maintenance des infrastructures de sécurité.</p>
+            <span class="english-block">A growing reliance on digital technology means there are more opportunities for hackers to exploit, potentially made worse by failures to maintain security infrastructure. Many observers are also pointing to the rise of artificial intelligence (AI), which can increasingly help to identify weaknesses in organisations' systems.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Cependant, un " hacker éthique " qui a pris les gros titres vendredi en montrant qu'il avait obtenu des copies des passeports des membres de la famille royale britannique et d'autres personnes de haut niveau a déclaré qu'il n'avait pas besoin d'utiliser l'IA pour accéder aux documents privés.</p>
+            <span class="english-block">However, an "ethical hacker" who grabbed headlines on Friday by showing he had gained copies of the passports of members of the UK royal family and other high profile individuals, said he had not needed to use AI to access the private documents.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">L'inondation de récents incidents a montré à quel point de nombreuses organisations sont vulnérables.</p>
+            <span class="english-block">The flood of recent incidents has illustrated how vulnerable many organisations are.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">David Knott, directeur de la technologie du gouvernement jusqu'à l'année dernière, a déclaré à la BBC que même si les mots de passe ou les détails de paiement ne sont pas compromis, les violations peuvent toujours augmenter les risques pour les clients.</p>
+            <span class="english-block">David Knott, the chief technology officer for the government until last year, told the BBC that even if passwords or payment details are not compromised, breaches can still increase risks for customers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Il a dit que les arnaqueurs pourraient utiliser des informations relativement triviales, comme des promenades à vélo, des passe-temps ou de la famille, pour construire des escroqueries.</p>
+            <span class="english-block">He said con-artists could use relatively trivial information, such as about your cycle rides, hobbies or family, to construct scams.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">"Malheureusement, nous vivons dans un monde où ces informations comptent", a- t- il dit.</p>
+            <span class="english-block">"Sadly we now live in a world where that information does matter," he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"Il y a eu une augmentation très rapide des escroqueries en ligne, qui se font passer pour des gens", a-t-il déclaré à la BBC.</p>
+            <span class="english-block">"There has been a really rapid rise in online scams, which impersonate people," he told the BBC's PM programme.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Les détails personnels pourraient être utilisés pour créer un imposteur "très, très convaincant", a-t-il dit.</p>
+            <span class="english-block">The personal details could be used to build a "very, very convincing" imposter, he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">" Vous pouvez recevoir un appel téléphonique qui semble avoir des détails personnels sur vous, qui sont adressés à un être cher, un parent ou un ami, leur disant que vous êtes en difficulté et que vous avez désespérément besoin d'un paiement. "</p>
+            <span class="english-block">"You might get a phone call, which sounds like you, appears to have some personal details about you, that is made to a loved one, relative or a friend, telling them that you're in distress and you desperately need a payment."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">" Plus un attaquant a de données sur vous, plus il est convaincant qu'il peut faire ce genre d'attaque ", a- t- il dit.</p>
+            <span class="english-block">"The more data an attacker has about you, the more convincing they can make that kind of attack," he said.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I was in excruciating pain for years but doctors asked if it was all in my head</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">health</div>
+        <h1>I was in excruciating pain for years but doctors asked if it was all in my head</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 11 Dec 2026 01:21:52 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cm3egn09pjgxo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Beth Smith shares her story of battling to get a diagnosis for her symptoms of pain, fatigue and facial redness.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Beth dit: " C'est tellement frustrant de savoir que si j'étais un autre sexe, on m'aurait écouté. "</p>
+            <span class="english-block">Beth says: "It's so frustrating to know that if maybe I was another gender that actually I might have been listened to."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Au lieu de profiter de son temps à l'université pour se faire de nouveaux amis et se faire des amis, Beth Smith dit qu'elle se sentait "incroyablement isolée" avec de la fatigue, des douleurs articulaires et des rougeurs faciales.</p>
+            <span class="english-block">Instead of enjoying her time at university making new friends and socialising Beth Smith says she felt "incredibly isolated" with fatigue, joint pain and facial redness.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">"J'avais tellement de douleurs que j'étais allé allumer un interrupteur de lumière et je ne pouvais pas le faire parce que mes articulations étaient si enflammées dans mes doigts", dit- elle.</p>
+            <span class="english-block">"I was in so much excruciating pain that I'd gone to turn on a light switch and I couldn't do it because my joints were so inflamed in my fingers," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Après de nombreux voyages chez les médecins, son médecin lui a demandé si " tout était dans sa tête ", raconte Laura Foster, présentatrice du podcast Inside Health de BBC Radio 4.</p>
+            <span class="english-block">After numerous trips to the doctors, her GP asked if "it was all in her head", she tells Laura Foster, presenter of BBC Radio 4's Inside Health podcast.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Deux ans plus tard, on lui a diagnostiqué un lupus, une maladie chronique dans laquelle le système immunitaire attaque les organes et tissus sains.</p>
+            <span class="english-block">Two years later she was diagnosed with lupus, a chronic disease in which the immune system attacks healthy organs and tissues.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">L'histoire de Beth n'est pas inhabituelle, selon le Dr Melanie Sloan, chercheuse principale à l'Université de Cambridge et à l'Université d'Est-Anglia.</p>
+            <span class="english-block">Beth's story is not unusual, according to Dr Melanie Sloan, senior research fellow at the University of Cambridge and the University of East Anglia.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Son étude suggère que les femmes atteintes de maladies auto-immunes étaient plus susceptibles que les hommes de signaler avoir été mal diagnostiquées avec une maladie psychiatrique ou psychosomatique.</p>
+            <span class="english-block">Her study suggests women with autoimmune diseases were more likely than men to report being misdiagnosed with either a psychiatric or psychosomatic condition.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Ses recherches, sur les expériences diagnostiques de personnes atteintes de maladies auto-immunes, ont été basées sur 6 600 patients qui ont répondu à un sondage en ligne.</p>
+            <span class="english-block">Her research, on the diagnostic experiences of those with autoimmune conditions, was based on 6,600 patients who responded to an online survey.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Environ neuf personnes sur dix étaient des femmes et 43% d'entre elles ont déclaré que leurs symptômes avaient été attribués à une cause psychiatrique.</p>
+            <span class="english-block">About nine in 10 respondents were women and of them, 43% said their symptoms had previously been attributed to a psychiatric cause. This compared with 33% of men who responded. Of the women surveyed, 34% said their symptoms were attributed to psychosomatic causes, compared with 22% of the men.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Les symptômes de Beth ont commencé avec des problèmes intestinaux et des douleurs articulaires quand elle avait 10 ans et ont progressé en un problème "qu'elle ne pouvait pas ignorer" à 17 ans.</p>
+            <span class="english-block">Beth's symptoms began with bowel issues and joint pain when she was 10 years old and progressed into a problem "she couldn't ignore" at 17.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">" Je suis allé voir mon médecin. " Nous avons exploré quelques options, comme les allergies, mais rien ne semblait fonctionner et au début, cela semblait juste être un essai et une erreur. " raconte la jeune Yorkshire de 31 ans.</p>
+            <span class="english-block">"I first went to my GP. We explored a couple of options, things like allergies, but nothing seemed to work and it just seemed to be trial and error at first," says the 31-year-old from Yorkshire.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Après six mois, Beth est retournée chez le médecin généraliste quand les symptômes de fatigue et de problèmes de peau ont commencé à s'aggraver.</p>
+            <span class="english-block">After six months, Beth went back to GP when symptoms of fatigue and skin problems began to get worse.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">" On m'a donné un antibiotique contre l'acné, on m'a testé pour le VIH, on m'a dit que c'était du psoriasis et on m'a donné des crèmes pour les éruptions cutanées, mais rien ne semblait remédier à la douleur. "</p>
+            <span class="english-block">"I was put on an antibiotic for acne. I was tested for HIV. I was told it was psoriasis and given creams for the rashes, but nothing seemed to address the pain."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Après de nombreux voyages, son médecin lui a demandé si "tout était dans sa tête".</p>
+            <span class="english-block">After numerous trips her GP asked her whether "it was all in her head".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"À 18 ans, on m'a dit que je pouvais avoir un problème de santé mentale parce que je ressentais de la douleur physique", dit- elle.</p>
+            <span class="english-block">"I was 18 years old being told that I might have a mental health problem because I was feeling physical pain," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">La docteur Melanie Sloan partage de nouvelles recherches sur les maladies auto-immunes, et Beth Smith partage son expérience de diagnostic.</p>
+            <span class="english-block">Dr Melanie Sloan shares new research about autoimmune disease, and Beth Smith shares her experience of getting diagnosed. Listen now.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Beth a commencé à rechercher ses symptômes en ligne et a trouvé le site de charité Lupus UK.</p>
+            <span class="english-block">Beth started researching her symptoms online and found the Lupus UK charity website.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">" J'ai regardé leur liste de symptômes et j'en ai vu tellement, rougeur du visage, douleur articulaire, fatigue.</p>
+            <span class="english-block">"I looked at their symptoms list, and I hit so many, facial redness, joint pain, fatigue. It started that ball rolling to say, maybe this is something bigger."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Beth a réservé un autre rendez-vous avec son médecin.</p>
+            <span class="english-block">Beth booked another appointment with her GP.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">" J'ai entendu les mots: " Comment puis-je vous aider aujourd'hui ? " Et j'ai éclaté en larmes et j'ai juste dit: " Je pense avoir le lupus ", et il avait l'air complètement étonné. "</p>
+            <span class="english-block">"I heard the words, how can I help you today? And I burst into tears and I just blurted out the words, 'I think I have lupus', and he looked completely stunned."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Elle dit qu'ils ont regardé les symptômes ensemble sur son écran et il a dit "Tu sais quoi, Beth, je pense que tu as raison" et l'a renvoyée à la rhumatologie.</p>
+            <span class="english-block">She says they looked at the symptoms together on his screen and he said 'You know what, Beth, I think you might be right' and referred her to rheumatology.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">"C'était vraiment un soulagement, dit- elle, car [c'était] tout ce dont j'avais besoin pour entendre quelqu'un me confirmer.</p>
+            <span class="english-block">"That honestly was such a relief because [that was] all I needed to hear was someone validating me," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">"Mon rhumatologue m'a dit que j'étais un cas de lupus dans les manuels et qu'il était si déçu et si désolé que j'ai manqué", dit Beth, ajoutant que c'était "comme une injustice".</p>
+            <span class="english-block">"My rheumatologist told me that I was a textbook case of lupus and he was so disappointed and so apologetic that I was missed," says Beth, adding it felt "like an injustice".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">"C'est tellement frustrant de savoir que si j'étais un autre sexe, on m'aurait écouté".</p>
+            <span class="english-block">"It's so frustrating to know that if maybe I was another gender that actually I might have been listened to."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Selon Sloan, le principal problème est que les cliniciens " atteignent trop tôt un diagnostic de santé psychologique ou mentale et ne prennent pas en compte l'auto-immunité ".</p>
+            <span class="english-block">Sloan says the main issue is clinicians "reaching for a psychological or mental health diagnosis too soon and not considering autoimmunity."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Selon l'organisme de bienfaisance Lupus UK, l'attente moyenne d'un diagnostic est de six à sept ans et 90% des personnes diagnostiquées sont des femmes.</p>
+            <span class="english-block">According to charity Lupus UK, the average wait for a diagnosis is six to seven years and 90% of those diagnosed are women.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Caroline Olshewsky, directrice générale de l'organisme, ajoute: "Nous avons besoin d'une meilleure prise de conscience des signes du lupus et de ce que les préoccupations soient prises au sérieux beaucoup plus tôt.</p>
+            <span class="english-block">The charity's chief executive, Caroline Olshewsky adds: "We need greater awareness of the signs of lupus and for concerns to be taken seriously much earlier.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"Les femmes ont besoin d'être écoutées et crues la première fois qu'elles évoquent leurs symptômes, pas la cinquième".</p>
+            <span class="english-block">"Women need to be listened to and believed the first time they raise their symptoms, not the fifth."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Sloan dit que les maladies auto-immunes peuvent avoir des périodes où elles s'améliorent et s'aggravent.</p>
+            <span class="english-block">Sloan says autoimmune diseases can have periods where they get better and worse. She suggests keeping a written diary or app logging your symptoms, looking for patterns and showing a doctor.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">" Il s'agit d'entrer dans cet rendez-vous avec une liste claire, d'avoir quelque chose écrit, c'est ce que je ne veux pas laisser ce rendez-vous sans, c'est ce dont j'ai besoin de parler. "</p>
+            <span class="english-block">"It's about going into that appointment with a clear list, having something written down, this is what I don't want to leave this appointment without, this is what I need to talk about."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Bien qu'il n'y ait pas de remède pour le lupus, les symptômes de Beth sont en rémission depuis 12 mois.</p>
+            <span class="english-block">Although there is no cure for lupus, Beth's symptoms have been in remission for 12 months. She runs charity content streams on gaming platform Twitch to raise awareness and money for Lupus UK.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">"C'est un voyage incroyable, et je pense que cela m'a donné une impulsion que je ne m'attendais pas à recevoir de quelque chose qui a trait à une maladie chronique".</p>
+            <span class="english-block">"It's been an incredible journey. I think it's given me drive that I wasn't really expecting to get from something chronic illness related."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Avez- vous été touché par les questions soulevées dans cet article?</p>
+            <span class="english-block">Have you been affected by the issues raised in this story?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Pourquoi les conneries sur les collations volées sont une partie importante de l'enfance</p>
+            <span class="english-block">Why fibbing about stolen snacks is an important part of childhood</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Mes amis se méfiaient de moi en vacances avec l'ancienne femme et les enfants de mon ex, mais notre famille mixte fonctionne.</p>
+            <span class="english-block">Friends were wary of me holidaying with my ex's former wife and kids - but our blended family works</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Pourquoi la restauration en solo est une tendance croissante pour prendre soin de soi</p>
+            <span class="english-block">Why solo dining is a rising self-care trend</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
