@@ -1,123 +1,123 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-12-13 06:01:51  
+Generated on: 2026-12-14 06:01:09  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **Burnham says plan will address 'social vandalism' of austerity**
-   - **Published:** Sun, 13 Dec 2026 03:07:27 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_Burnham_says_plan_will_address_social_va.md](top-stories_article_1_Burnham_says_plan_will_address_social_va.md)
+1. **Burnham will call out Putin if he joins G20 via video**
+   - **Published:** Mon, 14 Dec 2026 01:18:38 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_Burnham_will_call_out_Putin_if_he_joins_.md](top-stories_article_1_Burnham_will_call_out_Putin_if_he_joins_.md)
 
-2. **A £22 pigeon cap reveals how Britain's museums are changing - and embracing 'vibes'**
-   - **Published:** Sun, 13 Dec 2026 00:03:30 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_A_22_pigeon_cap_reveals_how_Britains_mus.md](top-stories_article_2_A_22_pigeon_cap_reveals_how_Britains_mus.md)
+2. **Survivors to address grooming gangs inquiry as public hearings begin**
+   - **Published:** Mon, 14 Dec 2026 02:09:48 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_Survivors_to_address_grooming_gangs_inqu.md](top-stories_article_2_Survivors_to_address_grooming_gangs_inqu.md)
 
-3. **Lacey Turner forced to withdraw from Strictly after injury**
-   - **Published:** Sat, 12 Dec 2026 21:06:55 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Lacey_Turner_forced_to_withdraw_from_Str.md](top-stories_article_3_Lacey_Turner_forced_to_withdraw_from_Str.md)
+3. **BP agrees $3.6bn deal to exit North Sea after 60 years**
+   - **Published:** Mon, 14 Dec 2026 03:42:45 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_BP_agrees_36bn_deal_to_exit_North_Sea_af.md](top-stories_article_3_BP_agrees_36bn_deal_to_exit_North_Sea_af.md)
 
-4. **Christmas rail travel and last day for post: Your essential guide to the festive period**
-   - **Published:** Sun, 13 Dec 2026 00:10:35 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_Christmas_rail_travel_and_last_day_for_p.md](top-stories_article_4_Christmas_rail_travel_and_last_day_for_p.md)
+4. **MPs urge home secretary to 'urgently review' Prince Harry's family security**
+   - **Published:** Mon, 14 Dec 2026 01:44:41 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_MPs_urge_home_secretary_to_urgently_revi.md](top-stories_article_4_MPs_urge_home_secretary_to_urgently_revi.md)
 
-5. **Wife of The Killers guitarist says she jumped from a window carrying infant during burglary**
-   - **Published:** Sun, 13 Dec 2026 02:20:50 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_Wife_of_The_Killers_guitarist_says_she_j.md](top-stories_article_5_Wife_of_The_Killers_guitarist_says_she_j.md)
+5. **What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma**
+   - **Published:** Mon, 14 Dec 2026 01:09:17 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_What_a_100m_rocket_part_gathering_dust_i.md](top-stories_article_5_What_a_100m_rocket_part_gathering_dust_i.md)
 
-6. **Michael Palin 'not sure truce is possible' over John Cleese and Eric Idle feud**
-   - **Published:** Sun, 13 Dec 2026 00:28:39 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_Michael_Palin_not_sure_truce_is_possible.md](top-stories_article_6_Michael_Palin_not_sure_truce_is_possible.md)
+6. **Kane wins BBC Sports Personality of the Year 2026**
+   - **Published:** Sun, 13 Dec 2026 19:42:44 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Kane_wins_BBC_Sports_Personality_of_the_.md](top-stories_article_6_Kane_wins_BBC_Sports_Personality_of_the_.md)
 
-7. **'We called it our morning coffee': The deadly rise of cocaine in everyday life**
-   - **Published:** Sun, 13 Dec 2026 01:08:30 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_We_called_it_our_morning_coffee_The_dead.md](top-stories_article_7_We_called_it_our_morning_coffee_The_dead.md)
+7. **Anthropic boss says 'we don't know how' AI models work**
+   - **Published:** Mon, 14 Dec 2026 04:45:19 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Anthropic_boss_says_we_dont_know_how_AI_.md](top-stories_article_7_Anthropic_boss_says_we_dont_know_how_AI_.md)
 
-8. **500 applications and no luck: A top student's battle to find a job in China**
-   - **Published:** Sat, 12 Dec 2026 22:59:55 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_500_applications_and_no_luck_A_top_stude.md](top-stories_article_8_500_applications_and_no_luck_A_top_stude.md)
+8. **Temperatures could touch 17C in unseasonably mild spell**
+   - **Published:** Mon, 14 Dec 2026 01:31:57 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_Temperatures_could_touch_17C_in_unseason.md](top-stories_article_8_Temperatures_could_touch_17C_in_unseason.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Blast at Serbia explosives factory kills 11 and injures more than 1,700**
-   - **Published:** Sun, 13 Dec 2026 02:09:38 GMT
-   - **Read Parallel Translation:** [world_article_9_Blast_at_Serbia_explosives_factory_kills.md](world_article_9_Blast_at_Serbia_explosives_factory_kills.md)
+1. **Burnham will call out Putin if he joins G20 via video**
+   - **Published:** Mon, 14 Dec 2026 01:18:38 GMT
+   - **Read Parallel Translation:** [world_article_9_Burnham_will_call_out_Putin_if_he_joins_.md](world_article_9_Burnham_will_call_out_Putin_if_he_joins_.md)
 
-2. **'It's a catastrophe': Moment blast rips through Serbia explosives factory**
-   - **Published:** Sat, 12 Dec 2026 11:33:13 GMT
-   - **Read Parallel Translation:** [world_article_10_Its_a_catastrophe_Moment_blast_rips_thro.md](world_article_10_Its_a_catastrophe_Moment_blast_rips_thro.md)
+2. **Israel's new foreign minister says suffering of Gazans is 'human tragedy'**
+   - **Published:** Sun, 13 Dec 2026 18:45:13 GMT
+   - **Read Parallel Translation:** [world_article_10_Israels_new_foreign_minister_says_suffer.md](world_article_10_Israels_new_foreign_minister_says_suffer.md)
 
-3. **Serbia explosion survivors describe waking to screams and blasts rocking homes**
-   - **Published:** Sat, 12 Dec 2026 19:36:43 GMT
-   - **Read Parallel Translation:** [world_article_11_Serbia_explosion_survivors_describe_waki.md](world_article_11_Serbia_explosion_survivors_describe_waki.md)
+3. **Serbia explosion death toll rises to 14 as thousands still displaced**
+   - **Published:** Sun, 13 Dec 2026 20:59:41 GMT
+   - **Read Parallel Translation:** [world_article_11_Serbia_explosion_death_toll_rises_to_14_.md](world_article_11_Serbia_explosion_death_toll_rises_to_14_.md)
 
-4. **Family of slain chef Liang Jie Cai calls for unity as rallies honour him across US**
-   - **Published:** Sun, 13 Dec 2026 00:13:23 GMT
-   - **Read Parallel Translation:** [world_article_12_Family_of_slain_chef_Liang_Jie_Cai_calls.md](world_article_12_Family_of_slain_chef_Liang_Jie_Cai_calls.md)
+4. **Smoke rises from site of Serbia blast as cause remains unclear**
+   - **Published:** Sun, 13 Dec 2026 10:38:08 GMT
+   - **Read Parallel Translation:** [world_article_12_Smoke_rises_from_site_of_Serbia_blast_as.md](world_article_12_Smoke_rises_from_site_of_Serbia_blast_as.md)
 
 ---
 
 ### Section: BUSINESS
 
-1. **Ryanair and Jet2 hit by data breach on 575,000 passengers**
-   - **Published:** Sat, 12 Dec 2026 11:14:55 GMT
-   - **Read Parallel Translation:** [business_article_13_Ryanair_and_Jet2_hit_by_data_breach_on_5.md](business_article_13_Ryanair_and_Jet2_hit_by_data_breach_on_5.md)
+1. **Anthropic boss says 'we don't know how' AI models work**
+   - **Published:** Mon, 14 Dec 2026 04:45:19 GMT
+   - **Read Parallel Translation:** [business_article_13_Anthropic_boss_says_we_dont_know_how_AI_.md](business_article_13_Anthropic_boss_says_we_dont_know_how_AI_.md)
 
-2. **Jensen Huang was unsure if he had security clearance. How is that possible?**
-   - **Published:** Fri, 11 Dec 2026 21:49:15 GMT
-   - **Read Parallel Translation:** [business_article_14_Jensen_Huang_was_unsure_if_he_had_securi.md](business_article_14_Jensen_Huang_was_unsure_if_he_had_securi.md)
+2. **BP agrees $3.6bn deal to exit North Sea after 60 years**
+   - **Published:** Mon, 14 Dec 2026 03:42:45 GMT
+   - **Read Parallel Translation:** [business_article_14_BP_agrees_36bn_deal_to_exit_North_Sea_af.md](business_article_14_BP_agrees_36bn_deal_to_exit_North_Sea_af.md)
 
-3. **UK economy stalls in October but overall growth robust**
-   - **Published:** Fri, 11 Dec 2026 10:07:51 GMT
-   - **Read Parallel Translation:** [business_article_15_UK_economy_stalls_in_October_but_overall.md](business_article_15_UK_economy_stalls_in_October_but_overall.md)
+3. **The hunt for missing flight MH370 is back on - but will finding it solve the mystery?**
+   - **Published:** Sun, 13 Dec 2026 00:27:57 GMT
+   - **Read Parallel Translation:** [business_article_15_The_hunt_for_missing_flight_MH370_is_bac.md](business_article_15_The_hunt_for_missing_flight_MH370_is_bac.md)
 
-4. **Lego owner set to take over UK theme park giant**
-   - **Published:** Sat, 12 Dec 2026 07:25:38 GMT
-   - **Read Parallel Translation:** [business_article_16_Lego_owner_set_to_take_over_UK_theme_par.md](business_article_16_Lego_owner_set_to_take_over_UK_theme_par.md)
+4. **'There's no stigma in asking': How to split the cost of Christmas dinner without falling out**
+   - **Published:** Mon, 14 Dec 2026 00:01:45 GMT
+   - **Read Parallel Translation:** [business_article_16_Theres_no_stigma_in_asking_How_to_split_.md](business_article_16_Theres_no_stigma_in_asking_How_to_split_.md)
 
 ---
 
 ### Section: TECHNOLOGY
 
-1. **Ryanair and Jet2 hit by data breach on 575,000 passengers**
+1. **Anthropic boss says 'we don't know how' AI models work**
+   - **Published:** Mon, 14 Dec 2026 04:45:19 GMT
+   - **Read Parallel Translation:** [technology_article_17_Anthropic_boss_says_we_dont_know_how_AI_.md](technology_article_17_Anthropic_boss_says_we_dont_know_how_AI_.md)
+
+2. **Should India's bank customers be worried about their money?**
+   - **Published:** Sun, 13 Dec 2026 23:34:11 GMT
+   - **Read Parallel Translation:** [technology_article_18_Should_Indias_bank_customers_be_worried_.md](technology_article_18_Should_Indias_bank_customers_be_worried_.md)
+
+3. **Ryanair and Jet2 hit by data breach on 575,000 passengers**
    - **Published:** Sat, 12 Dec 2026 11:14:55 GMT
-   - **Read Parallel Translation:** [technology_article_17_Ryanair_and_Jet2_hit_by_data_breach_on_5.md](technology_article_17_Ryanair_and_Jet2_hit_by_data_breach_on_5.md)
+   - **Read Parallel Translation:** [technology_article_19_Ryanair_and_Jet2_hit_by_data_breach_on_5.md](technology_article_19_Ryanair_and_Jet2_hit_by_data_breach_on_5.md)
 
-2. **Jensen Huang was unsure if he had security clearance. How is that possible?**
+4. **Jensen Huang was unsure if he had security clearance. How is that possible?**
    - **Published:** Fri, 11 Dec 2026 21:49:15 GMT
-   - **Read Parallel Translation:** [technology_article_18_Jensen_Huang_was_unsure_if_he_had_securi.md](technology_article_18_Jensen_Huang_was_unsure_if_he_had_securi.md)
-
-3. **Harry, Meghan and ex-PMs' passports appear to have been exposed in breach**
-   - **Published:** Fri, 11 Dec 2026 20:56:01 GMT
-   - **Read Parallel Translation:** [technology_article_19_Harry_Meghan_and_ex-PMs_passports_appear.md](technology_article_19_Harry_Meghan_and_ex-PMs_passports_appear.md)
-
-4. **Flaws exposed by an 'ethical hacker' highlight increasingly fragile-looking cyber systems**
-   - **Published:** Fri, 11 Dec 2026 16:21:44 GMT
-   - **Read Parallel Translation:** [technology_article_20_Flaws_exposed_by_an_ethical_hacker_highl.md](technology_article_20_Flaws_exposed_by_an_ethical_hacker_highl.md)
+   - **Read Parallel Translation:** [technology_article_20_Jensen_Huang_was_unsure_if_he_had_securi.md](technology_article_20_Jensen_Huang_was_unsure_if_he_had_securi.md)
 
 ---
 
 ### Section: SCIENCE
 
-1. **Escaped tiger recaptured alive in India after a week on loose**
+1. **What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma**
+   - **Published:** Mon, 14 Dec 2026 01:09:17 GMT
+   - **Read Parallel Translation:** [science_article_21_What_a_100m_rocket_part_gathering_dust_i.md](science_article_21_What_a_100m_rocket_part_gathering_dust_i.md)
+
+2. **Geminid meteor shower to peak overnight in one of the most active displays of the year**
+   - **Published:** Sun, 13 Dec 2026 13:57:23 GMT
+   - **Read Parallel Translation:** [science_article_22_Geminid_meteor_shower_to_peak_overnight_.md](science_article_22_Geminid_meteor_shower_to_peak_overnight_.md)
+
+3. **Rare species of spider found in Wales for the first time**
+   - **Published:** Sun, 13 Dec 2026 12:50:20 GMT
+   - **Read Parallel Translation:** [science_article_23_Rare_species_of_spider_found_in_Wales_fo.md](science_article_23_Rare_species_of_spider_found_in_Wales_fo.md)
+
+4. **Escaped tiger recaptured alive in India after a week on loose**
    - **Published:** Sun, 13 Dec 2026 02:25:54 GMT
-   - **Read Parallel Translation:** [science_article_21_Escaped_tiger_recaptured_alive_in_India_.md](science_article_21_Escaped_tiger_recaptured_alive_in_India_.md)
-
-2. **Rare bats get £260,000 home renovation to protect species**
-   - **Published:** Sat, 12 Dec 2026 07:12:44 GMT
-   - **Read Parallel Translation:** [science_article_22_Rare_bats_get_260000_home_renovation_to_.md](science_article_22_Rare_bats_get_260000_home_renovation_to_.md)
-
-3. **Will there be clear skies for the peak of the Geminid meteor shower?**
-   - **Published:** Fri, 11 Dec 2026 17:06:23 GMT
-   - **Read Parallel Translation:** [science_article_23_Will_there_be_clear_skies_for_the_peak_o.md](science_article_23_Will_there_be_clear_skies_for_the_peak_o.md)
-
-4. **Scientists try to solve mystery of skeletons unearthed at Tower of London**
-   - **Published:** Fri, 11 Dec 2026 06:02:24 GMT
-   - **Read Parallel Translation:** [science_article_24_Scientists_try_to_solve_mystery_of_skele.md](science_article_24_Scientists_try_to_solve_mystery_of_skele.md)
+   - **Read Parallel Translation:** [science_article_24_Escaped_tiger_recaptured_alive_in_India_.md](science_article_24_Escaped_tiger_recaptured_alive_in_India_.md)
 
 ---
 
@@ -143,41 +143,41 @@ Scraped Feed Mode: `ALL`
 
 ### Section: POLITICS
 
-1. **Burnham says plan will address 'social vandalism' of austerity**
-   - **Published:** Sun, 13 Dec 2026 03:07:27 GMT
-   - **Read Parallel Translation:** [politics_article_29_Burnham_says_plan_will_address_social_va.md](politics_article_29_Burnham_says_plan_will_address_social_va.md)
+1. **Burnham will call out Putin if he joins G20 via video**
+   - **Published:** Mon, 14 Dec 2026 01:18:38 GMT
+   - **Read Parallel Translation:** [politics_article_29_Burnham_will_call_out_Putin_if_he_joins_.md](politics_article_29_Burnham_will_call_out_Putin_if_he_joins_.md)
 
-2. **BBC's enemies 'very strong', says former boss as he urges 'reasoned debate' on funding**
-   - **Published:** Sat, 12 Dec 2026 18:40:53 GMT
-   - **Read Parallel Translation:** [politics_article_30_BBCs_enemies_very_strong_says_former_bos.md](politics_article_30_BBCs_enemies_very_strong_says_former_bos.md)
+2. **Survivors to address grooming gangs inquiry as public hearings begin**
+   - **Published:** Mon, 14 Dec 2026 02:09:48 GMT
+   - **Read Parallel Translation:** [politics_article_30_Survivors_to_address_grooming_gangs_inqu.md](politics_article_30_Survivors_to_address_grooming_gangs_inqu.md)
 
-3. **Burnham insists 10-year-plan will show he can face up to decisions**
-   - **Published:** Sat, 12 Dec 2026 06:00:06 GMT
-   - **Read Parallel Translation:** [politics_article_31_Burnham_insists_10-year-plan_will_show_h.md](politics_article_31_Burnham_insists_10-year-plan_will_show_h.md)
+3. **MPs urge home secretary to 'urgently review' Prince Harry's family security**
+   - **Published:** Mon, 14 Dec 2026 01:44:41 GMT
+   - **Read Parallel Translation:** [politics_article_31_MPs_urge_home_secretary_to_urgently_revi.md](politics_article_31_MPs_urge_home_secretary_to_urgently_revi.md)
 
-4. **Chris Mason: Burnham's Manchester City dealings are about much more than football**
-   - **Published:** Sat, 12 Dec 2026 12:37:23 GMT
-   - **Read Parallel Translation:** [politics_article_32_Chris_Mason_Burnhams_Manchester_City_dea.md](politics_article_32_Chris_Mason_Burnhams_Manchester_City_dea.md)
+4. **Merit in BBC being funded by everyone but council tax idea not 'great', director general says**
+   - **Published:** Sun, 13 Dec 2026 22:00:49 GMT
+   - **Read Parallel Translation:** [politics_article_32_Merit_in_BBC_being_funded_by_everyone_bu.md](politics_article_32_Merit_in_BBC_being_funded_by_everyone_bu.md)
 
 ---
 
 ### Section: ENTERTAINMENT
 
-1. **Lacey Turner forced to withdraw from Strictly after injury**
-   - **Published:** Sat, 12 Dec 2026 21:06:55 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_Lacey_Turner_forced_to_withdraw_from_Str.md](entertainment_article_33_Lacey_Turner_forced_to_withdraw_from_Str.md)
+1. **Lacey Turner quit Strictly with suspected broken rib**
+   - **Published:** Sun, 13 Dec 2026 16:28:26 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Lacey_Turner_quit_Strictly_with_suspecte.md](entertainment_article_33_Lacey_Turner_quit_Strictly_with_suspecte.md)
 
-2. **BBC's enemies 'very strong', says former boss as he urges 'reasoned debate' on funding**
-   - **Published:** Sat, 12 Dec 2026 18:40:53 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_BBCs_enemies_very_strong_says_former_bos.md](entertainment_article_34_BBCs_enemies_very_strong_says_former_bos.md)
+2. **TV actor Lee Majors dies aged 87**
+   - **Published:** Sun, 13 Dec 2026 16:43:12 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_TV_actor_Lee_Majors_dies_aged_87.md](entertainment_article_34_TV_actor_Lee_Majors_dies_aged_87.md)
 
-3. **Arrest made over Strictly Come Dancing lewd noises**
-   - **Published:** Sat, 12 Dec 2026 16:45:54 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_Arrest_made_over_Strictly_Come_Dancing_l.md](entertainment_article_35_Arrest_made_over_Strictly_Come_Dancing_l.md)
+3. **Merit in BBC being funded by everyone but council tax idea not 'great', director general says**
+   - **Published:** Sun, 13 Dec 2026 22:00:49 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Merit_in_BBC_being_funded_by_everyone_bu.md](entertainment_article_35_Merit_in_BBC_being_funded_by_everyone_bu.md)
 
-4. **Gotye sues Doechii over sample from Somebody That I Used To Know**
-   - **Published:** Sat, 12 Dec 2026 07:42:08 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_Gotye_sues_Doechii_over_sample_from_Some.md](entertainment_article_36_Gotye_sues_Doechii_over_sample_from_Some.md)
+4. **We have no money to keep national theatre going, says Michael Sheen**
+   - **Published:** Sun, 13 Dec 2026 21:58:44 GMT
+   - **Read Parallel Translation:** [entertainment_article_36_We_have_no_money_to_keep_national_theatr.md](entertainment_article_36_We_have_no_money_to_keep_national_theatr.md)
 
 ---
 
