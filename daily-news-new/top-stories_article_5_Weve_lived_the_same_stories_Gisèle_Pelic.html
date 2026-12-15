@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">top-stories</div>
+        <h1>'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time</h1>
+        <div class="meta-info">
+            <span>📅 Mon, 14 Dec 2026 18:03:33 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cqrkgv6787k1o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: The two women, brought together in Paris by BBC Newsnight, discuss why they spoke out after being drugged and abused by their husbands without their knowledge.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Une émotion, des larmes et un message d'espoir. Regardez la rencontre émotionnelle de Joanne Young et Gisèle Pelicot.</p>
+            <span class="english-block">A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les deux femmes se dirigent l'une vers l'autre, souriant.</p>
+            <span class="english-block">The two women walk towards one another, smiling.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">"Salut, Joanne", dit Gisèle Pelicot avec sa voix claire et lumineuse. "Je suis très fier de vous rencontrer, et très honoré".</p>
+            <span class="english-block">"Hello, Joanne," says Gisèle Pelicot in her clear, bright voice. "I'm very proud to meet you, and very honoured."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">"Je suis aussi ravie de vous rencontrer", répond Joanne Young doucement. "C'est un véritable honneur".</p>
+            <span class="english-block">"I'm so pleased to meet you, too," Joanne Young answers softly. "It's a real honour."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Ils se baisent sur la joue, se serrent la main, se moquent de la barrière linguistique franco-anglais - "mais je pense que nous serons en mesure de nous comprendre", dit Gisèle - puis se déplacent sur un canapé à crème.</p>
+            <span class="english-block">They exchange kisses on the cheek, clasp hands, chuckle about the French-English language barrier - "but I think we'll be able to understand each other," Gisèle says - then move to a cream sofa.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Ils s'étudient face à face.</p>
+            <span class="english-block">Sitting face to face, they study one another.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Attention: cet article traite de la violence sexuelle et des abus</p>
+            <span class="english-block">Warning: this story discusses sexual violence and abuse</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Gisèle et Joanne, âgées de 74 et 49 ans, françaises et anglaises, retraitées et indépendantes, dont les chemins n'auraient jamais dû se croiser à bien des égards, se sont rencontrées à Paris au début de décembre, réunies par BBC Newsnight, à cause de ce qu'elles avaient tous deux enduré: pendant des années, elles ont été droguées et maltraitées à leur insu par les hommes en qui elles avaient le plus confiance.</p>
+            <span class="english-block">Gisèle and Joanne are 74 and 49, French and English, retired and self-employed. In many ways, their paths should never have intersected. But in early December they met in Paris, brought together by BBC Newsnight, because of what they had both endured: for years, they were drugged and abused without their knowledge by the men they trusted the most.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">" C'est un moment incroyable pour moi, dit Joanne, sa voix légèrement cassée. " Gisèle la regarde en penchant la tête. " Je me suis souvent demandé si, à ton âge, j'aurais eu la force de [parler]. "</p>
+            <span class="english-block">"It's a bit of an unbelievable moment for me," says Joanne, her voice cracking slightly. Gisèle looks at her, head tilted. "I have often asked myself whether I, at your age, would have had the strength to [speak out]."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Elle ajoute: " Votre jeunesse signifie que vous donnerez encore plus d'espoir à toutes ces jeunes femmes qui n'osent pas parler aujourd'hui. "</p>
+            <span class="english-block">"Your youth," she adds, "means you will give even more hope to all these young women who do not dare to speak today."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Pendant une décennie, elle a été droguée par son mari Dominique Pelicot et filmée violée et maltraitée par au moins 50 hommes dans sa maison, dans le sud de la France.</p>
+            <span class="english-block">Gisèle was plied with drugs by her husband Dominique Pelicot for a decade and filmed as she was raped and abused by at least 50 men in her home in the south of France.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">De 2010 à 2023, Joanne a vécu une épreuve similaire à Swindon, où son mari Philip Young l'a droguée et l'a offerte à des étrangers qu'il, comme Pelicot, avait recrutés en ligne pour abuser de sa femme.</p>
+            <span class="english-block">From 2010 to 2023, Joanne lived through a similar ordeal in Swindon, where her husband Philip Young drugged her and offered her up to strangers he, like Pelicot, had recruited online to abuse his wife.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Joanne a été informée des crimes de son mari en juillet 2024, deux mois avant le début du procès de Pelicot.</p>
+            <span class="english-block">Joanne was told about her husband's crimes in July 2024, two months before Pelicot's trial began.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Joanne Young: l'interview de la nuit</p>
+            <span class="english-block">Joanne Young: The Newsnight Interview</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Lundi 14 décembre, 22h30.</p>
+            <span class="english-block">Monday 14 December, 22:30</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Horribles par ce qui semblait alors être une histoire de violence cruelle, les médias du monde entier ont suivi chaque tournant du procès Pelicot.</p>
+            <span class="english-block">Horrified by what then seemed a uniquely cruel story of abuse, the world's media followed every turn of the Pelicot trial. The hearings and the gruelling testimonies and the videos of Gisèle's abuse were covered in detail for 15 weeks, culminating in guilty sentences for all 51 defendants.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Joanne a regardé l'histoire se dérouler à des centaines de kilomètres de là, au Royaume-Uni, étonnée des parallèles avec son affaire, qui était toujours en cours d'enquête par la police. " Je n'arrêtais pas de penser: c'est si similaire à ce qui m'est arrivé, dit- elle.</p>
+            <span class="english-block">Hundreds of miles away, in the UK, Joanne watched the story unfold, stunned at the parallels with her case, which was then still being investigated by police. "I kept thinking: this is so similar to what happened to me," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">"Je savais que tout allait se dérouler, et il était surréaliste de penser que ce qui était dans les nouvelles en relation avec Gisèle Pelicot pourrait être ce que j'étais sur le point de passer par moi-même".</p>
+            <span class="english-block">"I knew everything was about to unfold, and it was surreal to think what was in the news in relation to Gisèle Pelicot could be what I was about to go through myself."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Ni Gisèle ni Joanne ne se souviennent de l'abus, et ni l'un ni l'autre n'auraient découvert si leurs ex-maris n'avaient pas été arrêtés par la police qui a découvert des centaines d'images et de vidéos des viols et des agressions.</p>
+            <span class="english-block">Neither Gisèle nor Joanne has any memory of the abuse, and neither would have found out about it had their now ex-husbands not been caught by police who uncovered hundreds of images and videos of the rapes and assaults.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Gisèle demande à Joanne de lui parler de ce que Young était: "Un bon mari", dit- elle, et "une personne de famille", et elle l'écoute attentivement. "Nous avons vécu les mêmes choses", conclut- elle.</p>
+            <span class="english-block">Gisèle asks Joanne to tell her about what Young was like - "a good husband", she says, and "a family person" - and listens intently. "We have lived the same stories," she concludes.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Gisèle et Joanne se serrent la main quand ils se rencontrent pour la première fois, après que cette dernière ait parlé exclusivement à Victoria Derbyshire</p>
+            <span class="english-block">Gisèle and Joanne clasped hands as they met for the first time, after the latter spoke exclusively to Victoria Derbyshire</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">La décision de Joanne de renoncer à son anonymat a été en partie inspirée par le choix de Gisèle, qui a permis la couverture médiatique de son cas et a déclenché un débat national sur le consentement sexuel et les agressions facilitées par la drogue.</p>
+            <span class="english-block">Joanne's decision to waive her anonymity was in part inspired by Gisèle's own choice, which allowed media coverage of her case and ignited a nationwide debate on sexual consent and drug-facilitated assault.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">"Vieux- vous se lever et renoncer à votre anonymat m'a beaucoup plus facilité à faire de même, dit Joanne à Gisèle.</p>
+            <span class="english-block">"To watch you stand up and waive your anonymity made it so much easier for me to be able to do the same," Joanne tells Gisèle. "I don't know whether I would have been able to do it without having someone who came before me."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Joanne dit que rencontrer la personne qui lui a donné la confiance de "se lever et d'être forte" est émotionnel.</p>
+            <span class="english-block">Meeting the person who gave her the confidence to "stand up and be strong" is emotional, Joanne says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Gisèle sourit et répond: " Peut-être que je t'ai poussée un peu, mais je pense que tu as trouvé la force en toi- même pour le faire. "</p>
+            <span class="english-block">Gisèle smiles and replies: "Maybe I gave you a little push, but I think you found the strength in yourself to do it to begin with."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">La conversation passe de leurs propres histoires au crime lui-même.</p>
+            <span class="english-block">The conversation shifts from their own stories to the crime itself.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Joanne a dit à Gisèle qu'il était émouvant de rencontrer la personne qui lui a donné la confiance de "se lever et d'être forte".</p>
+            <span class="english-block">Joanne told Gisèle it was emotional to meet the person who gave her the confidence to "stand up and be strong"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Un jour plus tôt, Joanne avait dit à BBC Newsnight que ce qui lui était arrivé " pouvait arriver à n'importe qui ".</p>
+            <span class="english-block">A day earlier, Joanne had told BBC Newsnight that what happened to her "could happen to anybody".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Les agressions à l'aide de drogues, aujourd'hui appelées " soumission chimique ", " sont accessibles à tous et sont vraiment universelles. " En Angleterre, vous avez vécu le même scénario, et je l'ai vécu en France, dit Gisèle. " Nous continuons aujourd'hui à apprendre qu'il y a des gens qui sont victimes de soumission chimique. "</p>
+            <span class="english-block">Drug-facilitated assault - now called chemical submission - "is available to everyone, and it's really universal. In England you had the same scenario, and I lived it in France," Gisèle says. "We continue to learn today that there are people who fall prey to chemical submission."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">"Comment", se demande- t- elle en colère, "nous allons nous débarrasser de tout cela?"</p>
+            <span class="english-block">"How," she wonders aloud, exasperated, "do we get rid of all this?"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Il n'y a pas de réponse claire: la dépravation des abus dont elle a été victime semblait extraordinaire il y a deux ans; maintenant, il y a eu plus de cas au Royaume-Uni, en Allemagne et aux Pays-Bas.</p>
+            <span class="english-block">There is no clear answer. The depravity of the abuse she endured seemed extraordinary two years ago; now, more cases have emerged in the UK, in Germany and in the Netherlands.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">La police continue de découvrir des réseaux en ligne où les utilisateurs échangent des conseils sur la façon de droguer les autres - seulement la semaine dernière, l'Agence nationale du crime du Royaume-Uni a déclaré qu'il y avait des centaines de tels réseaux. Il est donc raisonnable de supposer que davantage de cas vont également être découverts ailleurs.</p>
+            <span class="english-block">Police continue to uncover online networks where users exchange advice on how to drug others - only last week the UK's National Crime Agency said there were hundreds of such networks. It's therefore reasonable to assume more cases will come to light elsewhere, too.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">L'ex-mari de Joanne et cinq autres hommes doivent être condamnés la semaine prochaine. Elle dit qu'elle est soulagée qu'ils soient tous reconnus coupables, et ajoute qu'elle "aimerait" dire que Young ne sortira jamais de prison. Mais surtout, la fin du procès a donné à Joanne la chance de recommencer. Depuis que les crimes de Young sont apparus à la lumière, elle dit: "Je ne pensais pas avoir des choses à attendre. J'étais inquiète de ce qui se passait. Donc maintenant... je me sens vraiment positive à propos de l'avenir".</p>
+            <span class="english-block">Joanne's ex-husband and five other men are due to be sentenced next week. She says she is relieved they were all found guilty, and adds that she would "love" to say that Young will never get out of prison. But above all, the end of the trial has given Joanne the chance to start anew. Since Young's crimes came to light, she says, "I didn't feel I had things to look forward to. I was worried about what was happening. So now… I feel really positive about the future."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Gisèle, qui a dit qu'elle devait " récupérer sa vie " une fois son propre procès de quatre mois terminé en décembre 2024, a cessé de parler.</p>
+            <span class="english-block">Gisèle, who said she had to "reclaim her life" once her own four-month trial ended in December 2024, nods.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">"Je suis sûre que vous aurez une vie heureuse, dit Gisèle, et que vous pourrez continuer à aider les autres, car vous êtes encore très jeune".</p>
+            <span class="english-block">"You will have a good life, I am certain of this," says Gisèle. "And you will be able to continue to help others, because you are still very young."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">" Alors, " dit- elle en silence, " je vous donne ce bâton pour continuer ce combat. "</p>
+            <span class="english-block">"So," she says quietly, "I give you this baton to continue this fight."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Une longue vue passe entre eux, le silence s'étendant. " Je suis ému par sa jeunesse, dit- elle. " Elle a l'âge de ma fille, c'est touchant. "</p>
+            <span class="english-block">A long look passes between them, the silence stretching. Gisèle blinks back tears. "I'm moved by her youth," she says. "She's my daughter's age. That is touching to me."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Elle ne commente pas pour la première fois ce qu'elle appelle la "dignité" de Joanne. Et il est vrai que même quand Joanne parle de la trahison de son ex-mari, sa voix ne vacille jamais; elle reste équilibrée, résolument assise debout.</p>
+            <span class="english-block">Not for the first time, she comments on what she calls Joanne's "dignity". And it's true that even as Joanne talks about her ex-husband's betrayal, her voice never falters; she remains poised, resolutely sitting upright. Gisèle, in court, was the same as she faced off the dozens of men taking the stand and asking to be shown the compassion they never afforded her.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Je suis restée très calme, je n'ai jamais montré ma colère, et quand je vous regarde, je pense que vous avez dû obtenir la même dignité tout au long. "</p>
+            <span class="english-block">Joanne's calm, Gisèle says, must have helped her during her trial. "I stayed very calm too. I never showed my outrage. And when I look at you, I think you must've obtained the same dignity throughout."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">Vers la fin de leur conversation, on a demandé à Gisèle et Joanne ce qu'ils diraient à une femme qui souffre de violences sexuelles.</p>
+            <span class="english-block">Towards the end of their conversation, Gisèle and Joanne were asked what they would say to a woman who is enduring abuse</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">Gisèle, qui vit depuis plusieurs années avec son partenaire actuel, dit espérer que Joanne trouve " un amour authentique et vrai ".</p>
+            <span class="english-block">From there, the conversation moves to life since. Gisèle, who has been with her current partner for several years, says she hopes Joanne finds "true and authentic love". What happened to them, she adds, is no reason "to condemn all men".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Joanne sourit. " J'ai rencontré quelqu'un, dit- elle, et il est important que tout le monde voie qu'après tout ce que nous avons vécu, il est possible d'avoir une vie vraiment heureuse. "</p>
+            <span class="english-block">Joanne smiles. "I have actually met someone," she says. "And it's important for everyone to see that it's possible for there to be a really happy life after everything we've been through."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Il faut un moment pour que la traduction atteigne Gisèle, mais une fois qu'elle l'a fait, elle claque les mains une fois, son visage s'illuminant.</p>
+            <span class="english-block">It takes a moment for the translation to reach Gisèle, but once it does, she claps her hands together once, her face lighting up.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">" C'est merveilleux, dit- elle. " Je suis tellement heureuse pour toi.</p>
+            <span class="english-block">"That's wonderful," she says. "I am just so happy for you. I hope he makes you happy for a very long time."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">Avant de se séparer, on demande à chacune ce qu'elle dirait à une femme qui subit des abus. " Les femmes ont besoin de parler, de parler ", dit Gisèle avec détermination. " Mais le système judiciaire doit aussi les écouter, et on doit les croire. "</p>
+            <span class="english-block">Before they part, each is asked what she would say to a woman who is enduring abuse. "Women need to talk, speak out," Gisèle says resolutely. "But the justice system also has to hear them, and they have to be believed."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Joanne a cessé de parler. " Mais nous avons aussi besoin que tout le monde fasse partie de cette initiative, dit- elle, pas seulement les femmes qui soutiennent les femmes, mais aussi les hommes qui les soutiennent. "</p>
+            <span class="english-block">Joanne nods. "But we also need everybody to be part of that… Not just women supporting women," she says. "Men also need to support them coming forward."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">À la fin de l'entretien, Joanne dit à Gisèle qu'elle est "très heureuse" de voir sa joie.</p>
+            <span class="english-block">As the interview comes to an end, Joanne tells Gisèle she is "so happy" to see her joy.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="235.0" data-end="240.0">
+            <p class="french-block">"C'est important de le ressentir aussi", dit Gisèle, souhaitant à Joanne la force. "Vous en aurez besoin, mais je sais que vous réussirez.</p>
+            <span class="english-block">"It's important to feel that too," Gisèle says as she wishes Joanne strength. "You will need it, but I know you'll make it.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="240.0" data-end="245.0">
+            <p class="french-block">"Et peut-être qu'un jour il y aura d'autres femmes assis sur ce canapé qui auront fait la même chose que nous".</p>
+            <span class="english-block">"And maybe one day there will be other women sitting on this sofa who will have done the same thing as us."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="245.0" data-end="250.0">
+            <p class="french-block">Pendant que les caméras sont éteintes, Gisèle et Joanne se lèvent, soupirent de soulagement et s'embrassent.</p>
+            <span class="english-block">As the cameras are turned off, Gisèle and Joanne stand. They let out a sigh of relief and embrace. For a long while, neither lets go.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="250.0" data-end="255.0">
+            <p class="french-block">Joanne Young dit à la BBC que son épreuve de 13 ans de viol de drogue "peut arriver à n'importe qui"</p>
+            <span class="english-block">Joanne Young tells BBC her 13-year drug-rape ordeal 'could happen to anybody'</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="255.0" data-end="260.0">
+            <p class="french-block">Regardez Joanne Young dans une interview à la BBC: "J'aurais pu mourir"</p>
+            <span class="english-block">Watch Joanne Young in BBC interview: 'I could have died'</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

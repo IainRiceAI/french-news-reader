@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meta resolves outage after Instagram, Facebook and WhatsApp go down</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">technology</div>
+        <h1>Meta resolves outage after Instagram, Facebook and WhatsApp go down</h1>
+        <div class="meta-info">
+            <span>📅 Mon, 14 Dec 2026 12:53:07 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/ckedq7xpxql7o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: A Meta spokesperson says it resolved the issues "as quickly as possible" and apologised to users.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Une panne de réseau qui a affecté les plateformes Meta qui ont vu Instagram, Facebook et WhatsApp tomber tôt lundi matin a été résolue.</p>
+            <span class="english-block">An outage affecting Meta platforms that saw Instagram, Facebook and WhatsApp go down in the early hours of Monday morning has been resolved.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Downdetector, un moniteur de plateforme, a reçu plus de 30 000 rapports de problèmes d'utilisateurs peu après 05h00 GMT.</p>
+            <span class="english-block">Platform monitor Downdetector received more than 30,000 reports of issues from users shortly after 05:00 GMT.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Des retards ont été signalés dans plusieurs pays, dont les États-Unis et l'Inde, deux des plus grands marchés de Meta.</p>
+            <span class="english-block">Outages were reported in several countries including the US and India, two of Meta's biggest markets.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Un porte-parole de l'entreprise a déclaré qu'elle avait résolu les problèmes "le plus rapidement possible" et s'était excusée auprès des utilisateurs.</p>
+            <span class="english-block">A spokesperson for the firm said it resolved the issues "as quickly as possible" and apologised to users.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">"Aujourd'hui, un problème technique a perturbé certains de nos services", ont- ils dit à la BBC.</p>
+            <span class="english-block">"Earlier today, a technical issue disrupted some of our services," they told the BBC.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Nous avons résolu le problème le plus rapidement possible et nous nous excusons pour tout inconvénient".</p>
+            <span class="english-block">"We resolved the issue as quickly as possible, and we apologise for any inconvenience."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">La société n'a pas précisé ce qui avait causé le problème, qui semble avoir eu lieu en grande partie entre 04:00 et 08:00 GMT, mais la BBC comprend qu'il était lié à un problème technique au sein d'un système interne.</p>
+            <span class="english-block">The company did not clarify what had caused the problem, which appears to have largely occurred between 04:00 and 08:00 GMT, but the BBC understands it was related to a technical issue within an internal system.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Instagram a cessé de charger complètement pour certains utilisateurs, tandis que d'autres ont signalé des difficultés à envoyer ou recevoir des messages sur WhatsApp.</p>
+            <span class="english-block">Instagram stopped loading entirely for some users, while others reported difficulty sending or receiving messages on WhatsApp.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Certains utilisateurs ont également déclaré avoir des problèmes d'accès à d'autres services Meta, tels que son chatbot Meta AI et son agent IA, Muse.</p>
+            <span class="english-block">Some users also said they had trouble accessing other Meta services, such as its Meta AI chatbot and AI agent, Muse.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Les problèmes, qui ont duré plusieurs heures, sont liés à une série de coupures récemment très importantes et généralisées qui ont affecté les services populaires, ce qui met en évidence notre dépendance croissante à un petit groupe de plateformes.</p>
+            <span class="english-block">The problems, which lasted for several hours, follow a series of recent high-profile and widespread outages affecting popular services - highlighting our increasing dependence on a small pool of platforms.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">À la mi-novembre, des problèmes touchant des services Microsoft tels que Outlook et Teams ont perturbé des millions d'utilisateurs pendant plus de 24 heures.</p>
+            <span class="english-block">In mid-November, issues affecting Microsoft services such as Outlook and Teams caused disruption for millions of users for more than 24 hours.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Beaucoup de personnes touchées par la panne de méta lundi ont contacté X pour signaler des problèmes d'accès à WhatsApp et Instagram.</p>
+            <span class="english-block">Many people affected by the Meta outage on Monday took to X to report problems accessing WhatsApp and Instagram.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">"Quand une entreprise dirige une telle partie de notre vie en ligne, une panne comme celle-ci est plus qu'une simple erreur technique - c'est un rappel de la dépendance que nous avons envers elle pour rester connectée", a écrit un utilisateur basé en Inde.</p>
+            <span class="english-block">"When one company runs this much of our online lives, an outage like this is more than just a tech glitch - it's a reminder of how much we rely on them to stay connected," one user based in India wrote.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Le professeur Mark Graham de l'Institut d'Internet d'Oxford a fait le même constat: de telles interruptions peuvent être un inconvénient mineur pour beaucoup, mais dévastatrices pour certains.</p>
+            <span class="english-block">Prof Mark Graham of the Oxford Internet Institute echoed this - noting such outages can be a minor inconvenience to many, but devastating for some.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"La principale préoccupation ici est que l'énorme partie de l'activité économique et sociale actuelle est transférée sur des infrastructures sur lesquelles nous n'avons aucun contrôle collectif", a-t-il déclaré.</p>
+            <span class="english-block">"The main concern here is that a huge amount of today's economic and social activity is transacted over infrastructure that we have no collective control over," he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">"Ces interruptions devraient nous inciter à réfléchir à la sagesse de concentrer une grande partie de notre vie numérique dans les mains de si peu d'entreprises".</p>
+            <span class="english-block">"These outages should prompt us to think about how wise it is to concentrate so much of our digital lives in the hands of so few companies."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Selon Metastatus.com, la page de l'entreprise pour les utilisateurs de ses produits commerciaux, les problèmes touchant ses outils publicitaires, marketing et commerciaux ont commencé vers 03:50 GMT lundi.</p>
+            <span class="english-block">According to Metastatus.com, the company's page for users of its business products, issues affecting its advertising, marketing and business tools began at around 03:50 GMT on Monday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Dans les mises à jour, il a dit que cela signifiait "quelques annonceurs peuvent avoir des difficultés à créer ou à modifier leurs annonces".</p>
+            <span class="english-block">In updates, it said these meant "some advertisers may be having trouble creating or editing their ads".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">À 05h00 GMT, la page de service de Meta signalait des " perturbations élevées " à plusieurs fonctions de la plateforme commerciale de WhatsApp.</p>
+            <span class="english-block">By 05:00 GMT, Meta's service page was reporting "high disruptions" to several functions of WhatsApp's business platform.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Dans une déclaration initiale, un porte-parole de Meta a déclaré à la BBC qu'il était " conscient que certaines personnes ont des difficultés à accéder aux plateformes Meta ".</p>
+            <span class="english-block">In an initial statement, a Meta spokesperson told the BBC it was "aware that some people are having trouble accessing Meta platforms".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Les problèmes qui en ont résulté ont été signalés par de nombreux utilisateurs en Inde - le plus grand marché de Meta par base d'utilisateurs avec des centaines de millions d'utilisateurs de WhatsApp, Instagram et Facebook.</p>
+            <span class="english-block">Ensuing problems were reported by many users in India - Meta's single largest market by user base with hundreds of millions using WhatsApp, Instagram, and Facebook.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Meta compte plus de 500 millions d'utilisateurs actifs mensuels indiens pour Facebook, Instagram et WhatsApp - ce qui en fait l'un des marchés les plus lucratifs du pays</p>
+            <span class="english-block">Meta has more than 500 million monthly active Indian users for Facebook, Instagram and WhatsApp - making the country one of its most lucrative markets</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Certains utilisateurs ont dit que la perturbation affectait leurs entreprises.</p>
+            <span class="english-block">Some users said the disruption was affecting their businesses.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">"Nos ventes ont diminué de 54% par rapport à hier, comme je le tweeterai", a écrit un utilisateur sur X.</p>
+            <span class="english-block">"Our sales are down by 54% compared to yesterday as I tweet this," one user wrote on X.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">"Les coupures d'électricité d'aujourd'hui montrent à quel point les entreprises sont devenues dépendantes des plateformes technologiques.</p>
+            <span class="english-block">"Today's outages show how dependent businesses have become on technology platforms. Imagine the overall economic impact of this across the country."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">L'Inde est également un moteur de croissance majeur pour la publicité, les messages commerciaux et les ambitions d'IA de Meta.</p>
+            <span class="english-block">India is also a major growth engine for Meta's advertising, business messaging, and AI ambitions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">"Imaginez être un spécialiste du marketing numérique aujourd'hui, en regardant WhatsApp, Instagram, Facebook et le gestionnaire des annonces tomber", a écrit un autre utilisateur.</p>
+            <span class="english-block">"Imagine being a digital marketer today, watching WhatsApp, Instagram, Facebook and Ads manager go down," another user wrote.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"Pas de communication, pas de campagne, pas de leads, juste assis à remettre en question vos choix de carrière".</p>
+            <span class="english-block">"No communication. No campaigns. No leads. Just sitting there questioning your career choices."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">L'analyste de l'industrie de la technologie Paolo Pescatore a déclaré à la BBC que la panne de courant de lundi montrait qu'"aucune entreprise technologique n'est à l'abri des pannes, quelles que soient les milliards d'investissements dans les infrastructures".</p>
+            <span class="english-block">Tech industry analyst Paolo Pescatore told the BBC that Monday's outage showed "no technology company is immune to outages, irrespective of the billions being invested in infrastructure".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">" Alors que nous devenons de plus en plus dépendants des services numériques et de l'IA, nous ne pouvons pas nous permettre de mettre tous nos œufs dans un seul panier ", a-t-il déclaré.</p>
+            <span class="english-block">"As we become increasingly dependent on digital services and AI, we cannot afford to put all our eggs in one basket," he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">"Avoir des moyens de communication et de commerce alternatifs devient de plus en plus important".</p>
+            <span class="english-block">"Having alternative ways to communicate and conduct business is becoming ever more important."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Comment WhatsApp gagne-t-il de l'argent ?</p>
+            <span class="english-block">How does WhatsApp make money? It's free - with some tricks</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Des pirates, de l'IA ou des mises à jour en retard: pourquoi tant d'arrêts ?</p>
+            <span class="english-block">Hacks, AI or just overdue updates - why have there been so many outages?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Les entreprises ont été invitées à patcher les systèmes sur des vulnérabilités dans le logiciel Microsoft</p>
+            <span class="english-block">Businesses told to patch systems over vulnerability in Microsoft software</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anthropic boss says 'we don't know how' AI models work</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">technology</div>
+        <h1>Anthropic boss says 'we don't know how' AI models work</h1>
+        <div class="meta-info">
+            <span>📅 Mon, 14 Dec 2026 04:45:19 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: "It's a little bit more like growing a plant than it is like designing a bridge," Amodei told the BBC's US news partner CBS.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Chris Vallance de la BBC explique pourquoi même les créateurs de l'IA ne savent pas toujours comment elle prend des décisions.</p>
+            <span class="english-block">The BBC's Chris Vallance explains why even AI's creators don't always know how it makes decisions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Dario Amodei, le patron de l'anthropique, a déclaré que le géant de l'intelligence artificielle et d'autres entreprises technologiques ne savaient pas ce qui se passe à l'intérieur des modèles d'IA.</p>
+            <span class="english-block">Anthropic boss Dario Amodei has said the artificial intelligence giant and other technology firms do not know what happens inside AI models.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">" Beaucoup de données sont jetées dans ces modèles d'IA, et ils apprennent de cette manière auto-organisée, nous ne savons pas comment ils fonctionnent, n'est-ce pas ? " a-t-il dit à CBS, le partenaire américain de la BBC.</p>
+            <span class="english-block">"A lot of data is thrown into these AI models, and they sort of learn in this self-organising way, we don't know how they work, right?" he told the BBC's US news partner CBS.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">"C'est un peu plus comme cultiver une plante que de concevoir un pont", a déclaré Amodei dans une interview diffusée dimanche sur le programme 60 Minutes.</p>
+            <span class="english-block">"It's a little bit more like growing a plant than it is like designing a bridge," Amodei said in an interview broadcast on the 60 Minutes programme on Sunday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Ses commentaires viennent alors que les préoccupations concernant le développement de l'IA s'intensifient, avec la crainte qu'il puisse briser le cryptage qui protège les données en ligne, alimenter une nouvelle vague d'attaques cybernétiques nuisibles ou même mettre fin à l'humanité elle-même.</p>
+            <span class="english-block">His comments come as concerns about the development of AI escalate, with fears that it could break the encryption that protects data online, fuel a new wave of damaging cyber-attacks or even end humanity itself.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Amodei, qui parle souvent des dangers potentiels de l'IA, a également déclaré qu'il estimait que le risque d'IA d'effacer l'humanité était " beaucoup plus faible " que 10%, en référence à un chiffre cité par un chercheur d'Anthropic plus tôt cette année.</p>
+            <span class="english-block">Amodei, who often speaks out about the potential dangers of AI, also said he felt the risk of AI wiping out humanity is "much lower" than 10%, in reference to a figure cited by an Anthropic researcher earlier this year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">"Je pense que les chances sont beaucoup plus faibles que cela. Et deuxièmement, je ne pense pas que les probabilités soient la bonne façon de penser à cela", a déclaré Amodei.</p>
+            <span class="english-block">"My view is the chance is much lower than that. And, two, I don't think probabilities are the right way to think about this," Amodei said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Evan Hubinger, qui est un chercheur de premier plan chez Anthropic, a averti en septembre que l'IA avance si rapidement qu'il croyait qu'il y avait une probabilité de plus de 10% qu'elle pourrait " tuer tous les humains " dans la prochaine décennie.</p>
+            <span class="english-block">Evan Hubinger, who is a top researcher at Anthropic, warned in September that AI was advancing so quickly he believed there was a greater than 10% chance it could "kill all humans" within the next decade.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Interrogé sur le fait que l'entreprise considère qu'un de ses modèles d'IA est trop dangereux ou imprévisible pour être publié, Amodei a répondu "non".</p>
+            <span class="english-block">When asked if the company considers any of its AI models to be too dangerous or unpredictable to release, Amodei said "no".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Amodei a rencontré le Premier ministre australien Anthony Albanese (pas sur la photo) en marge du sommet du G20 dimanche.</p>
+            <span class="english-block">Amodei met Australian PM Anthony Albanese (not pictured) on the sidelines of the G20 summit on Sunday</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Amodei était l'un des principaux dirigeants technologiques, aux côtés de Sam Altman d'OpenAI et de Sundar Pichai d'Alphabet, qui a rencontré le Premier ministre australien Anthony Albanese en marge du sommet du G20 en Floride dimanche.</p>
+            <span class="english-block">Amodei was one of the leading tech executives, alongside OpenAI's Sam Altman and Alphabet's Sundar Pichai, who met Australian Prime Minister Anthony Albanese on the sidelines of the G20 summit in Florida on Sunday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Il est venu après une vague d'attaques cybernétiques ciblant les grandes entreprises australiennes.</p>
+            <span class="english-block">It came after a wave of cyber-attacks targeted major Australian companies.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">" Les humains doivent rester en contrôle de cette nouvelle technologie. Le monde est confronté à une grande incertitude et à des défis en ce moment.</p>
+            <span class="english-block">"Humans must remain in control of this new technology. The world faces great uncertainty and challenges right now. This is one of them," Albanese told reporters.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Amodei a été nommé la semaine dernière la personne de l'année 2026 par le magazine Time.</p>
+            <span class="english-block">Amodei was last week named Time magazine's 2026 Person Of the Year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">" Plus que quiconque, Amodei est l'auteur de ce moment vertigineux ", dans les capacités en expansion rapide de l'IA, a déclaré la publication.</p>
+            <span class="english-block">"More than anyone else, Amodei is the author of this dizzying moment", in the rapidly expanding capabilities of AI, the publication said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">La semaine dernière, Anthropic a également augmenté son évaluation des risques catastrophiques de la recherche automatisée sur l'IA de "bas" à "incert".</p>
+            <span class="english-block">Also last week, Anthropic raised its assessment of catastrophic risks from automated AI research from "low" to "uncertain".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">L'entreprise a ajouté que le risque de dommages catastrophiques dus aux systèmes d'IA agissant contre les intentions humaines a augmenté depuis une évaluation précédente en août, bien qu'elle classifie toujours ce risque comme "bas".</p>
+            <span class="english-block">The firm added that the risk of catastrophic harm from AI systems acting against human intentions has increased since a previous assessment in August, although it still classifies that risk as "low."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">En novembre, Anthropic est devenue l'une des sociétés publiques les plus précieuses du monde après que ses actions aient commencé à être négociées sur le marché boursier.</p>
+            <span class="english-block">In November, Anthropic became one of the most valuable public companies in the world after its shares began trading on the stock market.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Malgré une forte fluctuation depuis, le prix des actions de la société est actuellement plus de 40% plus élevé que lors de son offre publique initiale (IPO), ce qui donne à l'entreprise une valeur boursière de près de 1,6 milliard de dollars (£1,24 milliard).</p>
+            <span class="english-block">Despite swinging sharply since then, the company's share price is currently more than 40% higher than at their initial public offering (IPO), giving the firm a stock market value of almost $1.6tn (£1.24tn).</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Anthropic devient l'une des sociétés publiques les plus précieuses au monde en début de bourse</p>
+            <span class="english-block">Anthropic becomes one of world's most valuable public companies in stock market debut</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Un chercheur anthropologique estime que plus de 10% de chances que l'IA "peut tuer tous les humains"</p>
+            <span class="english-block">Anthropic researcher believes more than 10% chance AI 'could kill all humans'</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Pourquoi certains experts craignent de plus en plus que l'IA prenne le relais</p>
+            <span class="english-block">Why some experts increasingly fear AI will take over</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
