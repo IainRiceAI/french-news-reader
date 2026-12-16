@@ -1,183 +1,183 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-12-15 06:01:56  
+Generated on: 2026-12-16 06:01:21  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20**
-   - **Published:** Tue, 15 Dec 2026 04:15:13 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_Trump_says_it_takes_two_to_tango_to_end_.md](top-stories_article_1_Trump_says_it_takes_two_to_tango_to_end_.md)
+1. **West Ham co-owner David Sullivan faces new sexual misconduct claims from 12 women**
+   - **Published:** Tue, 15 Dec 2026 22:00:03 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_West_Ham_co-owner_David_Sullivan_faces_n.md](top-stories_article_1_West_Ham_co-owner_David_Sullivan_faces_n.md)
 
-2. **Burnham and Johnson in row over UK's position on Ukraine**
-   - **Published:** Tue, 15 Dec 2026 05:50:23 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_Burnham_and_Johnson_in_row_over_UKs_posi.md](top-stories_article_2_Burnham_and_Johnson_in_row_over_UKs_posi.md)
+2. **No 10 launches inquiry after leak of UK ambassador's Trump memo**
+   - **Published:** Tue, 15 Dec 2026 22:17:57 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_No_10_launches_inquiry_after_leak_of_UK_.md](top-stories_article_2_No_10_launches_inquiry_after_leak_of_UK_.md)
 
-3. **Social care failings in England enough to make blood boil, says government review**
-   - **Published:** Tue, 15 Dec 2026 00:41:44 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Social_care_failings_in_England_enough_t.md](top-stories_article_3_Social_care_failings_in_England_enough_t.md)
+3. **Trump closes G20 summit saying Putin wants a deal, but Zelensky does not**
+   - **Published:** Wed, 16 Dec 2026 05:53:15 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_Trump_closes_G20_summit_saying_Putin_wan.md](top-stories_article_3_Trump_closes_G20_summit_saying_Putin_wan.md)
 
-4. **UK electric vehicle sales target to be cut by government**
-   - **Published:** Mon, 14 Dec 2026 22:02:39 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_UK_electric_vehicle_sales_target_to_be_c.md](top-stories_article_4_UK_electric_vehicle_sales_target_to_be_c.md)
+4. **Trump agrees to answer questions under oath in BBC defamation lawsuit**
+   - **Published:** Tue, 15 Dec 2026 18:22:58 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_Trump_agrees_to_answer_questions_under_o.md](top-stories_article_4_Trump_agrees_to_answer_questions_under_o.md)
 
-5. **'We've lived the same stories,' Gisèle Pelicot tells Joanne Young as they meet for the first time**
-   - **Published:** Mon, 14 Dec 2026 18:03:33 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_Weve_lived_the_same_stories_Gisèle_Pelic.md](top-stories_article_5_Weve_lived_the_same_stories_Gisèle_Pelic.md)
+5. **US immigration agent charged with murder over Alex Pretti shooting**
+   - **Published:** Wed, 16 Dec 2026 00:07:01 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_US_immigration_agent_charged_with_murder.md](top-stories_article_5_US_immigration_agent_charged_with_murder.md)
 
-6. **A hug, tears and a message of hope - watch Joanne Young and Gisèle Pelicot's emotional encounter**
-   - **Published:** Mon, 14 Dec 2026 18:00:56 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_A_hug_tears_and_a_message_of_hope_-_watc.md](top-stories_article_6_A_hug_tears_and_a_message_of_hope_-_watc.md)
+6. **Watch: Crowds cross border in major Ukraine-Russia prisoner swap**
+   - **Published:** Tue, 15 Dec 2026 17:42:03 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Watch_Crowds_cross_border_in_major_Ukrai.md](top-stories_article_6_Watch_Crowds_cross_border_in_major_Ukrai.md)
 
-7. **Billionaire Warren Buffett leaves millions for longtime employees**
-   - **Published:** Mon, 14 Dec 2026 23:27:58 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_Billionaire_Warren_Buffett_leaves_millio.md](top-stories_article_7_Billionaire_Warren_Buffett_leaves_millio.md)
+7. **Tesco plans grocery deliveries by drone**
+   - **Published:** Wed, 16 Dec 2026 00:16:03 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Tesco_plans_grocery_deliveries_by_drone.md](top-stories_article_7_Tesco_plans_grocery_deliveries_by_drone.md)
 
-8. **Some UK defence capabilities will soon be at lowest point, military chief warns**
-   - **Published:** Mon, 14 Dec 2026 19:37:42 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_Some_UK_defence_capabilities_will_soon_b.md](top-stories_article_8_Some_UK_defence_capabilities_will_soon_b.md)
+8. **Harry and Meghan share Christmas card with Archie and Lilibet at their home**
+   - **Published:** Tue, 15 Dec 2026 22:01:19 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_Harry_and_Meghan_share_Christmas_card_wi.md](top-stories_article_8_Harry_and_Meghan_share_Christmas_card_wi.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Trump says 'it takes two to tango' to end war in Ukraine after Putin addresses G20**
-   - **Published:** Tue, 15 Dec 2026 04:15:13 GMT
-   - **Read Parallel Translation:** [world_article_9_Trump_says_it_takes_two_to_tango_to_end_.md](world_article_9_Trump_says_it_takes_two_to_tango_to_end_.md)
+1. **Trump closes G20 summit saying Putin wants a deal, but Zelensky does not**
+   - **Published:** Wed, 16 Dec 2026 05:53:15 GMT
+   - **Read Parallel Translation:** [world_article_9_Trump_closes_G20_summit_saying_Putin_wan.md](world_article_9_Trump_closes_G20_summit_saying_Putin_wan.md)
 
-2. **US signs trade deals with Vietnam and India at G20**
-   - **Published:** Tue, 15 Dec 2026 04:05:57 GMT
-   - **Read Parallel Translation:** [world_article_10_US_signs_trade_deals_with_Vietnam_and_In.md](world_article_10_US_signs_trade_deals_with_Vietnam_and_In.md)
+2. **G20 exposes rifts between Trump and allies on Russia**
+   - **Published:** Wed, 16 Dec 2026 01:44:27 GMT
+   - **Read Parallel Translation:** [world_article_10_G20_exposes_rifts_between_Trump_and_alli.md](world_article_10_G20_exposes_rifts_between_Trump_and_alli.md)
 
-3. **Diplomacy and Trump branding collide at G20 summit**
-   - **Published:** Mon, 14 Dec 2026 21:38:18 GMT
-   - **Read Parallel Translation:** [world_article_11_Diplomacy_and_Trump_branding_collide_at_.md](world_article_11_Diplomacy_and_Trump_branding_collide_at_.md)
+3. **Russia and Ukraine begin largest prisoner exchange of the war**
+   - **Published:** Tue, 15 Dec 2026 21:32:38 GMT
+   - **Read Parallel Translation:** [world_article_11_Russia_and_Ukraine_begin_largest_prisone.md](world_article_11_Russia_and_Ukraine_begin_largest_prisone.md)
 
-4. **Guterres laments deepening conflict and division in farewell to United Nations**
-   - **Published:** Tue, 15 Dec 2026 02:18:29 GMT
-   - **Read Parallel Translation:** [world_article_12_Guterres_laments_deepening_conflict_and_.md](world_article_12_Guterres_laments_deepening_conflict_and_.md)
+4. **Point at which humans can no longer keep pace with AI has begun, Anthropic says**
+   - **Published:** Tue, 15 Dec 2026 18:02:43 GMT
+   - **Read Parallel Translation:** [world_article_12_Point_at_which_humans_can_no_longer_keep.md](world_article_12_Point_at_which_humans_can_no_longer_keep.md)
 
 ---
 
 ### Section: BUSINESS
 
-1. **US signs trade deals with Vietnam and India at G20**
-   - **Published:** Tue, 15 Dec 2026 04:05:57 GMT
-   - **Read Parallel Translation:** [business_article_13_US_signs_trade_deals_with_Vietnam_and_In.md](business_article_13_US_signs_trade_deals_with_Vietnam_and_In.md)
+1. **The key questions Lutnick could face over Nvidia scandal**
+   - **Published:** Wed, 16 Dec 2026 05:55:59 GMT
+   - **Read Parallel Translation:** [business_article_13_The_key_questions_Lutnick_could_face_ove.md](business_article_13_The_key_questions_Lutnick_could_face_ove.md)
 
-2. **Billionaire Warren Buffett leaves millions for longtime employees**
-   - **Published:** Mon, 14 Dec 2026 23:27:58 GMT
-   - **Read Parallel Translation:** [business_article_14_Billionaire_Warren_Buffett_leaves_millio.md](business_article_14_Billionaire_Warren_Buffett_leaves_millio.md)
+2. **Tesco plans grocery deliveries by drone**
+   - **Published:** Wed, 16 Dec 2026 00:16:03 GMT
+   - **Read Parallel Translation:** [business_article_14_Tesco_plans_grocery_deliveries_by_drone.md](business_article_14_Tesco_plans_grocery_deliveries_by_drone.md)
 
-3. **Investment firm AJ Bell latest to be hit by suspected cyber-attack**
-   - **Published:** Mon, 14 Dec 2026 17:52:09 GMT
-   - **Read Parallel Translation:** [business_article_15_Investment_firm_AJ_Bell_latest_to_be_hit.md](business_article_15_Investment_firm_AJ_Bell_latest_to_be_hit.md)
+3. **Kourtney Kardashian Barker's Lemme supplement brand sold in reported $1bn deal**
+   - **Published:** Wed, 16 Dec 2026 03:00:46 GMT
+   - **Read Parallel Translation:** [business_article_15_Kourtney_Kardashian_Barkers_Lemme_supple.md](business_article_15_Kourtney_Kardashian_Barkers_Lemme_supple.md)
 
-4. **BP agrees $3.6bn deal to exit North Sea after 60 years**
-   - **Published:** Mon, 14 Dec 2026 12:31:22 GMT
-   - **Read Parallel Translation:** [business_article_16_BP_agrees_36bn_deal_to_exit_North_Sea_af.md](business_article_16_BP_agrees_36bn_deal_to_exit_North_Sea_af.md)
+4. **Sainsbury's hit by data breach as spate of cyber incidents continues**
+   - **Published:** Tue, 15 Dec 2026 13:07:23 GMT
+   - **Read Parallel Translation:** [business_article_16_Sainsburys_hit_by_data_breach_as_spate_o.md](business_article_16_Sainsburys_hit_by_data_breach_as_spate_o.md)
 
 ---
 
 ### Section: TECHNOLOGY
 
-1. **Will the Nvidia scandal help rival chip makers?**
-   - **Published:** Tue, 15 Dec 2026 00:03:13 GMT
-   - **Read Parallel Translation:** [technology_article_17_Will_the_Nvidia_scandal_help_rival_chip_.md](technology_article_17_Will_the_Nvidia_scandal_help_rival_chip_.md)
+1. **The key questions Lutnick could face over Nvidia scandal**
+   - **Published:** Wed, 16 Dec 2026 05:55:59 GMT
+   - **Read Parallel Translation:** [technology_article_17_The_key_questions_Lutnick_could_face_ove.md](technology_article_17_The_key_questions_Lutnick_could_face_ove.md)
 
-2. **UK must build more data centres to support AI, says ex-PM Blair**
-   - **Published:** Mon, 14 Dec 2026 15:57:56 GMT
-   - **Read Parallel Translation:** [technology_article_18_UK_must_build_more_data_centres_to_suppo.md](technology_article_18_UK_must_build_more_data_centres_to_suppo.md)
+2. **Watch: Trying out South Korea's free official AI chatbot**
+   - **Published:** Tue, 15 Dec 2026 23:08:57 GMT
+   - **Read Parallel Translation:** [technology_article_18_Watch_Trying_out_South_Koreas_free_offic.md](technology_article_18_Watch_Trying_out_South_Koreas_free_offic.md)
 
-3. **Meta resolves outage after Instagram, Facebook and WhatsApp go down**
-   - **Published:** Mon, 14 Dec 2026 12:53:07 GMT
-   - **Read Parallel Translation:** [technology_article_19_Meta_resolves_outage_after_Instagram_Fac.md](technology_article_19_Meta_resolves_outage_after_Instagram_Fac.md)
+3. **Point at which humans can no longer keep pace with AI has begun, Anthropic says**
+   - **Published:** Tue, 15 Dec 2026 18:02:43 GMT
+   - **Read Parallel Translation:** [technology_article_19_Point_at_which_humans_can_no_longer_keep.md](technology_article_19_Point_at_which_humans_can_no_longer_keep.md)
 
-4. **Anthropic boss says 'we don't know how' AI models work**
-   - **Published:** Mon, 14 Dec 2026 04:45:19 GMT
-   - **Read Parallel Translation:** [technology_article_20_Anthropic_boss_says_we_dont_know_how_AI_.md](technology_article_20_Anthropic_boss_says_we_dont_know_how_AI_.md)
+4. **Tesla's self-driving system approved for whole of EU**
+   - **Published:** Tue, 15 Dec 2026 14:06:38 GMT
+   - **Read Parallel Translation:** [technology_article_20_Teslas_self-driving_system_approved_for_.md](technology_article_20_Teslas_self-driving_system_approved_for_.md)
 
 ---
 
 ### Section: SCIENCE
 
-1. **'Guardian of the Amazon' - Chief Raoni Metuktire dies aged 94**
-   - **Published:** Tue, 15 Dec 2026 04:14:31 GMT
-   - **Read Parallel Translation:** [science_article_21_Guardian_of_the_Amazon_-_Chief_Raoni_Met.md](science_article_21_Guardian_of_the_Amazon_-_Chief_Raoni_Met.md)
+1. **Europe votes to develop independent astronaut programme**
+   - **Published:** Tue, 15 Dec 2026 16:49:01 GMT
+   - **Read Parallel Translation:** [science_article_21_Europe_votes_to_develop_independent_astr.md](science_article_21_Europe_votes_to_develop_independent_astr.md)
 
-2. **New environment minister appointed to tackle climate change challenge**
-   - **Published:** Mon, 14 Dec 2026 19:30:30 GMT
-   - **Read Parallel Translation:** [science_article_22_New_environment_minister_appointed_to_ta.md](science_article_22_New_environment_minister_appointed_to_ta.md)
+2. **Ursid meteor shower to light up the night sky this week**
+   - **Published:** Tue, 15 Dec 2026 16:26:57 GMT
+   - **Read Parallel Translation:** [science_article_22_Ursid_meteor_shower_to_light_up_the_nigh.md](science_article_22_Ursid_meteor_shower_to_light_up_the_nigh.md)
 
-3. **Geminid meteor shower peaks in one of the most active displays of the year**
-   - **Published:** Mon, 14 Dec 2026 08:12:34 GMT
-   - **Read Parallel Translation:** [science_article_23_Geminid_meteor_shower_peaks_in_one_of_th.md](science_article_23_Geminid_meteor_shower_peaks_in_one_of_th.md)
+3. **Net zero plan shows 'scale of the challenge' for Wales, says first minister**
+   - **Published:** Tue, 15 Dec 2026 14:10:23 GMT
+   - **Read Parallel Translation:** [science_article_23_Net_zero_plan_shows_scale_of_the_challen.md](science_article_23_Net_zero_plan_shows_scale_of_the_challen.md)
 
-4. **What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma**
-   - **Published:** Mon, 14 Dec 2026 01:09:17 GMT
-   - **Read Parallel Translation:** [science_article_24_What_a_100m_rocket_part_gathering_dust_i.md](science_article_24_What_a_100m_rocket_part_gathering_dust_i.md)
+4. **Water firms to cut bills by £209m over poor performance, Ofwat says**
+   - **Published:** Tue, 15 Dec 2026 13:46:54 GMT
+   - **Read Parallel Translation:** [science_article_24_Water_firms_to_cut_bills_by_209m_over_po.md](science_article_24_Water_firms_to_cut_bills_by_209m_over_po.md)
 
 ---
 
 ### Section: HEALTH
 
-1. **Social care failings enough to make blood boil, says government review**
-   - **Published:** Tue, 15 Dec 2026 00:41:44 GMT
-   - **Read Parallel Translation:** [health_article_25_Social_care_failings_enough_to_make_bloo.md](health_article_25_Social_care_failings_enough_to_make_bloo.md)
+1. **First Christmas on weight-loss jabs? Here's how to survive the food-filled season**
+   - **Published:** Wed, 16 Dec 2026 05:56:05 GMT
+   - **Read Parallel Translation:** [health_article_25_First_Christmas_on_weight-loss_jabs_Here.md](health_article_25_First_Christmas_on_weight-loss_jabs_Here.md)
 
-2. **Outdated 'no water' advice for surgery patients scrapped by NHS**
+2. **Nurses and midwives warned against snooping on patient records**
+   - **Published:** Tue, 15 Dec 2026 11:00:43 GMT
+   - **Read Parallel Translation:** [health_article_26_Nurses_and_midwives_warned_against_snoop.md](health_article_26_Nurses_and_midwives_warned_against_snoop.md)
+
+3. **'Pretty brutal' social care system needs radical reform, says Baroness Casey**
+   - **Published:** Tue, 15 Dec 2026 10:02:22 GMT
+   - **Read Parallel Translation:** [health_article_27_Pretty_brutal_social_care_system_needs_r.md](health_article_27_Pretty_brutal_social_care_system_needs_r.md)
+
+4. **Outdated 'no water' advice for surgery patients scrapped by NHS**
    - **Published:** Sat, 12 Dec 2026 00:11:39 GMT
-   - **Read Parallel Translation:** [health_article_26_Outdated_no_water_advice_for_surgery_pat.md](health_article_26_Outdated_no_water_advice_for_surgery_pat.md)
-
-3. **More than £9bn lost to Covid fraud still to be recovered, MPs warn**
-   - **Published:** Fri, 11 Dec 2026 01:34:21 GMT
-   - **Read Parallel Translation:** [health_article_27_More_than_9bn_lost_to_Covid_fraud_still_.md](health_article_27_More_than_9bn_lost_to_Covid_fraud_still_.md)
-
-4. **I was in excruciating pain for years but doctors asked if it was all in my head**
-   - **Published:** Fri, 11 Dec 2026 01:21:52 GMT
-   - **Read Parallel Translation:** [health_article_28_I_was_in_excruciating_pain_for_years_but.md](health_article_28_I_was_in_excruciating_pain_for_years_but.md)
+   - **Read Parallel Translation:** [health_article_28_Outdated_no_water_advice_for_surgery_pat.md](health_article_28_Outdated_no_water_advice_for_surgery_pat.md)
 
 ---
 
 ### Section: POLITICS
 
-1. **Putin tells G20 Ukraine war is not an invasion as Burnham urges him to 'end killing now'**
-   - **Published:** Tue, 15 Dec 2026 00:57:29 GMT
-   - **Read Parallel Translation:** [politics_article_29_Putin_tells_G20_Ukraine_war_is_not_an_in.md](politics_article_29_Putin_tells_G20_Ukraine_war_is_not_an_in.md)
+1. **No 10 launches inquiry after leak of UK ambassador's Trump memo**
+   - **Published:** Tue, 15 Dec 2026 22:17:57 GMT
+   - **Read Parallel Translation:** [politics_article_29_No_10_launches_inquiry_after_leak_of_UK_.md](politics_article_29_No_10_launches_inquiry_after_leak_of_UK_.md)
 
-2. **Burnham and Johnson in row over UK's position on Ukraine**
-   - **Published:** Tue, 15 Dec 2026 05:50:23 GMT
-   - **Read Parallel Translation:** [politics_article_30_Burnham_and_Johnson_in_row_over_UKs_posi.md](politics_article_30_Burnham_and_Johnson_in_row_over_UKs_posi.md)
+2. **Burnham insists UK stance on Russia over Ukraine unchanged after 'strategic defeat' row**
+   - **Published:** Tue, 15 Dec 2026 17:00:53 GMT
+   - **Read Parallel Translation:** [politics_article_30_Burnham_insists_UK_stance_on_Russia_over.md](politics_article_30_Burnham_insists_UK_stance_on_Russia_over.md)
 
-3. **Equality body says it will not take action against Greens over 'Zionism is racism' motion**
-   - **Published:** Tue, 15 Dec 2026 00:47:19 GMT
-   - **Read Parallel Translation:** [politics_article_31_Equality_body_says_it_will_not_take_acti.md](politics_article_31_Equality_body_says_it_will_not_take_acti.md)
+3. **'Pretty brutal' social care system needs radical reform, says Baroness Casey**
+   - **Published:** Tue, 15 Dec 2026 10:02:22 GMT
+   - **Read Parallel Translation:** [politics_article_31_Pretty_brutal_social_care_system_needs_r.md](politics_article_31_Pretty_brutal_social_care_system_needs_r.md)
 
-4. **Some UK defence capabilities will soon be at lowest point, military chief warns**
-   - **Published:** Mon, 14 Dec 2026 19:37:42 GMT
-   - **Read Parallel Translation:** [politics_article_32_Some_UK_defence_capabilities_will_soon_b.md](politics_article_32_Some_UK_defence_capabilities_will_soon_b.md)
+4. **Scottish government opposes BBC licence fee council tax add-on**
+   - **Published:** Tue, 15 Dec 2026 18:48:41 GMT
+   - **Read Parallel Translation:** [politics_article_32_Scottish_government_opposes_BBC_licence_.md](politics_article_32_Scottish_government_opposes_BBC_licence_.md)
 
 ---
 
 ### Section: ENTERTAINMENT
 
-1. **'Getting Cher is better than Elvis,' organisers say, as Glastonbury grows and stages move**
-   - **Published:** Tue, 15 Dec 2026 00:44:10 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_Getting_Cher_is_better_than_Elvis_organi.md](entertainment_article_33_Getting_Cher_is_better_than_Elvis_organi.md)
+1. **Clare Balding named as new Desert Island Discs presenter**
+   - **Published:** Tue, 15 Dec 2026 13:04:13 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Clare_Balding_named_as_new_Desert_Island.md](entertainment_article_33_Clare_Balding_named_as_new_Desert_Island.md)
 
-2. **'I felt cursed': How vocal struggles shaped SOAK's most personal record**
-   - **Published:** Tue, 15 Dec 2026 01:04:21 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_I_felt_cursed_How_vocal_struggles_shaped.md](entertainment_article_34_I_felt_cursed_How_vocal_struggles_shaped.md)
+2. **Trump agrees to answer questions under oath in BBC defamation lawsuit**
+   - **Published:** Tue, 15 Dec 2026 18:22:58 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_Trump_agrees_to_answer_questions_under_o.md](entertainment_article_34_Trump_agrees_to_answer_questions_under_o.md)
 
-3. **Eamonn Holmes remembered as 'titan of broadcasting' at his funeral**
-   - **Published:** Mon, 14 Dec 2026 15:08:00 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_Eamonn_Holmes_remembered_as_titan_of_bro.md](entertainment_article_35_Eamonn_Holmes_remembered_as_titan_of_bro.md)
+3. **Channel 4 boss denies Huw Edwards film was dropped over 'reputational concerns'**
+   - **Published:** Tue, 15 Dec 2026 18:51:50 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Channel_4_boss_denies_Huw_Edwards_film_w.md](entertainment_article_35_Channel_4_boss_denies_Huw_Edwards_film_w.md)
 
-4. **Presenter Matthew Wright announces retirement from broadcasting**
-   - **Published:** Mon, 14 Dec 2026 10:45:40 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_Presenter_Matthew_Wright_announces_retir.md](entertainment_article_36_Presenter_Matthew_Wright_announces_retir.md)
+4. **Line of Duty's upcoming seventh series will be its last**
+   - **Published:** Tue, 15 Dec 2026 15:47:07 GMT
+   - **Read Parallel Translation:** [entertainment_article_36_Line_of_Dutys_upcoming_seventh_series_wi.md](entertainment_article_36_Line_of_Dutys_upcoming_seventh_series_wi.md)
 
 ---
 

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurses and midwives warned against snooping on patient records</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">health</div>
+        <h1>Nurses and midwives warned against snooping on patient records</h1>
+        <div class="meta-info">
+            <span>📅 Tue, 15 Dec 2026 11:00:43 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cmewve2p7xydo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Accessing patient records inappropriately will be a formal breach of ethical code of conduct, warns UK regulator in major update.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Ian Coates, Barnaby Webber et Grace O'Malley-Kumar (de gauche à droite)</p>
+            <span class="english-block">Ian Coates, Barnaby Webber and Grace O'Malley-Kumar (left to right)</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les infirmières et les sages-femmes sont avertis par leur régulateur que l'accès inapproprié aux dossiers des patients ou la fouille serait une violation formelle de leur code de conduite éthique.</p>
+            <span class="english-block">Nurses and midwives are being warned by their regulator that accessing patient records inappropriately or snooping will be a formal breach of their ethical code of conduct.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Les propositions, qui seront appliquées dans tout le Royaume-Uni, font partie de la première mise à jour majeure du code depuis une décennie.</p>
+            <span class="english-block">The proposals, to apply across the UK, are part of the first major update of the code in a decade.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Il suit les récents incidents de haut niveau de personnel de santé qui regardent injustement les dossiers médicaux des victimes, comme les enfants poignardés dans l'attaque au couteau de Southport et trois personnes tuées par un patient schizophrène à Nottingham.</p>
+            <span class="english-block">It follows recent high-profile incidents of healthcare staff unjustifiably looking at the medical records of victims, such as children stabbed in the Southport knife attack and three people killed by a schizophrenic patient in Nottingham.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Les renseignements personnels et les dossiers de soins ne devraient être accessibles que lorsque cela est nécessaire pour la pratique professionnelle et pour une raison légitime, selon le Conseil des infirmières et des sages-femmes (CAN).</p>
+            <span class="english-block">Personal information and care records should only ever be accessed when necessary for professional practice and for a legitimate reason, says the Nursing and Midwifery Council (NMC).</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">C'est en mai 2026 que le public a entendu une demande d'excuses du patron d'une fiducie du NHS à Nottingham pour les violations de données à la suite des attaques menées par Valdo Calocane en 2023.</p>
+            <span class="english-block">It was in May 2026 that the public heard an apology from the boss of an NHS trust in Nottingham over data breaches in the aftermath of attacks carried out by Valdo Calocane in 2023.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Calocane - qui avait été diagnostiquée avec une schizophrénie paranoïaque - a poignardé à mort Barnaby Webber, Grace O'Malley-Kumar et Ian Coates.</p>
+            <span class="english-block">Calocane - who had been diagnosed with paranoid schizophrenia - stabbed to death Barnaby Webber, Grace O'Malley-Kumar and Ian Coates.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">NHS Trust des hôpitaux de l'université de Nottingham a licencié 11 employés pour les violations de données qui ont eu lieu à la suite de la condamnation de Calocane.</p>
+            <span class="english-block">Nottingham University Hospitals NHS Trust sacked 11 employees over the data breaches that happened following Calocane's sentencing.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">En 2026, une autre fiducie hospitalière a admis que près de 50 membres du personnel avaient examiné inappropriément les dossiers médicaux des jeunes victimes d'une attaque au couteau à Southport.</p>
+            <span class="english-block">Also in 2026, another hospital trust admitted that nearly 50 staff members had looked inappropriately at the medical records of young victims of a knife attack in Southport.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Bebe King, six ans, Elsie Dot Stancombe, sept ans et Alice da Silva Aguiar, neuf ans, ont été tués par Axel Rudakubana, 17 ans, lors d'un cours de danse sur le thème Taylor Swift en juin 2024.</p>
+            <span class="english-block">Bebe King, six, Elsie Dot Stancombe, seven, and Alice da Silva Aguiar, nine, were killed by 17-year-old Axel Rudakubana at a Taylor Swift-themed dance class in June 2024.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">D'autres filles ont échappé à la classe de danse, dont huit ont été condamnées pour tentative de meurtre.</p>
+            <span class="english-block">Other girls escaped from the dance class, eight of whom Rudakubana was convicted of attempting to murder.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">L'enseignante adulte de la classe, Leanne Lucas, a été poignardée cinq fois dans l'attaque et dit que ses dossiers médicaux ont été consultés aussi.</p>
+            <span class="english-block">The adult teacher of the class, Leanne Lucas, was stabbed five times in the attack and says her medical records were accessed too.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Elle a dit aux journalistes: "Je suis absolument dévastée et horrifiée que ma vie privée ait été envahie alors que j'étais la plus vulnérable.</p>
+            <span class="english-block">She told reporters: "I am absolutely devastated and horrified that my privacy has been invaded when I was at my most vulnerable.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">" Rien ne peut enlever ma gratitude envers le personnel qui m'a sauvé la vie, mais 48 personnes qui ne sont pas impliquées dans mes soins ont abusé de leur position de confiance pour accéder aux dossiers des victimes qui ont subi des traumatismes indescriptibles. "</p>
+            <span class="english-block">"Nothing will take away my gratitude to the staff who saved my life, but 48 people not involved in my care abused their position of trust to access the files of victims who have suffered unspeakable trauma."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Le nouveau projet de code de la réglementation des infirmières établit également des attentes plus claires sur la lutte contre le racisme et la discrimination, y compris la haine anti-juif et l'hostilité anti-musulmane.</p>
+            <span class="english-block">The new draft code from the nurses' regulator also sets clearer expectations on tackling racism and discrimination, including anti-Jewish hate and anti-Muslim hostility.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Elle remet en question les hypothèses racistes concernant les patients, y compris les tropes racistes selon lesquelles "les femmes noires ne ressentent pas de douleur" ou ont un " seuil de douleur plus élevé".</p>
+            <span class="english-block">It challenges racist assumptions about patients, including the racist tropes that 'Black women don't feel pain' or have a 'higher pain threshold'.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">En ce qui concerne l'utilisation de l'IA dans les soins de santé, le CNM souligne que les professionnels de la santé doivent exercer leur jugement et rester responsables de leurs décisions.</p>
+            <span class="english-block">On using AI in healthcare, the NMC stresses health professionals must exercise judgement and remain accountable for their decisions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Il y aura une consultation extérieure de 12 semaines sur le contenu du nouveau code avant le lancement d'une version finale en avril 2028.</p>
+            <span class="english-block">There will be a 12-week consultation, external about the contents of the new code before a final version is launched in April 2028.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Paul Rees, directeur général et registraire de la NMC, a déclaré: "Nous espérons que le plus grand nombre possible de professionnels et de membres du public nous aideront à façonner le code pour l'avenir en participant à nos consultations".</p>
+            <span class="english-block">Paul Rees, chief executive and registrar of the NMC, said: "We hope that as many professionals and members of the public as possible will help us shape the code for the future by taking part in our consultation."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Le NHS suspendra le personnel soupçonné d'espionnage des dossiers des patients</p>
+            <span class="english-block">NHS to suspend staff suspected of snooping on patient records</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Le personnel du NHS a accédé aux dossiers des victimes de Southport "inadaptément", admet la fiducie hospitalière</p>
+            <span class="english-block">NHS staff accessed Southport victims' records 'inappropriately', hospital trust admits</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Une sonde après des enregistrements d'un garçon attaqué par un crocodile.</p>
+            <span class="english-block">Probe after records of boy attacked by crocodile accessed</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Plus de membres du personnel du NHS ont été licenciés pour les antécédents des victimes d'attaques</p>
+            <span class="english-block">More NHS staff sacked over attacks victims' records</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Une femme a estimé que les dossiers médicaux de sa sœur avaient été " violés ".</p>
+            <span class="english-block">Woman felt 'violated' sister's medical records were accessed</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

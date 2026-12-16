@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesco plans grocery deliveries by drone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">top-stories</div>
+        <h1>Tesco plans grocery deliveries by drone</h1>
+        <div class="meta-info">
+            <span>📅 Wed, 16 Dec 2026 00:16:03 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cw143dyg47m4o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: If the trial gets the go-ahead it could be an important step towards the wider use of drones for deliveries.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Un drone montré lors d'une course de test depuis le magasin Chorley Tesco en direction d'un poste de pompiers local</p>
+            <span class="english-block">A drone shown on a test run from the Chorley Tesco store going to a local fire station</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Tesco prévoit de livrer des produits alimentaires par drone aux maisons des clients dans un procès dans le Lancashire.</p>
+            <span class="english-block">Tesco is planning to deliver groceries by drone to customers' homes in a trial in Lancashire.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Le plus grand détaillant du Royaume-Uni a présenté une demande de planification au conseil de Chorley Borough pour une base de drones dans son supermarché Tesco Extra à la périphérie de la ville.</p>
+            <span class="english-block">The UK's biggest retailer has submitted a planning application to Chorley Borough Council for a drone base at its Tesco Extra supermarket on the outskirts of the town.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Les commandes seraient directement envoyées par avion aux clients vivant à moins de 3 km du magasin. Les drones transporteront des colis pouvant peser jusqu'à 1,25 kg, permettant aux clients de commander des articles tels que des courses, du lait, du pain, des fruits et des médicaments.</p>
+            <span class="english-block">Orders would be flown directly to customers living within 3km of the store. The drones would carry packages weighing up to 1.25kg, with customers able to order items such as meal deals, milk, bread, fruit and medicines.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Si l'essai est approuvé et se révèle un succès, il pourrait s'agir d'une étape importante vers une utilisation plus large des drones pour les livraisons.</p>
+            <span class="english-block">If the trial gets the go-ahead and proves successful, it could be an important step towards the wider use of drones for deliveries.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Amazon exploite déjà des livraisons de drones commerciaux à Darlington, desservant désormais environ 8 000 ménages admissibles.</p>
+            <span class="english-block">Amazon already operates commercial drone deliveries in Darlington, now serving about 8,000 eligible households.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Tesco propose un essai spécifiquement autour de petites commandes d'épicerie, y compris des aliments frais et d'autres produits de première nécessité.</p>
+            <span class="english-block">Tesco is proposing a trial specifically around small grocery orders, including fresh food and other everyday essentials.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">"Les clients recherchent la commodité de différentes manières.La technologie des drones pourrait nous aider à offrir une autre option flexible aux clients qui ont besoin d'un petit nombre d'articles rapidement", a déclaré Tom Kemp, responsable de l'innovation de groupe chez Tesco.</p>
+            <span class="english-block">"Customers are looking for convenience in many different ways. Drone technology could help us offer another flexible option for customers who need a small number of items quickly," said Tom Kemp, head of group innovation at Tesco.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Il a déclaré que l'essai aiderait Tesco à comprendre comment la technologie fonctionne dans un véritable environnement d'épicerie et si elle pourrait éventuellement faire partie de la façon dont l'entreprise sert les acheteurs à l'avenir.</p>
+            <span class="english-block">He said the trial would help Tesco understand how the technology works in a real grocery environment and whether it could eventually become part of how the business serves shoppers in the future.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Par exemple, les clients pouvaient commander un repas à l'heure du déjeuner ou des ingrédients pour le dîner.</p>
+            <span class="english-block">For instance, customers could order a lunchtime meal deal or ingredients for dinner.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Le drone survolerait le jardin d'un client admissible, abaissant les produits alimentaires au sol dans une petite boîte en carton attachée à un câble avant de s'envoler.</p>
+            <span class="english-block">The drone would hover above an eligible customer's garden, lowering the groceries to the ground in a small cardboard box attached to a cable before flying away.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Le procès est le premier de son genre pour un supermarché au Royaume-Uni.</p>
+            <span class="english-block">The trial is the first of its kind for a supermarket in the UK.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">En 2020, Tesco a piloté une livraison de drones dans le comté de Galway en République d'Irlande, en collaboration avec l'opérateur irlandais Manna.</p>
+            <span class="english-block">In 2020, Tesco ran a drone delivery pilot in County Galway in the Republic of Ireland, working with Irish operator Manna.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Chorley a été choisi parce que l'Autorité de l'aviation civile (CAA) a déjà approuvé des essais menés par l'industrie dans la région pour tester comment plusieurs drones peuvent partager en toute sécurité le même espace aérien.</p>
+            <span class="english-block">Chorley was chosen because the Civil Aviation Authority (CAA) has already approved industry-led trials in the area to test how multiple drones can safely share the same airspace.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Les essais mettent à l'épreuve la façon dont différents opérateurs peuvent coordonner leurs vols pour éviter les collisions, en utilisant ce qui est effectivement une forme de contrôle du trafic aérien pour les drones.</p>
+            <span class="english-block">The trials are testing how different operators can co-ordinate their flights to avoid collisions, using what is effectively a form of air traffic control for drones.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Il s'agit d'un effort plus large visant à moderniser l'espace aérien britannique et à permettre aux drones de fonctionner en toute sécurité sur de plus longues distances, au-delà de la vue de leurs pilotes, ouvrant ainsi la voie à des livraisons de drones commerciaux plus routinières.</p>
+            <span class="english-block">It is part of wider efforts to modernise UK airspace and enable drones to operate safely over longer distances, beyond the sight of their pilots, paving the way for more routine commercial drone deliveries.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Tesco a fait équipe avec Wing, une société de livraison de drones appartenant à la société mère de Google Alphabet, qui livre déjà des produits alimentaires pour Walmart dans certaines parties des États-Unis et participe au programme Chorley.</p>
+            <span class="english-block">Tesco has partnered with Wing, a drone delivery company owned by Google's parent company Alphabet, which already delivers groceries for Walmart in parts of the US and is participating in the Chorley programme.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Heather Rivera, chef des affaires de Wing, a décrit le partenariat comme une "pierre importante" pour apporter "une logistique rapide et durable au Royaume-Uni".</p>
+            <span class="english-block">Wing's chief business officer, Heather Rivera, described the partnership as a "major milestone" in bringing "fast, sustainable logistics to the UK".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Pour le procès, les clients qui cherchaient une livraison avec un drone commandaient via l'application de Wing.</p>
+            <span class="english-block">For the trial, customers seeking a drone delivery would order via Wing's own app.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Tesco a indiqué que Wing avait déjà obtenu l'autorisation de l'AAC d'opérer à Chorley et qu'aucune autre approbation aérienne n'était actuellement requise.</p>
+            <span class="english-block">Tesco said Wing already had permission from the CAA to operate in Chorley and that no further aviation approval was currently required.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Cependant, Tesco a encore besoin de l'autorisation du conseil de Chorley pour créer une base de drones dédiée au supermarché.</p>
+            <span class="english-block">However, Tesco still needs planning permission from Chorley Borough Council to establish a dedicated drone base at the supermarket.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Il n'est pas clair combien de temps ce processus prendra.</p>
+            <span class="english-block">It is unclear how long that process will take.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Le détaillant veut qu'au moins cinq drones fonctionnent à la fois, volant au-delà de la vue directe de leurs opérateurs.</p>
+            <span class="english-block">The retailer wants up to five drones operating at any one time, flying beyond the direct sight of their operators.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Tesco espère exploiter le service de 9h00 à la tombée du jour, du lundi au vendredi, traitant des dizaines de commandes par jour.</p>
+            <span class="english-block">Tesco hopes to operate the service from 9am until dusk, Monday to Friday, handling dozens of orders a day.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Mais la grande question est de savoir si Tesco obtient l'approbation du conseil local, si suffisamment de clients voudront que leurs produits soient livrés par drone.</p>
+            <span class="english-block">But the big question is, if Tesco gets the go-ahead from the local council, whether enough customers will want their groceries delivered by drone.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Tesco offre déjà des livraisons d'épicerie rapides via Whoosh et a récemment fait équipe avec Deliveroo.</p>
+            <span class="english-block">Tesco already offers rapid grocery deliveries through Whoosh and has more recently teamed up with Deliveroo.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">C'est les premiers jours, et la technologie ne décollera vraiment que s'il y a suffisamment de demande pour la rendre commercialement viable.</p>
+            <span class="english-block">It is early days, and the technology will only really take off if there's enough demand to make it commercially viable.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">"Nous avons eu des gens qui sont venus juste pour le voir": Amazon livre ses premiers colis britanniques par drone</p>
+            <span class="english-block">'We had people come just to see it': Amazon delivers its first UK parcels by drone</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
