@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why some cyclists run red lights - and what could stop them</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">business</div>
+        <h1>Why some cyclists run red lights - and what could stop them</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 18 Dec 2026 00:01:55 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c6kgrr3kxl47o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: What the evidence tell us about how best to tackle it - including a potential role for behavioural science.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Pourquoi certains cyclistes utilisent des lumières rouges et ce qui pourrait les arrêter</p>
+            <span class="english-block">Why some cyclists run red lights - and what could stop them</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Il est 8 heures le mardi matin, où la route de Tooting supérieure rencontre une rue secondaire, Ansell Road, dans le sud de Londres.</p>
+            <span class="english-block">It's 08:00 on a Tuesday morning, where the Upper Tooting Road meets a side street, Ansell Road, in south London. For the past four years, this junction has been named by the London Cycling Campaign as the most dangerous in the capital for cyclists.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Un flot constant d'âmes courageuses sur deux roues se heurtent à des difficultés alors qu'elles se déroulent sur une piste de cyclisme bleue spécialement installée - les voies dédiées qui traversent la capitale, censées assurer la sécurité des gens - alors qu'une succession de voitures sur la route Ansell traverse la voie de cyclisme pour se transformer en route principale.</p>
+            <span class="english-block">It's not difficult to see why. A steady stream of brave souls on two wheels are dicing with trouble as they weave their way along a specially installed blue cycleway - the dedicated lanes that criss-cross the capital, supposedly to keep people safer - as a succession of cars on Ansell Road cut across the bike lane to turn into the main road.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Et pourtant, malgré la notoriété de ce tronçon d'asphalte, à quelques mètres de là, le long de la route, il y a un carrefour où je vois un cycliste après l'autre ignorer le feu rouge pour continuer.</p>
+            <span class="english-block">And yet despite the notoriety of this stretch of tarmac, a few yards further along the road is a crossroads where I see cyclist after cyclist ignoring the red traffic light to carry on through.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Il peut sembler extraordinaire que tant de gens aient pris ce risque si près d'une noire tache notoire. " C'est une chose courante ", dit Shanice Khan, devant un pub voisin.</p>
+            <span class="english-block">It might seem extraordinary that so many would take this risk so close to a notorious blackspot. But here "it's just an everyday thing", says Shanice Khan, outside a nearby pub. She often meets friends after work, and in the summer she says they would all try to count the cyclists jumping red lights, "but would just give up trying after a while".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">La route de la haute Tooting a été liée à 27 collisions cyclistes en cinq ans.</p>
+            <span class="english-block">The Upper Tooting Road junction was linked to 27 cycling collisions in five years</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Les cyclistes qui sautent des lumières rouges sont un problème fréquent chez les usagers de la route - même certains cyclistes se mettent en colère à l'idée de ceux qui " nous donnent tous un mauvais nom ", comme me le dit un commutateur cycliste qui attend patiemment à la croisée des routes.</p>
+            <span class="english-block">There are plenty of people who aren't quite as sanguine. Cyclists jumping red lights is a regular bugbear among road users - even some cyclists turn irate at the mention of those "who give us all a bad name", as one cycling commuter waiting patiently at the crossroads puts it to me.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Le nombre de déplacements effectués à vélo est estimé à trois millions chaque jour au Royaume-Uni, dont plus de la moitié dans la capitale.</p>
+            <span class="english-block">The number of journeys made on bicycles is growing to an estimated three million in the UK every day, more than half of them in the capital.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">L'une des grandes entreprises de location de vélos, Lime, a récemment interrogé 1 000 cyclistes et a constaté que 52% ont admis courir des lumières rouges au moins occasionnellement, tandis que 25% ont dit le faire souvent.</p>
+            <span class="english-block">It's being driven in part by the rise of delivery riders and the popularity of cycle hire schemes in towns and cities across Britain. One of the big cycle hire players, Lime, recently surveyed 1,000 cyclists and found that 52% admitted they run red lights at least occasionally, while 25% said they do it often. The research also found that 10% of cyclists were responsible for two thirds of red-light jumps.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Avec une non-conformité apparemment si vaste et de nombreux documents politiques consacrés à tenter d'inverser la tendance, il n'y a pas de pénurie de solutions à explorer.</p>
+            <span class="english-block">With non-compliance apparently so extensive, and numerous policy documents devoted to trying to reverse the trend, there is no shortage of solutions being explored.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">L'une est d'accroître l'application des lois. En octobre, la police de la ville de Londres a lancé une opération qui a vu des cyclistes attrapé à travers des lumières rouges dans la Square Mile, ayant le choix de regarder un " film de sécurité routière dur " dans un " coffre à pécher " couvert de gazelle, ou de faire face à une amende immédiate.</p>
+            <span class="english-block">One is to ramp up enforcement. In October, City of London Police launched an operation that saw cyclists caught riding through red lights in the Square Mile given the choice of watching a "hard-hitting road safety film" in a gazebo-covered "sin bin", or face an immediate fine. The video includes warnings about the dangers posed to blind and visually impaired pedestrians.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">D'autres ont suggéré de redessiner les routes, de doubler les amendes et de reprogrammer les feux de circulation.</p>
+            <span class="english-block">Others have suggested re-designing the roads, doubling penalty fines and re-programming traffic lights.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Mais pourquoi certains cyclistes sautent-ils les lumières rouges en premier lieu?</p>
+            <span class="english-block">But why do some cyclists jump red lights in the first place? What does the evidence tell us about how best to deal with it - and could behavioural science play a role?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Bien que la question soit souvent présentée sur les réseaux sociaux dans le cadre d'une guerre culturelle entre cyclistes et automobilistes, il y a un consensus même parmi les cyclistes qui pensent que sauter les lumières rouges est inacceptable.</p>
+            <span class="english-block">While the issue is often presented on social media as part of a culture war between cyclists and motorists, there is a consensus even among cycling campaigners that jumping red lights is unacceptable. Simon Munk from the London Cycling Campaign says he can understand the frustration among road users.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"Cela peut être très ennuyeux, dit- il. " La plupart des cyclistes avec qui nous parlons - et je choisis ma langue avec soin - ne sont pas heureux, pour ainsi dire".</p>
+            <span class="english-block">"It can be very annoying," he says. "Most cyclists we speak to - and I'm choosing my language carefully here - shall we just say, aren't happy about it."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Néanmoins, il ajoute: "Je n'ai vu aucune preuve directe que le mauvais comportement d'une minorité soit à l'origine de plus de collisions".</p>
+            <span class="english-block">Nonetheless, he adds: "I've seen no direct evidence that the bad behaviour of a minority is causing more collisions."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Qui saute les lumières rouges et pourquoi ?</p>
+            <span class="english-block">So who jumps red lights and why?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Parmi les cyclistes qui ont admis avoir sauté des lumières, 13% ont déclaré ne pas même réaliser que c'était illégal, dit Ella Jenkins, scientifique comportementale chez Thinks Insight & Strategy, qui a mené l'étude de Lime.</p>
+            <span class="english-block">Of the cyclists who admitted jumping lights, 13% said they didn't even realise it was illegal, says Ella Jenkins, a behavioural scientist at Thinks Insight & Strategy, who conducted the Lime study.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Elle ajoute que " ces coureurs sont sous pression et sont payés par goutte. " Elle dit avoir même entendu des chauffeurs de livraison dire que leurs employeurs offrent de payer les amendes s'ils sont pris: " Ils se moquent que c'est plus ou moins dans leur modèle d'affaires. "</p>
+            <span class="english-block">The gig economy is also an issue, she believes. "These riders are under time pressure and are paid per drop," adds Jenkins. She says she even heard from delivery drivers who said their employers offer to pay the fines if they get caught: "They joke that it's more or less in their business model."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Un spécialiste suggère que se concentrer sur les délinquants les plus persistants peut avoir le plus d'impact.</p>
+            <span class="english-block">Focusing on the most persistent offenders may have the greatest impact, one expert suggests</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Jenkins suggère que l'essor des systèmes de location de vélos peut également jouer un rôle. " Beaucoup de gens qui utilisent des vélos sans dock paient par minute, donc le temps est élevé dans l'esprit des gens. Ils pensent que les lumières rouges leur coûtent de l'argent. " Stef Lehmann de Lime souligne que " ce type de modèle est le standard de l'industrie dans le monde " et que tous ses clients ne paient pas par minute.</p>
+            <span class="english-block">Jenkins suggests the rise of hire bike schemes may also play a role. "Lots of people who use dockless bikes pay by the minute, so time is high in people's minds. They think red lights cost them money." Lime's Stef Lehmann points out that "this type of model is the industry standard globally" and not all its customers pay by the minute.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">La psychologie peut aussi jouer un rôle dans l'explication du phénomène. " Certaines personnes ne savent pas à quel point il est risqué de faire une course au feu rouge, ou elles ne se soucient tout simplement pas ", affirme Pete Dyson, chercheur en sciences du comportement à l'Université de Bath.</p>
+            <span class="english-block">Psychology may also play a role to play in explaining the phenomenon. "Some people don't know how risky it is to run a red light, or they simply don't care," argues Pete Dyson, a behavioural science researcher at the University of Bath.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Une " mentalité de groupe " sur les routes peut signifier que ceux qui ont de mauvaises habitudes peuvent les transmettre à d'autres, dit-il: " Si ils sont dans un grand groupe et que quelqu'un le fait, alors cela devient un comportement acceptable. "</p>
+            <span class="english-block">A "pack mentality" on the roads can mean that those with bad habits can pass them on to others, he says: "If they're in a big group and someone does it, then it becomes accepted behaviour."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Il a également constaté que - peut-être étonnamment - les coupables étaient souvent des personnes ayant beaucoup plus d'expérience sur deux roues.</p>
+            <span class="english-block">He has also found that - perhaps surprisingly - the culprits were often people with much more experience on two wheels.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">"Ils pensent que, parce qu'ils font du vélo depuis des années, ils peuvent le faire en toute sécurité", explique Dyson, qui a également travaillé sur l'étude de Lime.</p>
+            <span class="english-block">"They think because they've been cycling for years then they can do it safely," explains Dyson, who also worked on the Lime study. According to Jenkins, the key factors that influenced these riders' decision to break the rules were "poor infrastructure and low enforcement".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Et étant donné que le dixième des cyclistes était responsable de deux tiers des sauts de lumière rouge, il en résulte que se concentrer sur ces coureurs aura probablement le plus grand impact, dit Jenkins.</p>
+            <span class="english-block">And given the finding that a tenth of cyclists were responsible for two thirds of red-light jumps, it follows that focusing on these riders is likely to have the greatest impact, Jenkins says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Il y a eu d'innombrables tentatives de redessin de la feuille de route, en mettant davantage l'accent sur le cyclisme - les 280 miles de pistes cyclables de Londres, pour commencer.</p>
+            <span class="english-block">There have been countless attempts to re-draw the roadmap with a greater focus on cycling - London's 280 miles of cycleways, for starters. But lessons from abroad could yield some answers too.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Prenons l'Utrecht aux Pays-Bas - actuellement au sommet du réputé indice Copenhagenize des villes amical (aucune ville britannique ne figure dans le top 30).</p>
+            <span class="english-block">Take Utrecht in the Netherlands - currently top of the respected Copenhagenize index of bike-friendly cities (no UK city features in the top 30).</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Le centre historique de la ville est à peine accessible par la circulation automobile, et un tiers des déplacements sont effectués à vélo.</p>
+            <span class="english-block">Its historic centre operates with barely any motor traffic, and one-third of all trips in the city are made by bicycle. There are also more than 100,000 parking spaces for bikes, which helps to keep the pavements clear.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">La Commission a également décidé de mettre en œuvre un programme de réforme de la législation européenne sur les transports en commun, qui vise à assurer la sécurité des passagers et à assurer la sécurité des passagers.</p>
+            <span class="english-block">Because cycling is taken so seriously as a mass transit option, there is generally a high compliance level with the rules. Some do still ignore red lights, especially at minor crossings, but across the Netherlands the offence carries a €120 (£100) fine, which acts as a deterrent.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Il semble être largement admis que le plus grand changement à long terme qui ferait une différence au Royaume-Uni serait une réflexion complète et une refonte de l'infrastructure routière.</p>
+            <span class="english-block">It does seem to be widely agreed that the biggest long-term change that would make a difference in the UK would be a complete re-think and re-design of the road infrastructure.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Munk dit qu'un autre problème est que malgré une forte augmentation de l'utilisation de deux roues ces dernières années, l'infrastructure n'a pas été en phase - ce qui signifie que les pistes cyclables sont devenues de plus en plus surpeuplées.</p>
+            <span class="english-block">Munk says another problem is that despite a big rise in the use of two wheels in recent years, the infrastructure hasn't kept up - meaning bike lanes have become increasingly overcrowded.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">"Nous avons un réseau routier qui n'était pas conçu pour un tel nombre de cyclistes", ajoute- t- il. "Cela ajoute beaucoup de files d'attente, de démarches et de frustration.</p>
+            <span class="english-block">"We've got a road network not originally designed for such volumes of cyclists," he adds. "It adds up to a lot of queuing, jostling and frustration.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">"Cela doit être introduit au 21e siècle".</p>
+            <span class="english-block">"That needs bringing into the 21st Century."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Bien que cela coûte cher et prenne probablement du temps, cela pourrait signifier plus de routes sans voiture, de feux de circulation dédiés aux vélos et de plus de "boîtes de vélo" - les zones où les cyclistes peuvent s'arrêter devant les voitures et les camions.</p>
+            <span class="english-block">While costly and likely to take time, that could mean more car-free routes, dedicated cycle traffic lights, and more "bike boxes" - the areas where cyclists can stop ahead of cars and lorries.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">La théorie derrière tout cela est que, s'il y avait moins de conflits entre les véhicules et les cyclistes aux carrefours, les gens se sentiraient plus en sécurité et seraient plus susceptibles de respecter les règles.</p>
+            <span class="english-block">The theory behind all this is that, if there were less conflict between vehicles and cyclists at junctions, people would feel safer and would be more likely to adhere to the rules. And less motor traffic could reduce the need for so many traffic lights, too.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">En 1982, l'État américain de l'Idaho a adopté une loi permettant aux cyclistes de traiter un feu rouge comme un signe d'arrêt, de sorte qu'ils doivent s'arrêter et vérifier la route et procéder si elle est claire.</p>
+            <span class="english-block">In 1982, the US state of Idaho brought in a law allowing cyclists to treat a red light as a stop sign, so they have to stop and check the road and proceed if it is clear. The rule now applies in several other US states.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">La France et la Belgique permettent aux cyclistes de passer par des feux de signalisation rouges ou ambrés sur des routes plus petites, et l'Allemagne et le Danemark permettent parfois de détourner une route principale vers une route plus petite si elle est jugée sûre, même si le feu est rouge.</p>
+            <span class="english-block">France and Belgium allow cyclists to pass through signposted red or amber lights on smaller roads. And Germany and Denmark sometimes allow a turn off a main road onto a smaller road if deemed safe to do so, again even if a light is red.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Une autre suggestion est que les villes adoptent ce qu'on appelle des "ondes vertes", où les feux de circulation sur une route sont délibérément programmés pour devenir verts un par un et permettre un flux continu de circulation - tant qu'un cycliste maintient une vitesse sûre et constante pour " monter sur l'onde ".</p>
+            <span class="english-block">Another suggestion is that cities adopt so-called "green waves", where traffic lights on a route are deliberately programmed to turn green one by one and allow a continuous flow of traffic - as long as a cyclist maintains a safe consistent speed to "ride the wave".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">D'autres disent que si les régimes de location de vélos facturaient à leurs clients la distance qu'ils ont parcourue, plutôt que la minute, une autre incitation à sauter les lumières rouges serait supprimée.</p>
+            <span class="english-block">Others say that if cycle hire schemes charged their customers by the distance they have covered, rather than by the minute, another incentive to jump red lights would be removed.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">Cependant, le journaliste Stef Lehmann de Lime prévient qu'un tel changement de politique pourrait "avoir des conséquences involontaires, comme des personnes qui prennent des raccourcis dans une rue à sens unique ou qui traversent des roundabouts pour tenter de raccourcir la distance".</p>
+            <span class="english-block">Lime's Stef Lehmann warns, however, that such a shift in policy could "have unintended consequences such as people taking short cuts the wrong way down a one-way street, or cutting across roundabouts to try and shorten the distance".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Un modèle de charge basé sur la distance pourrait également signifier que quelqu'un tient un vélo pendant une longue période de temps, mais ne couvre aucune distance, ajoute-t-elle.</p>
+            <span class="english-block">A distance-based charging model could also potentially mean someone holding onto a bike for a long period of time, yet not covering any distance, she adds.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">" La collecte de vélos ne serait pas bonne pour les affaires, explique- t- elle. " C'est donc un problème plus compliqué que les gens ne le pensent, sans solution parfaite. "</p>
+            <span class="english-block">"Bike hoarding wouldn't be good for business," she explains. "So it's a more complicated problem than people realise, with no perfect solution."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">Mais à court terme, on pouvait s'attendre à plus de cyclistes eux-mêmes.</p>
+            <span class="english-block">But in the short term, more could also be expected of cyclists themselves.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">Les autorités ont également mis en place des recommandations pour les personnes qui ont des droits de douane et qui ont des droits de douane.</p>
+            <span class="english-block">A few ideas have been floated in focus groups run by Jenkins: such as licence plates, or ID numbers, for hire bikes. She says there's strong support for beefing up fines as well - up to £500.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Au total, "72% des personnes interrogées ont déclaré que des amendes et des peines plus sévères décourageraient un comportement tel que le saut des lumières rouges", note Jenkins. "Bien que de nombreux autres personnes admettent librement qu'elles le font elles-mêmes".</p>
+            <span class="english-block">In total, "72% of people we surveyed said harsher fines and sentences would deter behaviour such as jumping red lights", Jenkins notes. "Despite large numbers freely admitting they do it themselves."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">Dyson préconise de proposer une forme de formation volontaire pour les cyclistes moins expérimentés: " Cela pourrait être offert par des organismes de bienfaisance, et dans un espace numérique, peut-être.</p>
+            <span class="english-block">Dyson advocates offering some kind of voluntary training for less experienced cyclists: "That could be offered by charities, and in a digital space, maybe. There's an argument that hire companies could help fund that too," he adds.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="235.0" data-end="240.0">
+            <p class="french-block">Les entreprises de location pourraient également se retrouver dans la ligne de tir, avec un large soutien à l'idée de sanctions d'entreprise si les entreprises ne font pas plus pour assurer que leurs clients - ou le personnel, dans le cas des entreprises de livraison - respectent les règles.</p>
+            <span class="english-block">Hire firms could also find themselves in the firing line, with widespread support for the idea of bringing in corporate fines if the companies fail to do more to ensure their customers - or staff, in the case of delivery firms - respect the rules.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="240.0" data-end="245.0">
+            <p class="french-block">"En tant que plus grand opérateur, nous pensons avoir une responsabilité, mais il faut un effort plus large de la société", dit Stef Lehmann de Lime. "En termes de notre rôle, c'est un peu de carotte et un peu de bâton".</p>
+            <span class="english-block">"As the largest operator we feel we have a responsibility, but it needs a wider societal effort," says Stef Lehmann of Lime. "In terms of our role it's a bit of carrot and a bit of stick."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="245.0" data-end="250.0">
+            <p class="french-block">L'eau du robinet est extrêmement sûre, alors pourquoi certains s'inquiètent-ils ?</p>
+            <span class="english-block">Britain's tap water is overwhelmingly safe. So why are some people worried?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="250.0" data-end="255.0">
+            <p class="french-block">Ce qu'une pièce de fusée de 100 millions de livres sterling recueillant de la poussière à Stevenage révèle sur le dilemme spatial européen</p>
+            <span class="english-block">What a £100m rocket part gathering dust in Stevenage reveals about Europe's space dilemma</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="255.0" data-end="260.0">
+            <p class="french-block">Un bonnet de 22 livres montre comment les musées britanniques changent et adoptent des "vibes"</p>
+            <span class="english-block">A £22 pigeon cap reveals how Britain's museums are changing - and embracing 'vibes'</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="260.0" data-end="265.0">
+            <p class="french-block">La firme a installé des panneaux d'affichage sur les carrefours fréquentés et les équipes ciblent régulièrement les points chauds de saut à la lumière rouge aux côtés de la police pour s'arrêter et parler aux cyclistes.</p>
+            <span class="english-block">The firm has installed billboards at busy junctions and teams regularly target red-light jumping hot-spots alongside the police to stop and speak to cyclists. It has also handed out free helmets and offers training with the Bikeability scheme.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="265.0" data-end="270.0">
+            <p class="french-block">La police de la ville de Londres a émis deux fois plus d'amendes l'an dernier que les 12 mois précédents.</p>
+            <span class="english-block">Enforcement has also ramped up. City of London Police issued double the number of fines last year compared to the previous 12 months.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="270.0" data-end="275.0">
+            <p class="french-block">De retour à Tooting, Shanice Khan regarde une autre vague de cyclistes se glisser à travers un feu rouge à la croisée des routes.</p>
+            <span class="english-block">Back in Tooting, Shanice Khan watches on as another wave of cyclists creeps through a red light at the crossroads.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="275.0" data-end="280.0">
+            <p class="french-block">"C'est étrangement amusant, même si c'était aussi effrayant", dit- elle.</p>
+            <span class="english-block">"It's strangely entertaining, if it wasn't so scary as well," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="280.0" data-end="285.0">
+            <p class="french-block">"Je pense que c'est seulement une question de temps avant que je sois témoin d'un grave accident ici, ce qui est une vraie préoccupation".</p>
+            <span class="english-block">"I just feel like it's only a matter of time before I witness a serious accident here, which is a real worry."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="285.0" data-end="290.0">
+            <p class="french-block">Les questions soulevées dans cet article vous touchent- elles personnellement?</p>
+            <span class="english-block">Are you personally affected by the issues raised in this story?</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

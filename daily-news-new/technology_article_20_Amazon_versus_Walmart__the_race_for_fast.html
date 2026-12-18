@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amazon versus Walmart – the race for faster delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">technology</div>
+        <h1>Amazon versus Walmart – the race for faster delivery</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 18 Dec 2026 00:02:50 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cqd01ryg2jy1o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: The two retail giants are investing billions of dollars in speeding up delivery. Who will win?
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Amazon et Walmart font la promotion de leurs services de livraison plus rapides</p>
+            <span class="english-block">Amazon and Walmart are promoting their faster delivery services</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">J'attends une livraison de chaussettes de vacances novatrices. Après avoir comparé les sites Web d'Amazon et Walmart pour voir lequel pourrait la livrer le plus rapidement, Amazon a été en avance  en grande partie en raison de mon lieu de résidence.</p>
+            <span class="english-block">I'm waiting for a delivery of novelty holiday socks. Having compared Amazon and Walmart's websites to see which could deliver it fastest, Amazon has come out ahead – largely by virtue of where I live.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Au milieu de San Francisco, il n'y a pas de Walmart dans la ville.</p>
+            <span class="english-block">Smack in the middle of San Francisco, there are no Walmart stores in the city.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Quand j'ai vérifié, Walmart pourrait m'envoyer une paire pour demain, ou en avoir une prête à récupérer dans une heure si je voulais conduire 20 miles pour les récupérer.</p>
+            <span class="english-block">When I checked, Walmart could ship a pair to me for tomorrow, or have one ready to collect in an hour if I was willing to drive 20 miles to pick them up.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Amazon, quant à lui, promet de me livrer dans trois heures, pour un supplément.</p>
+            <span class="english-block">Amazon, meanwhile, is promising delivery to my door in three hours, for an extra fee.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">C'est une année importante pour les deux géants du commerce de détail américains dans la lutte pour la vitesse, qui fait partie de leur bataille beaucoup plus large pour la domination du commerce de détail.</p>
+            <span class="english-block">It has been a big year for the two US retail giants in the push for speed – part of their much broader battle for retail dominance.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">La livraison d'épicerie en quelques heures n'est pas nouvelle, mais les deux sont maintenant en train de promouvoir leurs services de livraison plus rapides sur une gamme beaucoup plus large de biens au milieu de la ruée des achats de vacances.</p>
+            <span class="english-block">Delivery of groceries within a couple of hours isn't new, but both are now promoting their faster delivery services on a far wider range of goods amid the holiday shopping rush.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Amazon et Walmart se classent en première et deuxième position au détail en ligne aux États-Unis, avec des parts de marché estimées, respectivement de 40% et 9% en dehors.</p>
+            <span class="english-block">Amazon and Walmart rank first and second in US online retail, with estimated market shares, external of 40% and 9% respectively. But Walmart is also the country's largest physical retailer – while Amazon has a relatively small physical retail presence centered on its Whole Foods grocery chain.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">En mars, Amazon a annoncé qu'en dehors de l'entreprise, elle offrait une livraison d'une heure dans des centaines de villes et villages américains, et une livraison de trois heures dans plus de 2.000 villes, couvrant une large gamme de produits de tous les jours.</p>
+            <span class="english-block">In March, Amazon announced, external it was offering one-hour delivery in hundreds of US cities and towns, and three-hour delivery in more than 2,000, covering a wide range of everyday products.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">En mai, Amazon, externe et Walmart, externe ont annoncé l'introduction de la livraison en 30 minutes ou moins.</p>
+            <span class="english-block">In May, both Amazon, external and Walmart, external announced the introduction of delivery in 30 minutes or less.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Les deux ont également annoncé des plans extérieurs, extérieurs cette année pour étendre leurs services de livraison de drones débutants mais rapides.</p>
+            <span class="english-block">Both also, external announced plans, external this year to expand their fledgling but speedy drone delivery services.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Ils ne sont pas seuls: Target, son rival, élargit également ses services de livraison plus rapides.</p>
+            <span class="english-block">Nor are they alone: rival Target has been expanding its faster delivery services too.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">" Pour un segment de clients à certaines occasions et pour certains types de produits, la vitesse est importante ", explique Nirmalya Kumar, professeur invité de stratégie à l'Indian School of Business, à Hyderabad, qui a écrit un livre sur la concurrence entre les deux détaillants.</p>
+            <span class="english-block">"For a segment of customers on certain occasions and for certain kinds of products speed matters," says Nirmalya Kumar, a visiting professor of strategy at the Indian School of Business, Hyderabad who has written a book on the competition between the two retailers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Les deux entreprises doivent offrir l'option de livraison rapide, dit Young Hou, professeur adjoint à la Darden School of Business de l'Université de Virginie qui a également examiné leur rivalité. " La vitesse coûte cher... [mais] vous ne voulez pas être connu comme la société qui ne peut pas le faire ", dit- il.</p>
+            <span class="english-block">Both companies need to offer the option of rapid delivery says Young Hou, an assistant professor at the University of Virginia's Darden School of Business who has also examined their rivalry. "Speed is expensive…[but] you don't want to be known as the company that can't do it," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Walmart et Amazon investissent dans la livraison de drones</p>
+            <span class="english-block">Walmart and Amazon are investing in drone delivery</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Mais comment atteignent-ils des vitesses plus élevées, quel rôle joue la technologie et a-t-elle l'avantage ?</p>
+            <span class="english-block">But how are they achieving greater speeds, what role is technology playing and does either have the upper hand?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Les deux entreprises poursuivent une livraison plus rapide à travers des modèles très différents.</p>
+            <span class="english-block">The two companies are pursuing faster delivery through very different models.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Walmart s'appuie sur son vaste réseau d'environ 4.600 magasins  environ 90% de la population du pays vit à moins de 10 miles d'un.</p>
+            <span class="english-block">Walmart is drawing on its extensive network of some 4,600 stores – around 90% of the country's population lives within 10 miles of one.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Selon son directeur général, John Furner, plus de 80% des commandes en ligne de Walmart aux États-Unis sont effectuées dans ses magasins, et la société peut atteindre 96% des ménages américains en moins de trois heures et 60% en moins de 30 minutes.</p>
+            <span class="english-block">According to its chief executive, external John Furner, more than 80% of Walmart's US online orders are fulfilled from its stores, and the company can reach 96% of US households in under three hours and 60% in under 30 minutes.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Dans une autre partie des États-Unis, mes chaussettes de fête auraient pu être livrées par Walmart.</p>
+            <span class="english-block">In another part of the US my festive socks might well have been delivered by Walmart.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Amazon exploite en même temps un vaste réseau de centres de traitement  entrepôts spécialement orientés vers le traitement des commandes en ligne  et l'infrastructure de livraison associée.</p>
+            <span class="english-block">Amazon, meanwhile, operates a vast network of fulfilment centres – warehouses geared specifically towards processing online orders – and associated delivery infrastructure.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Pour ses services de livraison d'une heure et de trois heures, il s'appuie sur son réseau existant de sites de livraison du même jour  de plus petits centres de livraison orientés vers la livraison du même jour et de la nuit.</p>
+            <span class="english-block">For its one-hour and three-hour delivery services, it is drawing on its existing network of so called same-day delivery sites – smaller fulfilment centres geared towards same-day and overnight delivery.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Et il déploie des centres de micro-accomplissement encore plus petits, encore plus proches des clients, pour une livraison de 30 minutes.</p>
+            <span class="english-block">And it is rolling out even smaller micro-fulfilment centres, closer to customers still, for 30-minute delivery.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">"La livraison ultra-rapide va se produire avec ou sans nous", a écrit le directeur général d'Amazon Andy Jassy dans sa dernière lettre aux actionnaires, extérieurs, expliquant la justification de l'investissement de la société.</p>
+            <span class="english-block">Ultra-fast delivery is "going to happen with or without us", wrote Amazon's chief executive Andy Jassy in his latest letter to shareholders, external, explaining the rationale for the company's investment.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">De petits robots bleus déplacent des caisses dans un centre de distribution Amazon</p>
+            <span class="english-block">Small blue robots move crates at an Amazon fulfilment centre</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Les chaussettes que j'ai commandées chez Amazon sont arrivées en une heure et 26 minutes, elles ont été livrées par un courrier dans sa propre voiture, venu d'un site le même jour juste à l'extérieur des limites de la ville sud de San Francisco, et l'une des quelques-unes dans la Bay Area.</p>
+            <span class="english-block">The socks I ordered from Amazon came in one hour and 26 minutes. They were delivered by a courier in his own car having come from a same-day site just outside San Francisco's southern city limits, and one of a handful in the Bay Area.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Je visite l'installation  ouverte en 2024, d'environ la taille d'un méga-marché, et fonctionne 24 heures sur 24, en une journée plus calme, avec des pièces fermées pour une maintenance trimestrielle.</p>
+            <span class="english-block">I visit the facility – opened in 2024, about the size of a megastore, and operating around the clock – on a quieter day, with parts shut down for quarterly maintenance.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Les commandes sont livrées localement généralement dans les trois à quatre heures, explique Jayesh Karnik, chef du site de l'installation.</p>
+            <span class="english-block">Orders are delivered locally typically within three to four hours, explains Jayesh Karnik, the facility's site leader.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Des options de livraison dédiées à une heure et à trois heures ont été ajoutées plus tôt cette année pour les clients vivant assez près, sous réserve de la disponibilité des machines à sous.</p>
+            <span class="english-block">Dedicated one-hour and three-hour delivery options were added earlier this year for customers living close enough, subject to slot availability.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">En moyenne, environ 100 000 articles individuels sont livrés aux clients chaque jour, note Karnik.</p>
+            <span class="english-block">Running at full capacity, on average, around 100,000 individual items go out to customers daily, Karnik notes.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">La pièce centrale de l'installation, derrière une haute clôture en fil, est un vaste plancher robotique où près de 3000 "pods" de stockage  tours de stockage en forme de cube qui montent sur les robots Hercules bleus d'Amazon  se déplacent de manière autonome, en s'enfonçant dans des espaces vides comme des pièces dans un jeu géant de Tetris.</p>
+            <span class="english-block">The facility's centrepiece, behind a tall wire fence, is a vast robotic floor where nearly 3,000 storage 'pods' – cube-shaped storage towers which mount on Amazon's blue Hercules robots – move autonomously, slotting into vacant spaces like pieces in a giant game of Tetris.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Ils détiennent l'inventaire de l'installation  environ 750 000 articles couvrant plus de 90 000 produits différents, des couches (couches) aux bijoux, stockés pour répondre à la demande locale. " Nous appelons cela la ferme de la capsule ", dit Karnik.</p>
+            <span class="english-block">They hold the facility's inventory – some 750,000 items spanning over 90,000 different products, from nappies (diapers) to jewellery, stocked to meet local demand. "We call it the pod farm," says Karnik.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">En dehors de la clôture, les travailleurs " rangent "  les objets dans les compartiments disponibles dans les pods. Je regarde les rasoirs, les collations au fromage, les plaquettes et la litière de chat être nourris, tandis que des caméras aériennes équipées de vision informatique enregistrent numériquement l'emplacement des objets.</p>
+            <span class="english-block">Outside the fence, workers are 'stowing' – placing items into available compartments in the pods. I watch razors, cheese snacks, plasters and cat litter being fed in whilst overhead cameras equipped with computer vision digitally record the items' locations.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Les travailleurs sont habituellement en train de "coller" des objets dans les pods pour remplir les commandes, même si cette opération est suspendue aujourd'hui.</p>
+            <span class="english-block">Other workers are normally 'picking' – retrieving items from the pods to fulfil orders – though this operation is paused today. As Karnik explains, the pods come to the workers rather than the other way round.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Les commandes sont ensuite emballées par d'autres encore et envoyées par convoyeur pour être automatiquement regroupées en routes de livraison pour expédition par les entrepreneurs de l'économie de marché Amazon "Flex drivers" qui fournissent leurs propres véhicules.</p>
+            <span class="english-block">Orders are then packed by others still and sent by conveyor to be automatically grouped into delivery routes for dispatch by Amazon 'Flex drivers' – gig-economy contractors who supply their own vehicles.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">L'utilisation de chauffeurs Flex est cruciale pour la vitesse et l'installation les utilise exclusivement pour livrer explique Karnik.</p>
+            <span class="english-block">The use of Flex drivers is crucial for speed and the facility uses them exclusively to deliver explains Karnik. An Amazon van loaded in the morning for an all-day delivery route would take too long.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Les commandes d'une heure et de trois heures suivent un chemin accéléré à travers l'installation.</p>
+            <span class="english-block">The one-hour and three-hour orders follow an expedited path through the facility.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Certains des plus grands défis pour une livraison rapide résident en dehors de l'installation  la circulation, la disponibilité des chauffeurs et la popularité relative des différentes routes, note Karnik.</p>
+            <span class="english-block">Some of the biggest challenges to speedy delivery lie outside the facility – traffic, driver availability, and the relative popularity of different routes, notes Karnik.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">L'objectif est de maximiser la vitesse à l'intérieur sans compromettre la sécurité, donnant au conducteur autant de temps que possible.</p>
+            <span class="english-block">The aim is to maximise speed inside without compromising safety, giving drivers as much time as possible.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">"Nous ne pouvons pas être lents dans le secteur de la vitesse", dit-il, ajoutant que presque toutes les commandes arrivent dans leurs fenêtres promises.</p>
+            <span class="english-block">"We cannot be sluggish inside the speed business," he says, adding almost all orders arrive within their promised windows.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">Dans le même temps, chez Walmart, les travailleurs prennent en grande partie les commandes sur les étagères des magasins, les remettant également aux chauffeurs de l'économie de concert pour leur livraison.</p>
+            <span class="english-block">At Walmart, meanwhile, workers largely pick orders from store shelves, handing them over also to gig economy drivers for delivery.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Le centre Amazon dirigé par Jayesh Karnik traite environ 100 000 articles par jour.</p>
+            <span class="english-block">The Amazon centre led by Jayesh Karnik handles around 100,000 items a day</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Walmart utilise également largement la robotique et l'automatisation, bien qu'une grande partie de celle-ci soit orientée vers l'achat de biens depuis les entrepôts plutôt que de répondre aux commandes individuelles des clients, note Kumar.</p>
+            <span class="english-block">Walmart too makes extensive use of robotics and automation, though much of it is geared towards getting goods from warehouses into stores rather than fulfilling individual customer orders, notes Kumar.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">Leur vaste réseau de magasins permet également un service rapide que Amazon lutte pour répondre: "cliquer et collecter" ou "pick-up", avec une option d'une heure récemment ajoutée dans certains magasins, encore une fois sous réserve de disponibilité.</p>
+            <span class="english-block">Its extensive store network also enables a speedy service Amazon struggles to match: 'click and collect' or 'curbside pickup', with a one-hour option recently added at select stores, again subject to availability.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">Il est possible de le prendre à la commodité du client, ce qui élimine l'incertitude quant au moment où un colis arrivera ou le risque de rester à l'abri de la porte, note Kumar.</p>
+            <span class="english-block">Pickup can be done at the customer's convenience, removing the uncertainty of when a package will arrive or the risk of it sitting unattended on a doorstep, notes Kumar.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Walmart n'a pas nécessairement à battre Amazon à la livraison pour satisfaire le désir de vitesse des clients. " La meilleure façon de rivaliser est de ne pas rivaliser ", dit Kumar.</p>
+            <span class="english-block">Walmart doesn't necessarily have to beat Amazon at delivery to satisfy customers' desire for speed. "The smartest way to compete is not to compete," says Kumar.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">Il a ajouté que les commandes de Walmart sont limitées, car les commandes de plusieurs articles peuvent être moins efficaces que dans un centre de traitement automatisé.</p>
+            <span class="english-block">But there are limitations to Walmart's store-based model. Picking items from store shelves can be less efficient than in an automated fulfilment centre – particularly for orders containing multiple items, he notes.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="235.0" data-end="240.0">
+            <p class="french-block">" Une fois que l'entreprise en ligne devient très grande, les livraisons en magasin commencent à s'effondrer ", dit- il.</p>
+            <span class="english-block">"Once the online business becomes very large, to some extent delivery from the store starts breaking down," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="240.0" data-end="245.0">
+            <p class="french-block">Le défi d'Amazon, quant à lui, est de faire en sorte que son inventaire soit suffisamment proche des clients.</p>
+            <span class="english-block">Amazon's challenge, meanwhile, is getting its inventory sufficiently close to customers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="245.0" data-end="250.0">
+            <p class="french-block">En septembre, Business Insider a rapporté, en dehors, qu'il envisageait d'élargir son réseau de services de service de plusieurs milliards de dollars, passant d'environ 85 installations à plus de 1000 d'ici 2031.</p>
+            <span class="english-block">In September, Business Insider reported, external that it was considering a multibillion-dollar expansion of its same-day fulfilment network, from around 85 facilities to more than 1000 by 2031.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="250.0" data-end="255.0">
+            <p class="french-block">L'expansion, intitulée en interne Project Mercury, aurait placé 80% des abonnés américains Prime à moins de 10 miles d'une des installations  potentiellement érodant l'avantage de proximité de Walmart.</p>
+            <span class="english-block">The expansion, internally dubbed Project Mercury, would reportedly put 80% of US Prime subscribers within 10 miles of one of the facilities – potentially eroding Walmart's proximity advantage.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="255.0" data-end="260.0">
+            <p class="french-block">Amazon a déclaré que les projections internes sont préliminaires, sujettes à révision et ne devraient pas être traitées comme des plans définitifs.</p>
+            <span class="english-block">Amazon has said the internal projections are preliminary, subject to revision and shouldn't be treated as finalized plans.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="260.0" data-end="265.0">
+            <p class="french-block">Le projet Mercury coûterait cher à Amazon et il est incertain qu'il apporterait les avantages prévus, note Hou.</p>
+            <span class="english-block">Project Mercury would be expensive for Amazon and whether it would yield the intended benefit is uncertain, notes Hou.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="265.0" data-end="270.0">
+            <p class="french-block">Selon les rapports, Amazon envisage une expansion massive des livraisons le jour même.</p>
+            <span class="english-block">Reports say Amazon is considering a massive expansion of same-day delivery</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="270.0" data-end="275.0">
+            <p class="french-block">Mais si elle réussit, Walmart devra probablement réagir, dit Dinesh Gauri, professeur de marketing à l'Université de Buffalo dans l'État de New York qui a étudié les stratégies de livraison des détaillants. " Il faudra peut-être transformer certains magasins en centres de distribution ", dit- il.</p>
+            <span class="english-block">But if it proceeds, Walmart would likely have to respond, says Dinesh Gauri, a marketing professor at the University at Buffalo in New York state who has studied the retailers' delivery strategies. "It may have to convert some stores to fulfilment centers," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="275.0" data-end="280.0">
+            <p class="french-block">Cela risque d'ajouter une autre couche de coûts à Walmart, prévient Kumar, qui soutient qu'il serait préférable de jouer à ses atouts existants, tels que la prise en charge des magasins.</p>
+            <span class="english-block">That risks adding another layer of costs for Walmart, cautions Kumar, who argues it would be better off playing to its existing strengths, such as store pickup.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="280.0" data-end="285.0">
+            <p class="french-block">Pour les consommateurs, Gauri prévoit des niveaux d'abonnement plus chers pour les livraisons les plus rapides.</p>
+            <span class="english-block">For consumers, meanwhile, Gauri anticipates pricier subscription tiers for the fastest deliveries. Imagine Prime Plus and Walmart Plus Plus, he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="285.0" data-end="290.0">
+            <p class="french-block">Hou remet en question le confort des acheteurs avec ce qu'il appelle des opérations de "shoestring", impliquant des entrepreneurs indépendants qui livrent dans des véhicules personnels et suggère que les conseils d'invitation, que les deux détaillants font pour certaines de leurs livraisons les plus rapides, pourraient dissuader l'utilisation régulière.</p>
+            <span class="english-block">Hou questions shoppers' comfort with what he calls "shoestring" operations, involving independent contractors making deliveries in personal vehicles and suggests that inviting tips, which both retailers do for some of their fastest deliveries, could deter regular use.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="290.0" data-end="295.0">
+            <p class="french-block">Aujourd'hui, les experts ne voient pas de vainqueur clair dans la course pour la vitesse, bien que la concurrence puisse mettre de plus en plus de pression sur de plus petits rivaux comme Target, notent Hou et Gauri. " Pour d'autres détaillants, c'est une course pour rattraper Amazon et Walmart ", dit Gauri.</p>
+            <span class="english-block">As it stands, the experts see no clear winner in the race for speed, though the competition could put smaller rivals such as Target under increasing pressure, note Hou and Gauri. "For other retailers, it is a race to catch up to Amazon and Walmart," says Gauri.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="295.0" data-end="300.0">
+            <p class="french-block">Pourquoi les petites voitures décollent- elles en Europe ?</p>
+            <span class="english-block">Why tiny cars are taking off across Europe</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="300.0" data-end="305.0">
+            <p class="french-block">Pourquoi manque-t-il de mécaniciens d'ascenseurs magiques ?</p>
+            <span class="english-block">Why is there a shortage of 'wizard' elevator mechanics?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="305.0" data-end="310.0">
+            <p class="french-block">Les pirates pourraient prendre le contrôle de votre voiture ?</p>
+            <span class="english-block">Could hackers take control of your car?</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
