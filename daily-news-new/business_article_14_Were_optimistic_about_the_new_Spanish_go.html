@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>We're optimistic about the new Spanish government</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">business</div>
+        <h1>We're optimistic about the new Spanish government</h1>
+        <div class="meta-info">
+            <span>📅 Mon, 21 Dec 2026 00:27:51 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c607441zejvjo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Some think the new administration will be good for the economy, but others say it is too right wing.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Francisca Sanabria et Francisco Giménez espèrent que le nouveau gouvernement facilitera la gestion des affaires</p>
+            <span class="english-block">Francisca Sanabria and Francisco Giménez hope the new government will make it easier to run a business</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Francisco Giménez fait un espresso tandis que sa femme, Francisca Sanabria, met les derniers touches à la gamme de gâteaux et de tartes proposés sur le comptoir de leur café dans le nord-est de Madrid.</p>
+            <span class="english-block">Francisco Giménez is making an espresso while his wife, Francisca Sanabria, puts the finishing touches to the array of cakes and tarts on offer on the counter of their café in northeastern Madrid.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Le couple paraguayen vit en Espagne depuis plus de deux décennies et a créé le café Arbetana il y a trois ans.</p>
+            <span class="english-block">The Paraguayan couple have been in Spain for more than two decades and they set up the Arbetana coffee shop three years ago.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Ils pensent que les impôts, la bureaucratie et le coût élevé de la vie ont tous entravé la gestion de leur entreprise, mais Giménez et Sanabria ont été encouragés par la victoire du Parti populaire conservateur (PP) aux élections générales du 29 novembre.</p>
+            <span class="english-block">They believe taxes, red tape and the high cost of living have all hindered the running of their business. But Giménez and Sanabria have been heartened by the victory of the conservative People's Party (PP) in the 29 November general election.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">"Nous sommes optimistes quant au nouveau gouvernement, parce qu'il parle de réduire la somme que les travailleurs indépendants doivent payer dans les cotisations de sécurité sociale", dit Sanabria.</p>
+            <span class="english-block">"We're optimistic about the new government, because they're talking about reducing how much self-employed workers have to pay in social security contributions," says Sanabria.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Le jazz jaunty d'Ella Fitzgerald joue en arrière-plan, soulignant son humeur. " Et nous espérons que, avec le nouveau gouvernement, les choses seront plus faciles en matière d'impôts. "</p>
+            <span class="english-block">The jaunty jazz of Ella Fitzgerald plays in the background, underlining her mood. "And we are hoping that with the new government things will be easier when it comes to taxes."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Elle souligne également la hausse des prix des aliments de base, en particulier des œufs, que son entreprise utilise en grande quantité.</p>
+            <span class="english-block">She also points to the spiralling prices of food staples, particularly eggs, which her business uses in large quantities.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">"Le nouveau gouvernement a dit qu'il allait réduire le coût des produits de base", dit-elle.</p>
+            <span class="english-block">"The new government has said it's going to reduce the cost of basic products," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Le gagnant du vote espagnol s'engage à gouverner mais ne s'accroche pas au pouvoir à tout prix</p>
+            <span class="english-block">Spain's vote-winner vows to govern but not cling to power at all costs</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Ce que l'élection espagnole signifie pour l'Europe</p>
+            <span class="english-block">What Spain's election means for Europe</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">L'élection a mis fin à huit ans de gouvernement dirigé par le socialiste Pedro Sánchez. Avec le PP d'Alberto Núñez Feijóo qui devrait prendre ses fonctions dans les prochaines semaines, probablement en coalition avec l'ultra-droite Vox, le pays fait face à un changement politique majeur.</p>
+            <span class="english-block">The election has brought to an end eight years of government led by the Socialist Pedro Sánchez. With the PP of Alberto Núñez Feijóo expected to take office in the coming weeks, probably in coalition with the ultra-right Vox, the country is facing a major political shift.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Les négociations pour former la nouvelle administration sont toujours en cours, mais Núñez Feijóo promettant de " tourner la page " sur l'héritage global de Sánchez, la politique économique du gouvernement devrait également changer de cap.</p>
+            <span class="english-block">Negotiations to form the new administration are still underway, but with Núñez Feijóo promising to "turn the page" on Sánchez's overall legacy, government economic policy is also expected to change tack.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Ces dernières années, l'économie espagnole a dépassé celle de ses voisins.</p>
+            <span class="english-block">In recent years, the Spanish economy has outperformed those of its neighbours. GDP growth in 2026 is expected to equal that of France, Germany and Italy combined, a recurrent trend in recent years.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">La création d'emplois a été forte, le taux de chômage notoirement obstiné du pays étant tombé en dessous de 10% pour la première fois depuis 2008, l'année dernière, bien qu'il ait légèrement augmenté depuis.</p>
+            <span class="english-block">Job creation has been strong, with the country's notoriously stubborn unemployment rate dropping below 10% for the first time since 2008 last year, although rising slightly since. In 2024, Spain topped The Economist's ranking of best-performing major economies (last year it was fourth).</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"D'un point de vue macroéconomique, l'économie se porte très bien", dit Judith Arnal, chercheuse principale au think tank de l'Institut royal d'Elcano. " Mais si on entre dans les détails, et qu'on regarde la composition de cette croissance, et qu'on regarde ensuite les différents embouteillages et les défis qui s'accumulent, alors l'image devient plus nuancée".</p>
+            <span class="english-block">"From a macro-economic perspective, the economy is doing very well," says Judith Arnal, senior research fellow at the Elcano Royal Institute think tank. "But then if one goes into the details, and one looks at the composition of that growth, and then one looks at the different bottlenecks and challenges that are accumulating, then the picture becomes more nuanced."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Arnal considère la crise du logement, qui a déclenché une vague de manifestations et puis les élections anticipées, comme un de ces défis.</p>
+            <span class="english-block">Arnal identifies the housing crisis, which triggered a wave of protests and then the snap election, as one such challenge. Soaring rents in towns and cities across the country are forcing millions of Spaniards to pay a high portion of their income on accommodation.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">La faible productivité est un autre problème, Arnal soulignant un modèle économique étendu caractérisé par un emploi élevé qui a été motivé par l'arrivée de 1,5 million de migrants depuis 2023.</p>
+            <span class="english-block">Low productivity is another problem, with Arnal pointing to an extensive economic model characterised by high employment which has been driven by the arrival of 1.5 million migrants since 2023.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">En attendant, la récente forte inflation a été exacerbée par des salaires chroniquement bas.</p>
+            <span class="english-block">Meanwhile, recent high inflation has been exacerbated by chronically low wages.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Alberto Núñez Feijóo s'est engagé à un grand programme de construction de maisons</p>
+            <span class="english-block">Alberto Núñez Feijóo has pledged a big programme of house building</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">L'approche de Núñez Feijóo à la crise du logement indique un décalage clair de son prédécesseur. Sánchez a tenté d'intervenir sur le marché du logement, par exemple en introduisant la possibilité d'un plafond de loyer dans les zones urbaines où les coûts sont considérés comme excessifs  une réforme qui n'a été mise en œuvre que dans certaines régions du nord de l'Espagne.</p>
+            <span class="english-block">Núñez Feijóo's approach to the housing crisis signals a clear move away from his predecessor. Sánchez attempted to intervene in the housing market, for example introducing the possibility of a rent cap in urban areas where costs are deemed excessive – a reform that has only been implemented in some areas of northern Spain.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Les conservateurs de Núñez Feijóo ont par contre qualifié ces mesures de contre-productives, promettant de se concentrer sur l'offre en construisant un million de maisons pendant cette législature, objectif que les analystes considèrent comme extrêmement ambitieux compte tenu du délai et des obstacles tels que les exigences de ré-zonage des terres.</p>
+            <span class="english-block">By contrast, Núñez Feijóo's conservatives have described such measures as counterproductive. Instead, they are promising to focus on supply by building a million homes during this legislature, a target analysts see as extremely ambitious given the timeframe and obstacles such as land re-zoning requirements.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Jordi Gual, de l'IESE Business School, qualifie l'administration de Sánchez sortante d'un gouvernement classique de gauche du centre-ville à forte taxe et à fort dépense.</p>
+            <span class="english-block">Jordi Gual, of the IESE Business School, characterises the outgoing Sánchez administration as a classic high-tax, high-spending left-of-centre government. He expects Núñez Feijóo to "aim at fiscal consolidation, at making sure that spending is revised downwards and also that the tax burden is diminished".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Le chef conservateur lui-même a promis de " réduire la pression budgétaire afin d'améliorer le pouvoir d'achat des Espagnols ".</p>
+            <span class="english-block">The conservative leader himself has promised "to reduce the fiscal pressure in order to improve the buying power of Spaniards".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Il a proposé notamment de réduire les coûts de la sécurité sociale des travailleurs indépendants, d'introduire des allégements fiscaux pour les familles et de réduire les impôts sur les factures d'électricité, et a promis de supprimer la TVA sur les produits alimentaires de base tant que l'inflation, actuellement de 4%, restera au-dessus de la moyenne européenne.</p>
+            <span class="english-block">Specifically, he has proposed reducing social security costs for self-employed workers, introducing tax breaks for families and a reduction in taxes on electricity bills. Additionally, he has promised to eliminate VAT on food staples as long as inflation, currently at 4%, remains above the European average.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Ces mesures, a déclaré Núñez Feijóo, seront introduites après un audit des finances publiques, que son parti a accusé à plusieurs reprises le gouvernement sortant de ne pas rendre transparent.</p>
+            <span class="english-block">Such measures, Núñez Feijóo has said, will be introduced after an audit has been carried out on public finances, which his party has repeatedly accused the outgoing government of failing to make transparent.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">À cet égard, il semble y avoir une large harmonie entre le conservateur et son partenaire de coalition, Vox, qui a fait de la réduction des impôts et des règlements un thème central de sa campagne électorale.</p>
+            <span class="english-block">In this regard, there would seem to be a broad alignment between the conservative and his expected coalition partner, Vox, which made the cutting of taxes and regulations a central theme of its election campaign.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">"L'agenda de la déréglementation de l'extrême droite n'est pas en contradiction avec la droite modérée", dit Gual. "Beaucoup d'entrepreneurs et d'entrepreneurs en Espagne pensent que nous sommes surréglementés".</p>
+            <span class="english-block">"The de-regulation agenda of the extreme right is not something which is out of line with the moderate right," says Gual. "Many entrepreneurs and business people in Spain think that we are over-regulated."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Les propriétaires d'entreprises comme Francisca Sarabia et Francisco Giménez sont d'accord, en soulignant par exemple les trois années qu'ils ont mises à formaliser leur licence d'établissement.</p>
+            <span class="english-block">Business owners like Francisca Sarabia and Francisco Giménez agree, pointing, for example, to the three years it has taken them to formalise their establishment's licence.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Au début de la campagne électorale, Núñez Feijóo a parlé de la nécessité pour les Espagnols de faire des "sacrifices" sous son futur gouvernement, ce que beaucoup ont interprété comme un code de réduction des dépenses.</p>
+            <span class="english-block">However, a less predictable area of policy is public expenditure. Early in the election campaign, Núñez Feijóo talked about the need for Spaniards to make "sacrifices" under his future government, which many interpreted as code for spending cuts.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Vox a pris une position plus stridente, ce qui reflète son admiration pour le président ultra-libéral argentin Javier Milei, qui a porté sa marque de commerce "sauvette à chaîne" aux finances publiques du pays.</p>
+            <span class="english-block">Vox has taken a more strident line, reflecting its admiration for Argentina's ultra-liberal President Javier Milei, who has taken his trademark "chainsaw" to the country's public finances.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Le porte-parole économique de l'extrême droite, José María Figaredo, a souligné la nécessité de ce qu'il a appelé des " coupes modérées " d'une valeur de 112 milliards d'euros (120 milliards de dollars; 94 milliards de livres sterling), l'équivalent de l'ensemble du budget de la santé du pays.</p>
+            <span class="english-block">The far-right party's economic spokesman, José María Figaredo, has outlined the need for what he called "moderate cuts" worth €112bn ($120bn; £94bn), the equivalent of the country's entire healthcare budget.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">"Cela ferait faillite du modèle social de notre pays", déclare à la BBC Carlos Gutiérrez, secrétaire fédéral aux études du syndicat des Comisiones Obreras (CCOO).</p>
+            <span class="english-block">"This would bankrupt our country's social model," Carlos Gutiérrez, confederal secretary for studies for the Comisiones Obreras (CCOO) labour union, tells the BBC.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">"Nous avons vu en 2008 que des coupes de 40 milliards d'euros à notre modèle social nous ont conduits au taux de chômage le plus élevé jamais enregistré [27%], à une crise économique et à une récession majeure".</p>
+            <span class="english-block">"We saw in 2008 that cuts of €40bn to our social model led us to the highest ever jobless rate [27%] and into an economic crisis and major recession."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Arnal dit que les finances publiques offrent peu de marge pour des coupes, sans parler de coupes à une telle échelle.</p>
+            <span class="english-block">Arnal says that the public finances provide little margin for cuts, let alone ones on such a scale. Vox's ambitions in this area are likely to end up being sidelined anyway due to the new government's makeup.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Le PP devrait contrôler les portefeuilles gouvernementaux liés à l'économie et les candidats présents à la prochaine présidence sont des personnalités relativement orthodoxes du monde des finances publiques et des banques privées en Europe et en Espagne.</p>
+            <span class="english-block">The PP is expected to control government portfolios linked to the economy and the candidates seen to be in the running to become the next economy minister are relatively orthodox figures from the world of European and Spanish public finances and private banking.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Le parti d'extrême droite Vox, dirigé par Santiago Abascal, veut déporter les migrants</p>
+            <span class="english-block">The far-right Vox party, led by Santiago Abascal, wants to deport migrants</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Dans le même temps, le domaine de politique de l'administration Núñez Feijóo qui sera le plus surveillé en Europe sera l'immigration.</p>
+            <span class="english-block">Meanwhile, the policy area of the Núñez Feijóo administration that will be most closely watched around Europe will be immigration.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Le PP a promis de prendre une position beaucoup plus sévère sur cette question que le gouvernement de Sánchez, qui a légalisé le statut de plusieurs centaines de milliers de migrants cette année.</p>
+            <span class="english-block">The PP has promised to take a much tougher line on this issue than the government of Sánchez, which legalised the status of several hundred thousand migrants this year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Les propositions de Vox sont cependant plus radicales que celles des conservateurs. Elles incluent la "rémigration"  c'est-à-dire la déportation des migrants jugés ne contribuant pas à l'économie.</p>
+            <span class="english-block">However, Vox's proposals are more radical than those of the conservatives. They include "remigration" – that is, deporting migrants deemed not to be contributing to the economy. In addition, there is "national priority" – whereby Spaniards would receive access to public services ahead of foreigners.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">Les deux propositions ont été posées en question tant sur leur légalité que sur leur logique économique.</p>
+            <span class="english-block">Both proposals have faced questions regarding their legality as well as their economic logic.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">Le président de l'association espagnole des employeurs, Antonio Garamendi, a ouvertement interrogé Vox sur ses plans de déportation, en disant: "Vous ne pouvez pas confondre les travailleurs qui ont des droits et une dignité de personne avec des criminels".</p>
+            <span class="english-block">The president of the Spanish employers' association, Antonio Garamendi, openly queried Vox's deportation plans, warning: "You cannot confuse workers who have rights, and dignity as people, with criminals".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Beaucoup pourrait dépendre de Vox pour assurer le contrôle des ministères qui contrôlent l'immigration.</p>
+            <span class="english-block">Much could depend on whether Vox is able to secure control of ministerial departments that control immigration.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Cependant, Arnal voit l'ultra-droite se battre pour suivre ses idées de ligne dure.</p>
+            <span class="english-block">However, Arnal sees the ultra-right struggling to follow through on its hardline ideas.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">"Je ne vois pas comment [les expulsions massives] peuvent être appliquées et, en effet, cela aurait un impact économique majeur en Espagne parce qu'il y aurait des entreprises qui ne seraient pas en mesure de couvrir leurs besoins", dit-elle.</p>
+            <span class="english-block">"I don't see how [mass deportations] can be enforced and, indeed, that would have a major economic impact in Spain because there would be companies that wouldn't be able to cover their needs," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">" Il y a beaucoup de personnes âgées qui comptent sur des migrants illégaux pour obtenir des soins, ajoute- t- elle. " C'est un exemple, mais nous pouvons en penser beaucoup d'autres dans l'économie. "</p>
+            <span class="english-block">"There are many elderly people who rely on illegal migrants for care services," she adds. "That's one example, but we can think of many others in the economy."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Les élections récentes ont marqué un changement politique sismique, avec la droite radicale susceptible d'entrer au gouvernement pour la première fois en un demi-siècle de démocratie espagnole.</p>
+            <span class="english-block">The recent election marked a seismic political shift, with the radical right likely to enter government for the first time in half a century of Spanish democracy. The big question now is whether the economy is also facing a dramatic change.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">Plus de détoilés, plus de guerres commerciales: les problèmes auxquels est confrontée l'industrie californienne du vin</p>
+            <span class="english-block">More teetotallers, more trade wars - the woes facing California's wine industry</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="235.0" data-end="240.0">
+            <p class="french-block">Guitar wars - la bataille transatlantique sur le Stratocaster</p>
+            <span class="english-block">Guitar wars - the transatlantic battle over the Stratocaster</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="240.0" data-end="245.0">
+            <p class="french-block">San Francisco connaît un boom de l'IA, mais les craintes d'un crash augmentent.</p>
+            <span class="english-block">San Francisco is enjoying an AI boom, but worries about a crash are growing</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="245.0" data-end="250.0">
+            <p class="french-block">Éliminée par un ouragan, cette communauté américaine est maintenant un géant de l'énergie mondiale.</p>
+            <span class="english-block">Wiped out by a hurricane, this US community is now a global energy giant</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
