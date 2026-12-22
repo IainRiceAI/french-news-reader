@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>'They could end up being your boss': The risks and rewards of workplace romances</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">business</div>
+        <h1>'They could end up being your boss': The risks and rewards of workplace romances</h1>
+        <div class="meta-info">
+            <span>📅 Tue, 22 Dec 2026 00:01:13 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cqlymmdy7djko?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Many relationships start at work, despite there being a host of emotional and professional risks.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">James Emmanuel Alo dit que avoir une relation au travail lui a appris "beaucoup de choses sur les limites professionnelles"</p>
+            <span class="english-block">James Emmanuel Alo says having a workplace relationship taught him "a lot about professional boundaries"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Rencontrer ton ex peut être ton pire cauchemar, mais pour certains, c'est leur 9 à 5.</p>
+            <span class="english-block">Bumping into your ex might be your worst nightmare, but for some it's their nine to five.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Il y a quelques années, James Emmanuel Alo a dû faire face à une dure vérification de la réalité quand sa romance au travail a pris fin mais il a dû continuer à travailler avec son ancien partenaire.</p>
+            <span class="english-block">A few years ago, James Emmanuel Alo faced a harsh reality check when his workplace romance ended but he had to continue working with his former partner.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Le jeune homme de 25 ans, directeur de projet dans le secteur de l'assurance, a déclaré qu'il n'y avait pas de mal entre le couple, qui était sorti depuis six mois et travaillait dans différents départements.</p>
+            <span class="english-block">The 25-year-old, a project manager in the insurance sector, said there was no bad blood between the couple, who had gone out for six months and worked in different departments.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Mais la plupart des informations dont il avait besoin pour faire son travail lui étaient fournies par son équipe, ce qui signifie qu'ils devaient interagir fréquemment ce qui pourrait être "incômodant".</p>
+            <span class="english-block">But much of the information he needed to do his job was supplied by her team, meaning they had to interact frequently which could be "uncomfortable".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">James et son ex ne travaillent plus dans le même cabinet, mais le Londonien dit que la situation lui a appris "beaucoup de choses sur les limites professionnelles".</p>
+            <span class="english-block">James and his ex no longer work at the same firm but the Londoner says the situation taught him "a lot about professional boundaries".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">"Le lieu de travail est définitivement destiné au travail et tout ce que vous faites en dehors du travail devrait être séparé", dit- il, ajoutant qu'il évitera pour l'instant les relations de bureau.</p>
+            <span class="english-block">"The workplace is definitely for work and whatever you do outside of work should be separate," he says, adding he'll steer clear of office relationships for now.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">"On ne sait jamais, cette personne pourrait finir par être son patron".</p>
+            <span class="english-block">"You never know, that person could end up being your boss."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Le patron de Nvidia, Jensen Huang, a dû démissionner à cause de deux affaires extraconjugales, l'une avec un employé.</p>
+            <span class="english-block">Nvidia boss Jensen Huang had to step down because of two extramarital affairs, one with an employee</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Les relations au travail peuvent être un champ de mines émotionnel, mais elles peuvent aussi avoir des répercussions professionnelles.</p>
+            <span class="english-block">Workplace relationships can be an emotional minefield, but they may also have professional repercussions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Bien que vous n'ayez pas l'obligation légale de déclarer une relation amoureuse, de nombreux employeurs ont des politiques qui obligent le personnel à le faire pour éviter les conflits d'intérêts potentiels.</p>
+            <span class="english-block">While you are not legally required to declare an office romance, many employers have policies that oblige staff to do so to avoid potential conflicts of interest.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Ces dernières années, une série de PDG, dont le patron de l'astronome Andy Byron, Steve Easterbrook de McDonald's et Jensen Huang de Nvidia, ont perdu leur emploi suite à des entraves avec des employés qui ont enfreint les règles de l'entreprise, bien que Huang ait été réintégré plus tard.</p>
+            <span class="english-block">In recent years, a spate of chief executives including Astronomer boss Andy Byron, McDonald's Steve Easterbrook and Nvidia's Jensen Huang have lost their jobs following entanglements with employees that broke company rules, although Huang was later reinstated.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Cela dit, les adultes britanniques sont encore plus susceptibles de rencontrer un partenaire romantique au travail que par l'intermédiaire d'amis ou d'applications de rencontres, selon un récent sondage YouGov, externe.</p>
+            <span class="english-block">That being said, UK adults are still more likely to meet a romantic partner at work than through friends or dating apps, a recent YouGov survey suggests, external.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Ollie et Lauren se sont rencontrées en travaillant dans le secteur des communications.</p>
+            <span class="english-block">Ollie and Lauren met while working in the communications sector</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Pour certains, comme Lauren Holbrook, 31 ans, et son fiancé Ollie, 40, cela peut mener à des relations durables et fructueuses.</p>
+            <span class="english-block">For some, like Lauren Holbrook, 31, and her fiancé Ollie, 40, it can lead to successful long-lasting relationships.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Le couple basé à Gloucester s'est rencontré alors qu'il travaillait pour une entreprise de communication pendant la pandémie de Covid-19 et était ami pendant un an avant de sortir ensemble.</p>
+            <span class="english-block">The Gloucester-based couple met while working for a communications firm during the Covid-19 pandemic and were friends for a year before dating.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Ollie dit que c'était bien, car " nous nous étions déjà vus avant de sortir ensemble, et nous savions à quoi nous allions. "</p>
+            <span class="english-block">This was good, says Ollie, because "we'd seen every version of each other before we started dating. We kind of knew what we were going in for".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Les couples qui travaillent ensemble passent peut-être trop de temps ensemble ou se disputent en privé.</p>
+            <span class="english-block">Couples who work together can find themselves spending too much time together or bringing private arguments into the office.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Mais Ollie pense que cela a aidé les carrières du couple, car ils pouvaient s'utiliser les uns les autres comme un support lors de problèmes de travail.</p>
+            <span class="english-block">But Ollie feels it helped the couple's careers, as they could use each other as a sounding board when going through work problems. Lauren would also travel as part of her job, which gave the couple time apart when needed.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Beaucoup de romans de bureau ne durent pas à cause de la pression qu'ils exercent sur les couples, il est donc important de garder votre vie personnelle et professionnelle aussi séparée que possible, dit Jo Hemmings, conseillère en relations.</p>
+            <span class="english-block">Many office romances don't last because of the pressure it puts on couples, so it is important to keep your personal and professional lives as separate as possible, says relationship counsellor Jo Hemmings.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Elle conseille de toujours déclarer une relation de travail à votre département des ressources humaines une fois qu'elle devient "sérieuse", même si votre entreprise n'a pas de politique à ce sujet.</p>
+            <span class="english-block">You should always declare a workplace relationship to your HR department once it becomes "serious", even if your company doesn't have a policy on it, she advises.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Si vous ne le faites pas, les collègues peuvent penser qu'il y a un favoritisme ou le juger inapproprié, surtout si les personnes dans la relation sont à différents niveaux d'ancienneté.</p>
+            <span class="english-block">If you don't, colleagues may feel there is favouritism or deem it inappropriate, particularly if the people in the relationship are at different levels of seniority.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Cependant, Hemmings met également en garde contre l'action trop rapide.</p>
+            <span class="english-block">However, Hemmings also warns against acting too quickly.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">"Vous ne voulez pas révéler une relation un lundi qui se termine un vendredi parce que c'est difficile pour tout le monde".</p>
+            <span class="english-block">"You don't want to reveal a relationship on a Monday that ends by a Friday because that's just difficult for everybody."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Lauren et Ollie, qui étaient au même niveau dans l'entreprise, ne savaient pas que leur employeur avait une politique sur les relations de bureau mais ont décidé de divulguer leur politique quand même après quatre mois de mariage.</p>
+            <span class="english-block">Lauren and Ollie, who were at the same level in the firm, weren't aware of their employer having a policy on office relationships but decided to disclose theirs anyway after four months of being together.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Le couple, qui ne travaille plus dans la même entreprise, a dit à ses managers et tout le monde était heureux pour eux, dit Ollie.</p>
+            <span class="english-block">The couple, who no longer work at the same company, told their managers and everybody was happy for them, Ollie says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Kelly King est maintenant créatrice de contenu à temps plein, et son fiancé AJ Mejia est en formation pour devenir pilote.</p>
+            <span class="english-block">Kelly King is now a full-time content creator, and her fiancé AJ Mejia is training to be a pilot</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Kelly King, 28 ans, et son partenaire AJ Mejia, 29 ans, se sont rencontrés alors qu'ils travaillaient dans une entreprise de services informatiques aux États-Unis qui avait une politique stricte de non-dating.</p>
+            <span class="english-block">But not everyone is so lucky. Kelly King, 28, and her partner AJ Mejia, 29, met while working at an IT staffing and services company in the US which had a strict no dating policy.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Malgré cela, le couple a commencé à se voir et a déclaré la relation dans les quatre mois - bien que Kelly dit que ce n'était pas une décision facile.</p>
+            <span class="english-block">Despite this, the couple started seeing each other and declared the relationship within four months - although Kelly says it wasn't an easy decision.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">" Je pense que la grande partie de mon hésitation était que j'avais travaillé si dur pour construire ma carrière là-bas, et je ne voulais pas que une relation qui ne fonctionnerait pas changeait mes sentiments pour un travail et un lieu de travail que j'aimais. "</p>
+            <span class="english-block">"I think a big part of my hesitation was that I had worked so hard to build my career there, and I didn't want a relationship that might not work out to change how I felt about a job and workplace I loved."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Une fois que le couple a dit HR, la société a accepté la relation, mais cela est venu au détriment de la progression de carrière d'AJ.</p>
+            <span class="english-block">Once the couple had told HR, the company agreed to the relationship, but it came at the expense of AJ's career progression.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Il travaillait alors comme recruteur mais n'a pas été autorisé à passer à un poste de directeur de compte - la prochaine étape à l'entreprise - car Kelly occupait déjà le même poste.</p>
+            <span class="english-block">He was working as a recruiter at the time but was not allowed to move into an account manager role - the next step up at the company - as Kelly already held the same position.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Cependant, le couple dit qu'il n'a aucun regret car ils sont maintenant fiancés et ont depuis quitté l'entreprise pour poursuivre d'autres ambitions, Kelly travaillant comme créateur de contenu à temps plein et AJ formant à être pilote.</p>
+            <span class="english-block">However, the couple say they have no regrets as they are now engaged and have since left the company to pursue other ambitions, with Kelly working as a full-time content creator and AJ training to be a pilot.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Oli McCann, partenaire du cabinet d'avocats AfterAthena, dit qu'il est très important que les couples se comportent professionnellement au bureau et soient conscients des règles de conduite.</p>
+            <span class="english-block">Oli McCann, a partner at employment law firm AfterAthena, says it's very important for couples to behave professionally in the office and be mindful of any rules around conduct.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">"Soyez respectueux de ce que les autres pensent des expressions d'affection, y compris des relations d'équipe ou de travail".</p>
+            <span class="english-block">"Be respectful of how others may feel regarding shows of affection - this includes team or work socials."</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
