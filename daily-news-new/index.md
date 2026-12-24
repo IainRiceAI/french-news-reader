@@ -1,183 +1,183 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-12-23 06:01:22  
+Generated on: 2026-12-24 06:01:29  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **'He was Hollywood': Showbiz mourns Clint Eastwood after his death at 96**
-   - **Published:** Wed, 23 Dec 2026 04:51:32 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_He_was_Hollywood_Showbiz_mourns_Clint_Ea.md](top-stories_article_1_He_was_Hollywood_Showbiz_mourns_Clint_Ea.md)
+1. **Two-day Christmas ceasefire between Ukraine and Russia appears to hold**
+   - **Published:** Thu, 24 Dec 2026 05:21:40 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_Two-day_Christmas_ceasefire_between_Ukra.md](top-stories_article_1_Two-day_Christmas_ceasefire_between_Ukra.md)
 
-2. **Clint Eastwood: The Man With No Name who became a giant of American cinema**
-   - **Published:** Wed, 23 Dec 2026 02:27:39 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_Clint_Eastwood_The_Man_With_No_Name_who_.md](top-stories_article_2_Clint_Eastwood_The_Man_With_No_Name_who_.md)
+2. **Drone restrictions introduced at over 150 UK defence sites**
+   - **Published:** Thu, 24 Dec 2026 00:00:08 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_Drone_restrictions_introduced_at_over_15.md](top-stories_article_2_Drone_restrictions_introduced_at_over_15.md)
 
-3. **Trump confirms deal to sell historic property near White House to his library foundation**
-   - **Published:** Wed, 23 Dec 2026 01:08:35 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Trump_confirms_deal_to_sell_historic_pro.md](top-stories_article_3_Trump_confirms_deal_to_sell_historic_pro.md)
+3. **Who died in 2026? Notable deaths of the year**
+   - **Published:** Thu, 24 Dec 2026 00:09:06 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_Who_died_in_2026_Notable_deaths_of_the_y.md](top-stories_article_3_Who_died_in_2026_Notable_deaths_of_the_y.md)
 
-4. **An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?**
-   - **Published:** Wed, 23 Dec 2026 00:36:26 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_An_uncontacted_tribe_has_emerged_from_th.md](top-stories_article_4_An_uncontacted_tribe_has_emerged_from_th.md)
+4. **The complicated politics of Clint Eastwood**
+   - **Published:** Wed, 23 Dec 2026 22:56:45 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_The_complicated_politics_of_Clint_Eastwo.md](top-stories_article_4_The_complicated_politics_of_Clint_Eastwo.md)
 
-5. **Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire**
-   - **Published:** Wed, 23 Dec 2026 03:54:52 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_Russian_air_strikes_kill_at_least_seven_.md](top-stories_article_5_Russian_air_strikes_kill_at_least_seven_.md)
+5. **US and China agree to extend trade truce by six months**
+   - **Published:** Thu, 24 Dec 2026 04:50:47 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_US_and_China_agree_to_extend_trade_truce.md](top-stories_article_5_US_and_China_agree_to_extend_trade_truce.md)
 
-6. **No immediate plan for further military action in Iran, says Trump after Eisenkot meeting**
-   - **Published:** Wed, 23 Dec 2026 02:16:02 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_No_immediate_plan_for_further_military_a.md](top-stories_article_6_No_immediate_plan_for_further_military_a.md)
+6. **Inside King's choice to deliver 'personal' Christmas message from Highgrove**
+   - **Published:** Wed, 23 Dec 2026 22:00:01 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Inside_Kings_choice_to_deliver_personal_.md](top-stories_article_6_Inside_Kings_choice_to_deliver_personal_.md)
 
-7. **Teenager found with fatal stab wounds after crash**
-   - **Published:** Tue, 22 Dec 2026 17:14:37 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_Teenager_found_with_fatal_stab_wounds_af.md](top-stories_article_7_Teenager_found_with_fatal_stab_wounds_af.md)
+7. **Final and biggest supermoon of 2026 brightens night sky around the world**
+   - **Published:** Thu, 24 Dec 2026 02:24:17 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Final_and_biggest_supermoon_of_2026_brig.md](top-stories_article_7_Final_and_biggest_supermoon_of_2026_brig.md)
 
-8. **Meteor showers and a double rainbow - your most stunning weather photos of 2026**
-   - **Published:** Wed, 23 Dec 2026 00:10:34 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_Meteor_showers_and_a_double_rainbow_-_yo.md](top-stories_article_8_Meteor_showers_and_a_double_rainbow_-_yo.md)
+8. **Singapore bus driver 'looking for aliens' shot by police after dramatic expressway chase**
+   - **Published:** Thu, 24 Dec 2026 04:06:39 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_Singapore_bus_driver_looking_for_aliens_.md](top-stories_article_8_Singapore_bus_driver_looking_for_aliens_.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Trump confirms deal to sell historic property near White House to his library foundation**
-   - **Published:** Wed, 23 Dec 2026 01:08:35 GMT
-   - **Read Parallel Translation:** [world_article_9_Trump_confirms_deal_to_sell_historic_pro.md](world_article_9_Trump_confirms_deal_to_sell_historic_pro.md)
+1. **Russian strikes kill at least 14 in Ukraine as Christmas ceasefire approaches**
+   - **Published:** Wed, 23 Dec 2026 18:43:15 GMT
+   - **Read Parallel Translation:** [world_article_9_Russian_strikes_kill_at_least_14_in_Ukra.md](world_article_9_Russian_strikes_kill_at_least_14_in_Ukra.md)
 
-2. **No immediate plan for further military action in Iran, says Trump after Eisenkot meeting**
-   - **Published:** Wed, 23 Dec 2026 02:16:02 GMT
-   - **Read Parallel Translation:** [world_article_10_No_immediate_plan_for_further_military_a.md](world_article_10_No_immediate_plan_for_further_military_a.md)
+2. **US and China agree to extend trade truce by six months**
+   - **Published:** Thu, 24 Dec 2026 04:50:47 GMT
+   - **Read Parallel Translation:** [world_article_10_US_and_China_agree_to_extend_trade_truce.md](world_article_10_US_and_China_agree_to_extend_trade_truce.md)
 
-3. **Russian air strikes kill at least seven in Ukraine on eve of Christmas ceasefire**
-   - **Published:** Wed, 23 Dec 2026 03:54:52 GMT
-   - **Read Parallel Translation:** [world_article_11_Russian_air_strikes_kill_at_least_seven_.md](world_article_11_Russian_air_strikes_kill_at_least_seven_.md)
+3. **Musk's SpaceX says it restricted Starlink in Ukraine over drone use**
+   - **Published:** Wed, 23 Dec 2026 23:54:02 GMT
+   - **Read Parallel Translation:** [world_article_11_Musks_SpaceX_says_it_restricted_Starlink.md](world_article_11_Musks_SpaceX_says_it_restricted_Starlink.md)
 
-4. **An uncontacted tribe has emerged from the Amazon in Brazil. What should happen now?**
-   - **Published:** Wed, 23 Dec 2026 00:36:26 GMT
-   - **Read Parallel Translation:** [world_article_12_An_uncontacted_tribe_has_emerged_from_th.md](world_article_12_An_uncontacted_tribe_has_emerged_from_th.md)
+4. **Severe weather sweeps across US on busiest travel day before Christmas**
+   - **Published:** Thu, 24 Dec 2026 01:46:12 GMT
+   - **Read Parallel Translation:** [world_article_12_Severe_weather_sweeps_across_US_on_busie.md](world_article_12_Severe_weather_sweeps_across_US_on_busie.md)
 
 ---
 
 ### Section: BUSINESS
 
-1. **'Dunesday' lifts Hollywood box office past $10bn for first time since pandemic**
-   - **Published:** Wed, 23 Dec 2026 03:03:02 GMT
-   - **Read Parallel Translation:** [business_article_13_Dunesday_lifts_Hollywood_box_office_past.md](business_article_13_Dunesday_lifts_Hollywood_box_office_past.md)
+1. **US and China agree to extend trade truce by six months**
+   - **Published:** Thu, 24 Dec 2026 04:50:47 GMT
+   - **Read Parallel Translation:** [business_article_13_US_and_China_agree_to_extend_trade_truce.md](business_article_13_US_and_China_agree_to_extend_trade_truce.md)
 
-2. **Festive 1p supermarket veg sale causes farmer fury**
-   - **Published:** Tue, 22 Dec 2026 15:02:11 GMT
-   - **Read Parallel Translation:** [business_article_14_Festive_1p_supermarket_veg_sale_causes_f.md](business_article_14_Festive_1p_supermarket_veg_sale_causes_f.md)
+2. **Pet owners given more information on vet costs as reforms kick in**
+   - **Published:** Wed, 23 Dec 2026 15:14:00 GMT
+   - **Read Parallel Translation:** [business_article_14_Pet_owners_given_more_information_on_vet.md](business_article_14_Pet_owners_given_more_information_on_vet.md)
 
-3. **China and EU criticise US move to restrict AI chip exports**
-   - **Published:** Tue, 22 Dec 2026 14:38:28 GMT
-   - **Read Parallel Translation:** [business_article_15_China_and_EU_criticise_US_move_to_restri.md](business_article_15_China_and_EU_criticise_US_move_to_restri.md)
+3. **South Korea's 'divorce of the century' closes as court confirms $700m settlement**
+   - **Published:** Thu, 24 Dec 2026 03:20:17 GMT
+   - **Read Parallel Translation:** [business_article_15_South_Koreas_divorce_of_the_century_clos.md](business_article_15_South_Koreas_divorce_of_the_century_clos.md)
 
-4. **UK government borrows less than expected in November**
-   - **Published:** Tue, 22 Dec 2026 10:32:49 GMT
-   - **Read Parallel Translation:** [business_article_16_UK_government_borrows_less_than_expected.md](business_article_16_UK_government_borrows_less_than_expected.md)
+4. **Why new US chip controls will be all but impossible to enforce**
+   - **Published:** Wed, 23 Dec 2026 09:57:01 GMT
+   - **Read Parallel Translation:** [business_article_16_Why_new_US_chip_controls_will_be_all_but.md](business_article_16_Why_new_US_chip_controls_will_be_all_but.md)
 
 ---
 
 ### Section: TECHNOLOGY
 
-1. **Why TV prices are beating inflation**
+1. **Musk's SpaceX says it restricted Starlink in Ukraine over drone use**
+   - **Published:** Wed, 23 Dec 2026 23:54:02 GMT
+   - **Read Parallel Translation:** [technology_article_17_Musks_SpaceX_says_it_restricted_Starlink.md](technology_article_17_Musks_SpaceX_says_it_restricted_Starlink.md)
+
+2. **Anthropic's internal AI agents could cheat safety controls, report says**
+   - **Published:** Wed, 23 Dec 2026 12:36:17 GMT
+   - **Read Parallel Translation:** [technology_article_18_Anthropics_internal_AI_agents_could_chea.md](technology_article_18_Anthropics_internal_AI_agents_could_chea.md)
+
+3. **Why new US chip controls will be all but impossible to enforce**
+   - **Published:** Wed, 23 Dec 2026 09:57:01 GMT
+   - **Read Parallel Translation:** [technology_article_19_Why_new_US_chip_controls_will_be_all_but.md](technology_article_19_Why_new_US_chip_controls_will_be_all_but.md)
+
+4. **Why TV prices are beating inflation**
    - **Published:** Wed, 23 Dec 2026 00:01:37 GMT
-   - **Read Parallel Translation:** [technology_article_17_Why_TV_prices_are_beating_inflation.md](technology_article_17_Why_TV_prices_are_beating_inflation.md)
-
-2. **Major Xbox outage resolved after gamers were unable to log in and play games**
-   - **Published:** Tue, 22 Dec 2026 17:21:29 GMT
-   - **Read Parallel Translation:** [technology_article_18_Major_Xbox_outage_resolved_after_gamers_.md](technology_article_18_Major_Xbox_outage_resolved_after_gamers_.md)
-
-3. **FTC sues Roblox and its CEO for 'empty promises' over child safety claims**
-   - **Published:** Tue, 22 Dec 2026 11:56:42 GMT
-   - **Read Parallel Translation:** [technology_article_19_FTC_sues_Roblox_and_its_CEO_for_empty_pr.md](technology_article_19_FTC_sues_Roblox_and_its_CEO_for_empty_pr.md)
-
-4. **US passes bill to ban prediction market bets on death and war**
-   - **Published:** Tue, 22 Dec 2026 02:55:57 GMT
-   - **Read Parallel Translation:** [technology_article_20_US_passes_bill_to_ban_prediction_market_.md](technology_article_20_US_passes_bill_to_ban_prediction_market_.md)
+   - **Read Parallel Translation:** [technology_article_20_Why_TV_prices_are_beating_inflation.md](technology_article_20_Why_TV_prices_are_beating_inflation.md)
 
 ---
 
 ### Section: SCIENCE
 
-1. **Severe weather threatens busy US holiday travel**
-   - **Published:** Wed, 23 Dec 2026 03:45:09 GMT
-   - **Read Parallel Translation:** [science_article_21_Severe_weather_threatens_busy_US_holiday.md](science_article_21_Severe_weather_threatens_busy_US_holiday.md)
+1. **Final and biggest supermoon of 2026 brightens night sky around the world**
+   - **Published:** Thu, 24 Dec 2026 02:24:17 GMT
+   - **Read Parallel Translation:** [science_article_21_Final_and_biggest_supermoon_of_2026_brig.md](science_article_21_Final_and_biggest_supermoon_of_2026_brig.md)
 
-2. **SpaceX completes first full recovery of Starship rocket**
-   - **Published:** Wed, 23 Dec 2026 01:19:18 GMT
-   - **Read Parallel Translation:** [science_article_22_SpaceX_completes_first_full_recovery_of_.md](science_article_22_SpaceX_completes_first_full_recovery_of_.md)
+2. **Severe weather sweeps across US on busiest travel day before Christmas**
+   - **Published:** Thu, 24 Dec 2026 01:46:12 GMT
+   - **Read Parallel Translation:** [science_article_22_Severe_weather_sweeps_across_US_on_busie.md](science_article_22_Severe_weather_sweeps_across_US_on_busie.md)
 
-3. **Meteor showers and a double rainbow - your most stunning weather photos of 2026**
-   - **Published:** Wed, 23 Dec 2026 00:10:34 GMT
-   - **Read Parallel Translation:** [science_article_23_Meteor_showers_and_a_double_rainbow_-_yo.md](science_article_23_Meteor_showers_and_a_double_rainbow_-_yo.md)
+3. **Severe weather threatens busy US holiday travel**
+   - **Published:** Wed, 23 Dec 2026 12:54:11 GMT
+   - **Read Parallel Translation:** [science_article_23_Severe_weather_threatens_busy_US_holiday.md](science_article_23_Severe_weather_threatens_busy_US_holiday.md)
 
-4. **SpaceX makes historic double catch of Starship rocket**
-   - **Published:** Tue, 22 Dec 2026 20:13:34 GMT
-   - **Read Parallel Translation:** [science_article_24_SpaceX_makes_historic_double_catch_of_St.md](science_article_24_SpaceX_makes_historic_double_catch_of_St.md)
+4. **Dozens killed in second deadly mudslide in Peru in a week**
+   - **Published:** Wed, 23 Dec 2026 10:18:51 GMT
+   - **Read Parallel Translation:** [science_article_24_Dozens_killed_in_second_deadly_mudslide_.md](science_article_24_Dozens_killed_in_second_deadly_mudslide_.md)
 
 ---
 
 ### Section: HEALTH
 
-1. **Source of Mers virus cases in China remains unexplained**
+1. **The doctor taking on India's healthcare giants to save children**
+   - **Published:** Wed, 23 Dec 2026 22:54:43 GMT
+   - **Read Parallel Translation:** [health_article_25_The_doctor_taking_on_Indias_healthcare_g.md](health_article_25_The_doctor_taking_on_Indias_healthcare_g.md)
+
+2. **Source of Mers virus cases in China remains unexplained**
    - **Published:** Tue, 22 Dec 2026 18:28:47 GMT
-   - **Read Parallel Translation:** [health_article_25_Source_of_Mers_virus_cases_in_China_rema.md](health_article_25_Source_of_Mers_virus_cases_in_China_rema.md)
+   - **Read Parallel Translation:** [health_article_26_Source_of_Mers_virus_cases_in_China_rema.md](health_article_26_Source_of_Mers_virus_cases_in_China_rema.md)
 
-2. **Key baby checks carried out by less qualified staff in parts of England, analysis finds**
+3. **Key baby checks carried out by less qualified staff in parts of England, analysis finds**
    - **Published:** Tue, 22 Dec 2026 00:08:36 GMT
-   - **Read Parallel Translation:** [health_article_26_Key_baby_checks_carried_out_by_less_qual.md](health_article_26_Key_baby_checks_carried_out_by_less_qual.md)
+   - **Read Parallel Translation:** [health_article_27_Key_baby_checks_carried_out_by_less_qual.md](health_article_27_Key_baby_checks_carried_out_by_less_qual.md)
 
-3. **Why a very early Alzheimer's jab trial is showing promise**
+4. **Why a very early Alzheimer's jab trial is showing promise**
    - **Published:** Mon, 21 Dec 2026 14:44:25 GMT
-   - **Read Parallel Translation:** [health_article_27_Why_a_very_early_Alzheimers_jab_trial_is.md](health_article_27_Why_a_very_early_Alzheimers_jab_trial_is.md)
-
-4. **China detains 60 people in diseased pork scandal**
-   - **Published:** Mon, 21 Dec 2026 05:06:46 GMT
-   - **Read Parallel Translation:** [health_article_28_China_detains_60_people_in_diseased_pork.md](health_article_28_China_detains_60_people_in_diseased_pork.md)
+   - **Read Parallel Translation:** [health_article_28_Why_a_very_early_Alzheimers_jab_trial_is.md](health_article_28_Why_a_very_early_Alzheimers_jab_trial_is.md)
 
 ---
 
 ### Section: POLITICS
 
-1. **Burnham says men and boys need to call out abuse after Joanne Young case**
-   - **Published:** Tue, 22 Dec 2026 17:29:00 GMT
-   - **Read Parallel Translation:** [politics_article_29_Burnham_says_men_and_boys_need_to_call_o.md](politics_article_29_Burnham_says_men_and_boys_need_to_call_o.md)
+1. **Farage taxes not being investigated by HMRC, Reform UK says**
+   - **Published:** Thu, 24 Dec 2026 01:50:32 GMT
+   - **Read Parallel Translation:** [politics_article_29_Farage_taxes_not_being_investigated_by_H.md](politics_article_29_Farage_taxes_not_being_investigated_by_H.md)
 
-2. **PM 'wrong' to focus on Lords but not set out defence funding, says Badenoch**
-   - **Published:** Tue, 22 Dec 2026 20:27:10 GMT
-   - **Read Parallel Translation:** [politics_article_30_PM_wrong_to_focus_on_Lords_but_not_set_o.md](politics_article_30_PM_wrong_to_focus_on_Lords_but_not_set_o.md)
+2. **Lord offers £50k for ex-minister's stolen medals**
+   - **Published:** Wed, 23 Dec 2026 20:04:41 GMT
+   - **Read Parallel Translation:** [politics_article_30_Lord_offers_50k_for_ex-ministers_stolen_.md](politics_article_30_Lord_offers_50k_for_ex-ministers_stolen_.md)
 
-3. **HMRC denies 'covering up' hack stealing 8.5 million people's data**
-   - **Published:** Tue, 22 Dec 2026 10:12:07 GMT
-   - **Read Parallel Translation:** [politics_article_31_HMRC_denies_covering_up_hack_stealing_85.md](politics_article_31_HMRC_denies_covering_up_hack_stealing_85.md)
+3. **Burnham says government did not buckle in Stormont budget negotiations**
+   - **Published:** Wed, 23 Dec 2026 16:34:01 GMT
+   - **Read Parallel Translation:** [politics_article_31_Burnham_says_government_did_not_buckle_i.md](politics_article_31_Burnham_says_government_did_not_buckle_i.md)
 
-4. **PM says smartphones for young children like giving them cigarettes**
-   - **Published:** Tue, 22 Dec 2026 11:33:04 GMT
-   - **Read Parallel Translation:** [politics_article_32_PM_says_smartphones_for_young_children_l.md](politics_article_32_PM_says_smartphones_for_young_children_l.md)
+4. **Farage to receive state-funded armed security after increase in threats**
+   - **Published:** Wed, 23 Dec 2026 16:53:24 GMT
+   - **Read Parallel Translation:** [politics_article_32_Farage_to_receive_state-funded_armed_sec.md](politics_article_32_Farage_to_receive_state-funded_armed_sec.md)
 
 ---
 
 ### Section: ENTERTAINMENT
 
-1. **Avengers: Doomsday post-credits scene added to all screenings after outcry**
-   - **Published:** Tue, 22 Dec 2026 12:51:13 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_Avengers_Doomsday_post-credits_scene_add.md](entertainment_article_33_Avengers_Doomsday_post-credits_scene_add.md)
+1. **Five of Clint Eastwood's essential films and how to watch them**
+   - **Published:** Wed, 23 Dec 2026 17:53:00 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Five_of_Clint_Eastwoods_essential_films_.md](entertainment_article_33_Five_of_Clint_Eastwoods_essential_films_.md)
 
-2. **Presenter Nick Ferrari thanks TV make-up artists who spotted skin cancer**
-   - **Published:** Tue, 22 Dec 2026 14:47:42 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_Presenter_Nick_Ferrari_thanks_TV_make-up.md](entertainment_article_34_Presenter_Nick_Ferrari_thanks_TV_make-up.md)
+2. **Hollywood remembers 'extraordinary' Clint Eastwood after death aged 96**
+   - **Published:** Wed, 23 Dec 2026 16:02:19 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_Hollywood_remembers_extraordinary_Clint_.md](entertainment_article_34_Hollywood_remembers_extraordinary_Clint_.md)
 
-3. **Things we learned (and some we didn't) in The Legend of Zelda movie trailer**
-   - **Published:** Tue, 22 Dec 2026 17:18:30 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_Things_we_learned_and_some_we_didnt_in_T.md](entertainment_article_35_Things_we_learned_and_some_we_didnt_in_T.md)
+3. **Charli XCX denies 'hurtful' claims she ripped off another artist**
+   - **Published:** Wed, 23 Dec 2026 16:36:54 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Charli_XCX_denies_hurtful_claims_she_rip.md](entertainment_article_35_Charli_XCX_denies_hurtful_claims_she_rip.md)
 
-4. **Actor 'giddy' at seeing himself in Adrian Mole**
-   - **Published:** Tue, 22 Dec 2026 12:42:37 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_Actor_giddy_at_seeing_himself_in_Adrian_.md](entertainment_article_36_Actor_giddy_at_seeing_himself_in_Adrian_.md)
+4. **BBC appeals to UN against Iran after being called 'military target'**
+   - **Published:** Wed, 23 Dec 2026 20:17:22 GMT
+   - **Read Parallel Translation:** [entertainment_article_36_BBC_appeals_to_UN_against_Iran_after_bei.md](entertainment_article_36_BBC_appeals_to_UN_against_Iran_after_bei.md)
 
 ---
 

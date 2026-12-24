@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Severe weather sweeps across US on busiest travel day before Christmas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">science</div>
+        <h1>Severe weather sweeps across US on busiest travel day before Christmas</h1>
+        <div class="meta-info">
+            <span>📅 Thu, 24 Dec 2026 01:46:12 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/ckgjj77x61neo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Blizzard warnings are in place across large parts of the central US, with the threat of flash flooding and tornadoes in the south.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Une pluie de neige couvre le Minnesota, un résident affirmant que la tempête "se sent plus grande que d'habitude"</p>
+            <span class="english-block">Heavy snow is blanketing Minnesota, with one resident saying the storm "feels bigger than usual"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Des tempêtes sévères ont balayé des parties des États-Unis mercredi, perturbant les plans de voyage de Noël pour des millions d'Américains dans ce qui devrait être l'un des jours de voyage les plus fréquentés de l'année.</p>
+            <span class="english-block">Severe storms swept across parts of the US on Wednesday, disrupting Christmas travel plans for millions of Americans on what was expected to be among the busiest travel days of the year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Des avertissements de neige étaient en vigueur dans de grandes parties du centre des États-Unis, tandis que le sud était confronté à la menace d'inondations et de tornades.</p>
+            <span class="english-block">Blizzard warnings were in effect across large parts of the central US, while the south faced the threat of flash flooding and tornadoes. Heavy snow was hitting Minnesota and Iowa, where hazardous conditions have forced the closure of some highways.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Alors que la côte est était prête à des vents forts et à de fortes pluies, le gouverneur du New Jersey a déclaré l'état d'urgence à partir de 22h00 heure locale.</p>
+            <span class="english-block">With the East Coast braced for strong winds and heavy rain, New Jersey's governor  declared a state of emergency beginning 22:00 local time (03:00GMT).</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Plus de 9.000 vols avaient été annulés ou retardés, selon le site de suivi des vols FlightAware.</p>
+            <span class="english-block">More than 9,000 flights had been cancelled or delayed, according to flight tracking site FlightAware.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Des véhicules bloqués pendant une tempête d'hiver à l'aéroport international de Minneapolis-St. Paul</p>
+            <span class="english-block">Vehicles stranded during a winter storm at Minneapolis-St. Paul International Airport</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Plusieurs compagnies aériennes, dont American, Southwest, Delta et JetBlue, ont offert à de nombreux passagers la possibilité de changer ou d'annuler leurs vols.</p>
+            <span class="english-block">Several airlines, including American, Southwest, Delta, and JetBlue were offering many passengers the option to change or cancel their flights.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">La Federal Aviation Administration (FAA) a déclaré la semaine dernière qu'il y aurait plus de 305 000 vols prévus entre le 21 et le 27 décembre - et que le mercredi devrait être le plus fréquenté avec 49 297 vols.</p>
+            <span class="english-block">The Federal Aviation Administration (FAA) said last week there would be more than 305,000 flights scheduled between 21-27 December - and Wednesday was expected to be the busiest with 49,297 flights.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">La FAA a averti que le mauvais temps était probablement la " principale cause des retards de vol " - et a exhorté les passagers à vérifier leur état de vol avant de se rendre à l'aéroport.</p>
+            <span class="english-block">The FAA warned bad weather was likely to be the "leading cause of flight delays" - and it urged passengers to check their flight status before heading to the airport.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">"Les voyageurs doivent faire leur part et planifier à l'avance, être patients et traiter avec respect les autres passagers et le personnel de l'aéroport", a déclaré le secrétaire aux Transports, Sean Duffy.</p>
+            <span class="english-block">"Travellers should do their part and plan ahead, be patient and treat fellow passengers and airport personnel with respect," Transport Secretary Sean Duffy said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Les autorités aériennes ont exhorté les passagers à vérifier leur état de vol avant de se rendre à l'aéroport.</p>
+            <span class="english-block">Aviation authorities have urged passengers to check their flight status before heading to the airport</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Une forte neige couvrait des régions du Minnesota, du Wisconsin, de l'Iowa et de l'ouest du nord de l'État de New York.</p>
+            <span class="english-block">Heavy snow was sweeping across parts of Minnesota, Wisconsin, Iowa, and western upstate New York.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">À Minneapolis, la mère Kate Cleary, 32 ans, a déclaré qu'elle était cachée dans sa maison toute la journée de mercredi depuis que la tempête a commencé à déverser de la neige le matin.</p>
+            <span class="english-block">In Minneapolis, 32-year-old mother Kate Cleary said she had been holed up in her house all day on Wednesday since the storm started dumping snow in the morning.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Même si elle a grandi dans le Minnesota, Cleary a dit que cette tempête "se sent plus grande que d'habitude".</p>
+            <span class="english-block">Even though she grew up in Minnesota, Cleary said this storm "feels bigger than usual".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">La ville a reçu sa première neige de l'année il y a un peu plus d'une semaine, établissant un nouveau record pour la dernière première neige de la saison dans l'histoire enregistrée.</p>
+            <span class="english-block">The city got its first snow of the year just over a week ago, setting a new record for the latest first snowfall of the season in recorded history.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">"C'est donc une année anormale, en ce sens qu'il a été exceptionnellement chaud", a déclaré Cleary.</p>
+            <span class="english-block">"So it's an abnormal year in the sense that it's been unseasonably warm," Cleary said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">C'est également le cas au Canada, où des parties de l'Ontario craignent des inondations, car la neige fondue devrait être combinée à des orages de tonnerre jeudi.</p>
+            <span class="english-block">That was also the case in Canada, where parts of Ontario feared flooding as melting snow was expected to combine with thunderstorms on Thursday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Gerald Cheng, météorologue environnement Canada, a déclaré à CBC Ottawa que la température prévue de 15°C était "de 20° supérieure à la normale".</p>
+            <span class="english-block">Gerald Cheng, an Environment Canada meteorologist, told CBC Ottawa the forecast temperature of 15 C was "20 degrees above normal."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Kate Garner, résidente de Des Moines, dans l'Iowa, qui organise un spectacle de musique de Noël sur une station de radio locale, a déclaré que la fermeture des autoroutes avait provoqué "un immense chaos".</p>
+            <span class="english-block">Des Moines, Iowa resident Kate Garner, who hosts a Christmas music show on a local radio station, said the closure of highways caused "immense chaos".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">"Les auditeurs de l'émission - et mes amis - se sont mis en contact pour dire qu'ils annulaient leurs plans de voyage de Noël", a- t- elle dit.</p>
+            <span class="english-block">"Listeners to the show - and friends of mine - are getting in touch to say they are cancelling their Christmas travel plans," she said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">"En arrivant ce matin à 5 heures, je ne pouvais pas voir de l'autre côté de la rue jusqu'à la maison de mon voisin.</p>
+            <span class="english-block">"Coming in this morning at 05:00, I could not see across the street to my neighbour's house. It was all just white."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Pendant ce temps, le sud-est de New York, le New Jersey et le Connecticut étaient sous surveillance des inondations, avec des pluies et des vents violents prévus.</p>
+            <span class="english-block">Meanwhile, southeast New York, New Jersey, and Connecticut were under a flood watch with heavy rains and high winds forecast.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Le gouverneur du New Jersey, Mikie Sherrill, a déclaré l'état d'urgence au cours des prochains jours, car le mauvais temps pourrait entraîner des fermetures de routes et des coupures d'électricité, en plus des inondations.</p>
+            <span class="english-block">New Jersey Governor Mikie Sherrill issued a state of emergency over the next few days as the severe weather could lead to road closures and power outages, in addition to flooding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Des pluies de neige et des températures sous-glaciaires provoquèrent des conditions glaciales dans le nord de l'Utah le 22 décembre alors qu'un système de tempête hivernale se déplace vers l'est aux États-Unis.</p>
+            <span class="english-block">Lake-effect snow showers and subfreezing temperatures brought icy conditions across northern Utah on 22 December as a winter storm system tracked eastward across the US</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Plusieurs types de temps mauvais étaient attendus dans les prochains jours aux États-Unis, mais ils sont tous liés.</p>
+            <span class="english-block">Several different types of inclement weather were expected across the US in the coming days, but it's all linked.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Zach Taylor, météorologue au National Weather Service (NWS), a déclaré à la BBC que les États-Unis connaissaient un système de tempête à deux côtés.</p>
+            <span class="english-block">Zach Taylor, a meteorologist at the National Weather Service (NWS), told the BBC  that the US was experiencing a two-sided storm system.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">"Il y a cet air chaud et humide qui monte du golfe à travers la côte est, et puis l'air plus froid court derrière le système, dit- il. "Ces masses d'air en compétition sont à l'origine de tout ce temps".</p>
+            <span class="english-block">"There's this warm, moist air that's surging from the Gulf up through the East Coast, and then the colder air is racing behind the system," he said. "Those competing air masses are causing all this weather."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Le côté froid du système produit de la neige, des vents forts et des conditions de neige, tandis que le côté plus chaud produit des orages, des pluies abondantes et des inondations potentielles.</p>
+            <span class="english-block">The cold side of the system produces snow, high winds and blizzard conditions, while the warmer side brings thunderstorms, heavy rain and potential flooding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Dès la veille de Noël, le temps le plus sévère se déplacera sur les Grands Lacs, le Nord-Est et la côte Est, où de nombreux aéroports majeurs, dont Chicago et New York, seront probablement touchés par la neige, la glace, la pluie et le vent, prévoit la BBC Weather.</p>
+            <span class="english-block">By Christmas Eve, the most severe weather will move across the Great Lakes, Northeast and Eastern Seaboard, where many of the major airports including Chicago and New York are likely to be impacted by snow, ice, rain and wind, BBC Weather forecasts.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Près de 40 États seront touchés par la météo sévère, selon les prévisions de la BBC.</p>
+            <span class="english-block">Nearly 40 states will be affected by severe weather, the BBC forecast says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Des alertes de risque de tornade sont en vigueur dans certaines régions de la Floride, de la Géorgie, de l'Alabama, du Tennessee et de la Caroline du Sud.</p>
+            <span class="english-block">Tornado risk alerts are in effect in parts of Florida, Georgia, Alabama, and Tennessee, and South Carolina. A tornado ripped through eastern Texas on Tuesday night, killing a woman working at a paper mill and injuring some of her colleagues.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">En Alabama, trois personnes ont été sauvées de l'eau qui monte dans un ruisseau du comté de Mobile, a annoncé la police locale.</p>
+            <span class="english-block">In Alabama, three people had been safely rescued from "rising water" in a creek in Mobile county, local police said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Cette partie de l'Alabama a subi de fortes pluies et de forts vents mercredi, selon le NWS, avec un risque continu d'inondations soudaines.</p>
+            <span class="english-block">This part of Alabama suffered heavy rain and severe winds on Wednesday, according to the NWS, with an ongoing risk of flash flooding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Des vents forts sont également prévus dans certaines parties de l'Alaska, de l'État de Washington, de l'Oregon, du nord de la Californie, du Wyoming, du Nebraska occidental et du nord, du Tennessee, de l'ouest de la Pennsylvanie, du nord de la Virginie-Occidentale, du Vermont, du Massachusetts et du Maine.</p>
+            <span class="english-block">High winds are also forecast in parts of Alaska, western Washington state, Oregon, northern California, Wyoming, western and northern Nebraska, Tennessee, western Pennsylvania, northern West Virginia, Vermont, Massachusetts and Maine.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Des parties du nord de la Californie seront surveillées par une tempête d'hiver à partir de jeudi, le NWS prévoyant la neige et la pluie pour la région.</p>
+            <span class="english-block">Parts of northern California will be under a winter storm watch beginning on Thursday, with the NWS forecasting snow and rain for the region.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">" Une tempête de Noël fera souffler des vents du sud, de fortes neiges et de la pluie dans le nord de la Californie, du jeudi au vendredi ", indique le service.</p>
+            <span class="english-block">"A Christmas storm will bring gusty southerly winds, heavy mountain snow and rain to interior northern California Thursday into Friday," the service says. Up to two inches (5cm) of snow could fall per hour in some places.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Une fois que le système météorologique aura disparu, une tempête séparée frappera à nouveau la région à partir du samedi.</p>
+            <span class="english-block">Once this weather system clears out, a separate storm will batter the region again beginning on Saturday. That storm "will bring similar" conditions, the weather service forecasts.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Le changement climatique, le changement à long terme des températures moyennes et des conditions météorologiques de la Terre, a rendu les conditions météorologiques extrêmes, y compris les vagues de chaleur et les fortes pluies, plus fréquentes et intenses.</p>
+            <span class="english-block">Climate change, the long-term shift in the Earth's average temperatures and weather conditions, has made extreme weather, including heatwaves and heavy rainfall, more frequent and intense.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Des rapports supplémentaires de Gabriela Pomeroy et Sakshi Venkatraman.</p>
+            <span class="english-block">Additional reporting from Gabriela Pomeroy and Sakshi Venkatraman.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
