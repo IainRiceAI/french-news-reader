@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How a small audio drama studio is landing big names</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">entertainment</div>
+        <h1>How a small audio drama studio is landing big names</h1>
+        <div class="meta-info">
+            <span>📅 Thu, 24 Dec 2026 06:46:25 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cmlydqkk7gdko?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Miriam Margolyes, Tom Baker and Alfred Molina are among the stars behind the mic at the Luton studio.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Tom Baker a dit que Sherlock Holmes était "un don de rôle"</p>
+            <span class="english-block">Tom Baker said Sherlock Holmes was "a gift of a role"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Il y a des gens qui ont des problèmes avec le système de sécurité.</p>
+            <span class="english-block">Billie Piper. Miriam Margolyes. Richard O'Brien. Alfred Molina. Tom Baker.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Ce sont des stars qui ont enregistré des drames audio pour l'éditeur de Luton, AUK Studios.</p>
+            <span class="english-block">Those are among the star names who have recorded audio dramas for Luton-based publisher AUK Studios.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Le fondateur et directeur général Paul Andrews estime que les drames audio plaisent aux acteurs car ils leur permettent d'explorer des rôles sans limitations physiques.</p>
+            <span class="english-block">Founder and chief executive Paul Andrews believes that audio dramas appeal to actors as it allows them to explore roles without physical limitations. Performers can take on demanding lead roles without the constraints of television or film.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Il explique: " À mesure qu'un acteur vieillit, il n'est pas nécessaire qu'il vieillit en termes de sonorisation. "</p>
+            <span class="english-block">He explains: "As an actor gets older, they don't have to age in terms of the audio drama."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Andrews encourage également les acteurs avec qui il travaille à expérimenter des scénarios, leur permettant de façonner leurs propres personnages.</p>
+            <span class="english-block">Andrews also encourages actors he works with to experiment with scripts, allowing them to shape their own characters.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Miriam Margolyes a enregistré un futur prévu publié par le studio de Luton.</p>
+            <span class="english-block">Miriam Margolyes has recorded a future planned released by the Luton-based studio</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Baker, 92 ans, star de Doctor Who, a enregistré la série Sir Sherlock de la compagnie, qui réimagine le célèbre détective dans ses dernières années.</p>
+            <span class="english-block">Doctor Who star Baker, 92, has recorded the company's Sir Sherlock series, which re-imagines the famous detective in his later years.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">"On m'a dit que les scénarios étaient écrits pour moi", dit- il.</p>
+            <span class="english-block">"I was told the scripts were written for me," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">"C'est plutôt flatteur, je n'ai pas vu de noms croisés, alors je les crois".</p>
+            <span class="english-block">"That's rather flattering. I didn't see any names crossed out, so I believe them."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Ayant déjà joué Sherlock Holmes sur scène et à la télévision, Baker a décrit le personnage comme "un don de rôle".</p>
+            <span class="english-block">Having previously played Sherlock Holmes on stage and television, Baker described the character as "a gift of a role".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">" Cette fois, je peux le jouer différemment à nouveau, comme un Holmes plus âgé. Et vraiment, qui ne voudrait pas être la personne la plus astucieuse de la pièce, capable de déduire des indices difficiles, et être un pas en avant de tous les autres autour de vous? "</p>
+            <span class="english-block">"This time, I get to play him differently again, as an older Holmes. And really, who wouldn't want to be the most astute person in the room, able to deduce tricky clues, and be one step ahead of everyone around you?"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Baker a d'abord travaillé avec John Leeson (à droite) dans Doctor Who mais ils ont joué ensemble à nouveau dans Sir Sherlock</p>
+            <span class="english-block">Baker first worked with John Leeson (right) in Doctor Who but they acted together again in Sir Sherlock</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Pour Andrews, voir Baker accepter le rôle et se réunir avec son ancien co-star de Doctor Who, John Leeson, qui a joué K9 mais est maintenant Dr Watson, a souligné l'attrait du format.</p>
+            <span class="english-block">For Andrews, seeing Baker embrace the role and reunite with his former Doctor Who co-star John Leeson, who has played K9 but is now Dr Watson, highlighted the appeal of the format.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Il a dit: "La joie réelle, la joie authentique de certains acteurs qui reviennent... on peut voir le plaisir, et c'est comme: 'Mon Dieu, j'ai manqué ça.'"</p>
+            <span class="english-block">He said: "The actual joy, genuine joy of some of the actors coming back... you can see the fun, and it's like, 'God, I've missed this.'"</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">" Tom et John étaient comme se débarrasser très bien, c'est des vieux amis réunis dans des rôles similaires mais différents... c'était vraiment, vraiment bon de les voir travailler ensemble. "</p>
+            <span class="english-block">"[Tom] and John were like riffing off each other really well. It's old friends reunited in similar but different roles... It's been really, really good to see them two enjoying working with each other."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Leeson est mort le 1er novembre, à l'âge de 83 ans.</p>
+            <span class="english-block">Leeson died on 1 November, aged 83. Andrews said Sir Sherlock was his final acting role.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">En rendant hommage à son ancien co-star, Baker a déclaré: "Il était toujours si favorable et si réceptif.</p>
+            <span class="english-block">Paying tribute to his former co-star, Baker said: "He was always so supportive and so receptive. We got along very well because he laughed at my jokes and I laughed at his.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Il était un ami aimable et nous manquons tous. "</p>
+            <span class="english-block">"He was a lovely person to work opposite and a loving friend. We all miss him."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Le plus connu pour jouer le Docteur Octopus de Marvel, Alfred Molina a joué Peter Sellers pour un projet de AUK Studios</p>
+            <span class="english-block">Best known for playing Marvel's Doctor Octopus, Alfred Molina played Peter Sellers  for an AUK Studios project</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Mais l'attrait du studio dépasse les artistes vétérans.</p>
+            <span class="english-block">But the studio's appeal extends beyond veteran performers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Pour la prochaine série d'aventure Madame De Malice, Billie Piper a aidé à façonner son personnage en ajustant les scénarios et en improvisant dans la cabine d'enregistrement.</p>
+            <span class="english-block">For the upcoming period adventure series Madame De Malice, Billie Piper helped shape her character by tweaking scripts and improvising in the recording booth.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Andrews a dit: "Nous encourageons cela, c'est le point, c'est elle le personnage, alors elle annonce des charges.</p>
+            <span class="english-block">Andrews said: "We encourage that, that's the whole point, she is the character, so she ad-libs loads.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">"Nous travaillons avec les artistes autant que possible".</p>
+            <span class="english-block">"We work with the artists as much as humanly possible."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Les stars de la série télévisée Robin of Sherwood des années 1980, dont Ray Winstone, se réunissent pour enregistrer de nouvelles histoires pour les fans</p>
+            <span class="english-block">Stars of the 1980s TV show Robin of Sherwood, including Ray Winstone, reunited to record new stories for fans</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">En plus d'attirer de grands noms, Andrews pense que le drame audio jouit d'une résurgence, perdant sa réputation de média "pauvre".</p>
+            <span class="english-block">Beyond attracting big names, Andrews believes audio drama is enjoying a resurgence, shedding its reputation as a "stuffy" medium.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Il attribue cela en partie à des habitudes d'écoute changeantes, le public utilisant des services de streaming pour trouver des histoires qui plaisent à ses propres intérêts.</p>
+            <span class="english-block">He puts this partly down to changing listening habits, with audiences using streaming services to find stories that appeal to their own niche interests.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Le résultat est une forme de narration qui est spécialement conçue pour un public particulier.</p>
+            <span class="english-block">The result is a form of storytelling that is specifically engineered to a particular audience member.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Il a dit: " Toute l'expérience d'écoute a changé la perception des gens.</p>
+            <span class="english-block">He said: "The whole listening experience has changed people's perceptions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">" Contrairement à la télévision, le drame audio incite directement l'auditeur à l'imagination.</p>
+            <span class="english-block">"Unlike watching television, audio drama engages the listener's imagination directly.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">" La beauté du drame audio est que la moitié de ce que vous avez à dire est dans votre tête.</p>
+            <span class="english-block">"The beauty of audio drama is that half of it is in your head. You're given half of a picture, and the other half you're telling yourself.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">"C'est moins paresseux que de regarder la télé".</p>
+            <span class="english-block">"It's less lazy than watching TV."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Suivez les nouvelles de Beds, Herts et Bucks sur BBC Sounds, Facebook, externe, Instagram, externe et X, externe.</p>
+            <span class="english-block">Follow Beds, Herts and Bucks news on BBC Sounds, Facebook, external, Instagram, external and X, external.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">L'acteur de Doctor Who Tom Chadbon meurt à 80 ans.</p>
+            <span class="english-block">Doctor Who actor Tom Chadbon dies aged 80</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">La bataille de Rob Brydon pour rester dans le personnage jouant Peter O'Toole</p>
+            <span class="english-block">Rob Brydon's battle to stay in character playing Peter O'Toole</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Miriam Margolyes: "Nous allons tous mourir mais je ne vais pas encore"</p>
+            <span class="english-block">Miriam Margolyes: 'We'll all die but I'm not going yet'</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

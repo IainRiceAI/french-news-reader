@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flu cases in hospital ease ahead of Christmas but numbers remain high</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">health</div>
+        <h1>Flu cases in hospital ease ahead of Christmas but numbers remain high</h1>
+        <div class="meta-info">
+            <span>📅 Thu, 24 Dec 2026 12:08:05 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c6lyy0lzdee0o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Just over 5,300 people were in hospital with flu last week and another 2,000 admitted with Covid in England.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Le nombre de personnes hospitalisées avec la grippe en Angleterre diminue avant Noël, mais les cas restent élevés.</p>
+            <span class="english-block">The number of people in hospital with flu in England is falling ahead of Christmas, but cases still remain high.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les derniers chiffres montrent qu'en moyenne, un peu plus de 5 300 patients par jour étaient hospitalisés la semaine dernière avec le virus.</p>
+            <span class="english-block">Latest figures show an average of just over 5,300 patients a day were in hospital last week with the virus.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Les deux semaines précédentes avaient vu les deux chiffres les plus élevés enregistrés depuis le début des enregistrements en 2021.</p>
+            <span class="english-block">The previous two weeks had seen the two highest recorded figures since records began in 2021.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Il y a aussi eu une baisse de 10% du nombre de patients hospitalisés atteints de Covid au cours de la dernière semaine, à un peu moins de 2.000 par jour.</p>
+            <span class="english-block">There has also been a 10% drop in the number of patients in hospital with Covid over the last week to just below 2,000 a day.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Le NHS a également déclaré qu'il faisait des progrès dans le débarquement des patients à temps pour Noël  mais environ un lit sur sept est toujours occupé par des personnes qui sont médicalement aptes à partir, mais qui attendent le soutien de la communauté ou des lits de soins à domicile avant qu'ils puissent être débarqués.</p>
+            <span class="english-block">The NHS also said it was making progress on discharging patients in time for Christmas – but around one in seven beds are still occupied by people who are medically fit to leave, but waiting for support in the community or care home beds before they can be discharged.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Le professeur Frankie Swords, directeur médical du NHS en Angleterre, a déclaré: "Le personnel du NHS fait tout ce qu'il peut pour que le plus grand nombre de personnes puissent rentrer chez elles en toute sécurité pendant les vacances.</p>
+            <span class="english-block">NHS England medical director Prof Frankie Swords said: "NHS staff are pulling out all the stops to get as many people as possible who can be safely discharged home for the holidays.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">"Bien qu'il y ait encore une demande importante pour le service de santé en raison de la grippe et d'autres facteurs, les collègues du NHS utilisent des plans bien testés pour aider à gérer les pressions, à maintenir la capacité et à accélérer les décharges.</p>
+            <span class="english-block">"While there is still significant demand on the health service from flu and other factors, NHS colleagues are using well-tested plans to help manage pressures, maintain capacity and speed up discharges.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">"Nous savons que les gens vont probablement se mélanger davantage et passer plus de temps à l'intérieur pendant les vacances, donc notre conseil pour rester en bonne santé est de se laver les mains régulièrement, et de faire attention à garder une distance avec les personnes vulnérables si vous n'avez pas la chance d'être malade".</p>
+            <span class="english-block">"We know that people will probably mix more and spend more time inside over the holidays, so our advice to stay well is to wash your hands regularly, and be careful to keep your distance from vulnerable people if you are unlucky enough to be unwell."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">La secrétaire à la Santé Yvette Cooper a ajouté: "Je tiens à remercier le personnel du NHS à travers le pays qui a travaillé incroyablement dur en réponse à la pression de la saison de la grippe, et surtout tous ceux qui vont renoncer à leur propre Noël pour s'assurer que les autres soient pris en charge".</p>
+            <span class="english-block">Health Secretary Yvette Cooper added: "I want to thank NHS staff across the country who have been working incredibly hard in response to the pressure from the early and severe flu season this year - and especially all those who will be giving up their own Christmas to make sure others are looked after."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">La saison de la grippe a commencé environ trois semaines plus tôt que d'habitude cette année, bien que les scientifiques disent qu'ils ne sont pas encore tout à fait sûrs de la raison.</p>
+            <span class="english-block">The flu season started around three weeks earlier than usual this year, although scientists say they are not yet fully sure why.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">La plupart des infections de cet hiver sont causées par la forme H1N1 de la grippe A.</p>
+            <span class="english-block">Most infections this winter are being caused by the H1N1 form of influenza A.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Le virus a enregistré plus de petits changements génétiques que prévu cette année, selon l'Agence de sécurité sanitaire britannique.</p>
+            <span class="english-block">The virus has picked up more small genetic changes than expected this year, according to the UK Health Security Agency.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Cela peut parfois aider la grippe à éviter en partie la protection immunitaire du corps, construite par des infections ou des vaccins antérieurs, ce qui facilite sa propagation.</p>
+            <span class="english-block">That can sometimes help flu partly evade the body's immune protection built up through previous infections or vaccination, making it easier to spread.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Des cas similaires de grippe ont été signalés dans d'autres régions du Royaume-Uni.</p>
+            <span class="english-block">Similar patterns of flu have been reported in other parts of the UK.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">En plus de publier les derniers chiffres de la grippe, le NHS England a également révisé vers le haut ceux qu'il avait publiés précédemment.</p>
+            <span class="english-block">Alongside the release of the latest flu figures, NHS England have also revised upwards ones they have previously released.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Pour la semaine qui s'est terminée le 13 décembre, les cas hospitaliers ont été signalés à un peu moins de 5.700, une légère baisse par rapport à la semaine précédente.</p>
+            <span class="english-block">For the week ending 13 December, it had been reported cases in hospital had fallen to just under 5,700, a small drop on the week before.  But those figures are now reported to have been over 5,800, meaning that week was a record high.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

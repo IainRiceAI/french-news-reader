@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storms bring flight chaos and flood warnings to US</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">top-stories</div>
+        <h1>Storms bring flight chaos and flood warnings to US</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 25 Dec 2026 01:21:15 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c6n88g99jy72o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Alongside travel disruption, flood warnings were in place for coastal areas of the US and Canada, including parts of Connecticut.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Des rues inondent le quartier Howard Beach de New York.</p>
+            <span class="english-block">Streets flood in the Howard Beach neighbourhood of New York City.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les tempêtes d'hiver à travers les États-Unis causent des ravages aux voyages de vacances alors que des milliers de voyageurs font face à des retards, des annulations et des arrêts au sol en raison de conditions météorologiques défavorables.</p>
+            <span class="english-block">Winter storms across the US are wreaking havoc on holiday travel as thousands of travellers face delays, cancellations, and ground stops due to inclement weather.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Plus de 1 200 vols à l'intérieur, à l'intérieur ou à l'extérieur des États-Unis ont été annulés jeudi et plus de 6 800 ont été retardés, selon le service de suivi de l'aviation FlightAware.</p>
+            <span class="english-block">More than 1,200 flights within, into, or out of the US were cancelled on Thursday and more than 6,800 were delayed, according to the aviation tracking service FlightAware.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Certains des aéroports les plus fréquentés de la côte Est, y compris l'aéroport international John F Kennedy à New York et Newark Liberty International dans le New Jersey, ont fait des arrêts au sol en raison de vents violents.</p>
+            <span class="english-block">Some of the busiest airports on the East Coast, including John F Kennedy International Airport in New York and Newark Liberty International in New Jersey, had ground stops due to high winds.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Le National Weather Service (NWS) a également émis des alertes d'inondation pour certaines parties de l'est des États-Unis, et les conducteurs ont été confrontés à des rues inondées dans certaines parties du Connecticut jeudi après-midi.</p>
+            <span class="english-block">The National Weather Service (NWS) also issued flood advisories for parts of the eastern US, and drivers faced flooded streets in parts of Connecticut on Thursday afternoon.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Les tempêtes américaines continuent de perturber les voyages de Noël</p>
+            <span class="english-block">US storms continue to bring Christmas travel disruption</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Le NWS a émis un avertissement d'inondation pour le sud-ouest du Connecticut, ainsi que pour les parties côtières de l'État.</p>
+            <span class="english-block">The NWS issued a flash flood warning for southwestern Connecticut, as well as coastal parts of the state.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Environ 185 000 clients aux États-Unis avaient perdu l'électricité à 20h00 heure locale (heure locale), selon Poweroutage.us. Plus de 39 000 clients au Connecticut subissaient des pannes, ainsi que près de 29 000 dans le Maine et 12 000 dans l'État de New York.</p>
+            <span class="english-block">About 185,000 customers across the US had lost power as of 20:00 EST (01:00 GMT), according to Poweroutage.us.  More than 39,000 customers in Connecticut were experiencing outages along with almost 29,000 in Maine and 12,000 in New York state.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Les compagnies d'électricité Con Edison et PSEG ont dit qu'elles avaient amené des équipes supplémentaires pour répondre à des milliers de pannes dans New York et New Jersey.</p>
+            <span class="english-block">Power companies Con Edison and PSEG said they brought in extra crews to respond to thousands of outages in across New York and New Jersey.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Des dizaines de " professionnels en bonne santé " travaillaient toute la nuit au Centre d'opérations d'urgence d'Albany, a déclaré la gouverneure de New York Kathy Hochul.</p>
+            <span class="english-block">Dozens of "seasoned pros" were working through the night at the Emergency Operations Center in Albany, said New York Governor Kathy Hochul. Officials recommended that residents keep their phones charged and flashlights handy in case the power went out.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Zach Taylor, météorologue du NWS, a déclaré à la BBC que les États-Unis connaissaient un système de tempêtes à deux côtés, avec un côté froid du système produisant de la neige, des vents forts et des conditions de neige dans certaines parties du pays et un côté chaud apportant des orages, des pluies fortes et des inondations potentielles.</p>
+            <span class="english-block">Zach Taylor, a meteorologist at the NWS, told the BBC that the US was experiencing a two-sided storm system, with a cold side of the system producing snow, high winds and blizzard conditions in parts of the country and a warm side bringing thunderstorms, heavy rain and potential flooding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">" Il y a un air chaud et humide qui monte du golfe à travers la côte est, et puis l'air plus froid court derrière le système, " a déclaré Taylor. " Ces masses d'air en compétition sont à l'origine de tout ce temps. "</p>
+            <span class="english-block">"There's this warm, moist air that's surging from the Gulf up through the East Coast, and then the colder air is racing behind the system," Taylor said. "Those competing air masses are causing all this weather."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">La côte est a connu un temps humide et sombre pendant la majeure partie de la veille de Noël.</p>
+            <span class="english-block">The East Coast endured wet and dreary weather through most of Christmas Eve. New York City's Howard Beach neighourhood, a waterfront neighbourhood in the borough of Queens, saw flooding.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Des vents violents ont également abattu des arbres dans le Queens et dans la banlieue de Staten Island.</p>
+            <span class="english-block">High winds also downed trees in Queens and the borough of Staten Island.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"Si vous habitez dans un appartement sous-sol, déménagez à un étage supérieur avant que la pluie ne tombe et que les inondations ne se produisent", a écrit le Département de gestion des urgences de la ville de New York sur X.</p>
+            <span class="english-block">"If you live in a basement apartment, move to a higher floor ahead of heavy rain and flooding," the New York City Emergency Management Department wrote on X.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Les New-Yorkais et les touristes qui visitent la ville pour ce qui est généralement un Noël pittoresque ont enduré des vents violents et des cieux gris sans relâche pendant la majeure partie de la journée.</p>
+            <span class="english-block">New Yorkers – and the tourists who visit the city for what is usually a picturesque Christmas – endured gusty wind and relentlessly grey skies for most of the day.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Mais le climat a eu le plus d'impact sur les voyages, car les Américains se sont rendus chez eux avant Noël vendredi.</p>
+            <span class="english-block">But the weather's biggest impact was on travel, as Americans travelled home ahead of Christmas Day on Friday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Un avion de Delta Air Lines transportant 190 passagers s'est glissé d'une piste glacée à l'aéroport de Minneapolis-St Paul, qui a connu des conditions de neige et de tempête de neige cette semaine.</p>
+            <span class="english-block">A Delta Air Lines plane carrying 190 passengers slid off an icy taxiway at Minneapolis-St Paul Airport, which has seen snow and blizzard conditions this week. Authorities reported no injuries.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">John Welbes, porte-parole de l'aéroport, a déclaré à la BBC que la police et les pompiers ont répondu à l'incident et que les passagers ont été escortés au terminal en bus.</p>
+            <span class="english-block">John Welbes, a spokesperson for the airport, told the BBC that police and firefighters responded to the incident and passengers were escorted back to the terminal in buses.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">"L'aéroport et Delta évaluent le retrait de l'avion et le remorquage", a-t-il déclaré.</p>
+            <span class="english-block">"The airport and Delta are assessing the removal of the plane and towing it," he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">"Nous avons été ouverts et nous avons pris des vols à travers la neige", dit- il. "L'aéroport était en service quand cela s'est produit, il a continué à fonctionner depuis l'incident".</p>
+            <span class="english-block">"We have been open and taking flights through the snowfall," he says. "The airport was operating when this happened, it has continued to operate since the incident took place."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Plus tôt ce mois-ci, l'Association américaine de l'automobile (AAA) a prévu que 121,46 millions d'Américains parcourraient au moins 80 km de chez eux pendant la période des fêtes.</p>
+            <span class="english-block">Earlier this month, the American Automobile Association (AAA) forecast 121.46 million Americans would be travelling at least 50 miles (80km) from their home around the festive period.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Les gens portent des ponchos en plastique pour faire face au vent à New York.</p>
+            <span class="english-block">People don plastic ponchos to brave the wind in New York City.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Les alertes météorologiques se sont également étendues au nord du Canada, qui se préparait à une forte neige dans certaines parties du pays.</p>
+            <span class="english-block">Weather warnings also extended north into Canada, which was bracing for heavy snow in parts of the country.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Environnement Canada a émis un avertissement de tempête d'hiver au niveau "orange" pour plusieurs endroits dans les provinces de l'Ontario, de la Colombie-Britannique, du Manitoba, du Nouveau-Brunswick, de Terre-Neuve et du Labrador, du Nunavut et du Québec.</p>
+            <span class="english-block">Environment Canada issued an "orange" level winter storm warning for multiple locations within the provinces of Ontario, British Columbia, Manitoba, New Brunswick, Newfoundland and Labrador, Nunavut and Quebec.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Les alertes au niveau "orange" indiquent des conditions météorologiques graves susceptibles de causer des dommages ou des destructions.</p>
+            <span class="english-block">"Orange" level alerts indicate severe weather that is likely to cause damage or destruction.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Environnement Canada prévoit des "conditions de tempête de neige persistantes" pour Churchill, au Manitoba, avec le potentiel de neige de jusqu'à 10 cm et une "visibilité proche de zéro".</p>
+            <span class="english-block">Environment Canada forecast "persistent blizzard conditions" for Churchill, Manitoba, with the potential for up to 4in (10cm) of snowfall and "near-zero visibility."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Il y avait aussi des avertissements d'inondations côtières le long de la côte de la Colombie-Britannique, y compris à Vancouver, et sur la côte est en Nouvelle-Écosse.</p>
+            <span class="english-block">There were also warnings of coastal flooding along the BC coast, including in Vancouver, and on the east coast in Nova Scotia.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Toronto, en Ontario, a connu de forts vents, avec des vents de 90 km/h dans les zones proches des Grands Lacs.</p>
+            <span class="english-block">Toronto, Ontario, experienced strong winds, with gusts of up to 90km/h in areas near the Great Lakes.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Sakshi Venkatraman a contribué à ce rapport.</p>
+            <span class="english-block">Sakshi Venkatraman contributed to this report.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
