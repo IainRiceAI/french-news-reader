@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry Potter fans and critics give their verdicts on new TV show</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">top-stories</div>
+        <h1>Harry Potter fans and critics give their verdicts on new TV show</h1>
+        <div class="meta-info">
+            <span>📅 Fri, 25 Dec 2026 17:42:42 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: After years of waiting, the first two episodes of the new Harry Potter TV show are finally here.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Les trois personnages principaux de la série - Arabella Stanton comme Hermione Granger, Dominic McLaughlin comme Harry Potter et Alastair Stout comme Ron Weasley</p>
+            <span class="english-block">The show's three main characters - Arabella Stanton as Hermione Granger, Dominic McLaughlin as Harry Potter and Alastair Stout as Ron Weasley</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les épisodes de la longue série télévisée Harry Potter ont été diffusés pour la première fois, les fans de l'histoire disant qu'ils sont une "marquable adaptation" et "plus sombre et plus drôle" que le livre.</p>
+            <span class="english-block">Episodes of the long-awaited Harry Potter TV series have aired for the first time, with fans of the story saying they are a "wonderful adaptation" and "darker and funnier" than the book.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Les critiques de la télévision ont eu des réactions mitigées, l'un d'entre eux disant que la série "ne possède tout simplement pas la magie des films".</p>
+            <span class="english-block">Reaction from TV critics has been mixed, with one saying the series "just doesn't have the magic of the films".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Deux épisodes de Harry Potter et la pierre philosophe ont été diffusés simultanément sur HBO Max dans plusieurs fuseaux horaires à travers le monde.</p>
+            <span class="english-block">Two episodes of Harry Potter and the Philosopher's Stone were released simultaneously on HBO Max in multiple time zones around the world.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">Émissionnée près de 30 ans après la publication du premier livre, et un quart de siècle après le premier film, la série télévisée couvrira finalement les sept livres et prendra 10 ans pour être réalisée.</p>
+            <span class="english-block">Airing almost 30 years after the first book was published, and a quarter of a century on from the first film, the TV series will eventually span all seven of the books and take 10 years to make.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">"J'ai été ému en le regardant et j'ai pleuré quelques fois", dit Jennifer Peiro, fan de Harry Potter, qui vit à Stockholm.</p>
+            <span class="english-block">"I was emotional watching it and cried a few times," says Stockholm-based Harry Potter fan Jennifer Peiro.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Attention: Cet article contient des spoilers.</p>
+            <span class="english-block">Warning: This article contains spoilers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Peiro - qui fait partie de la communauté dite "Pottergram" de personnes qui gèrent des comptes Instagram dédiés aux histoires - dit que c'est une "merveilleuse adaptation" et "plus précises que les livres".</p>
+            <span class="english-block">Peiro - who is part of the so-called "Pottergram" community of people who run Instagram accounts dedicated to the stories - says it is a "wonderful adaptation" and "more book-accurate".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Les créateurs avaient promis que la série télévisée explorerait de nouvelles intrigues, ce que Peiro dit aimer.</p>
+            <span class="english-block">The creators had promised the TV show would explore new plot lines - which Peiro says she loves.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">"Dans les livres, Hermione nous dit que lorsqu'un magicien né de Muggles [un magicien qui n'a pas de parents magiques] reçoit leur lettre à Hogwarts, un professeur vient toujours à la maison pour lui expliquer", dit- elle.</p>
+            <span class="english-block">"In the books, Hermione tells us that when a Muggle-born [a wizard who has non-magical parents] receives their letter to Hogwarts, a teacher always comes to the house to explain," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">"Et dans la série, on peut voir ça. Je pense que c'est génial.</p>
+            <span class="english-block">"And in the series we get to see that. I think that's brilliant.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">"J'ai aimé que nous ayons pu voir l'histoire de l'arrière-plan de la façon dont Ron a eu cette fameuse tache sur son nez sur le Hogwarts Express", ajoute- t- elle.</p>
+            <span class="english-block">"I liked that we got to see the back story of how Ron got that famous smudge on his nose on the Hogwarts Express," she adds.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Les écrivains ont aussi inventé une toute nouvelle histoire pour le directeur de Hogwarts Dumbledore, qui doit résoudre un nouveau problème difficile sur la série.</p>
+            <span class="english-block">The writers have also invented a whole new story for Hogwarts headmaster Dumbledore, who has to crack a new intractable problem over the series.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Jennifer Peiro, fan de Potter, sur la photo dans son costume de Hogwarts, dit qu'elle pense que la nouvelle série télévisée est plus fidèle aux livres</p>
+            <span class="english-block">Potter fan Jennifer Peiro, pictured in her Hogwarts costume, says she feels the new TV series is more true to the books</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">La série télévisée est composée de huit épisodes sur huit heures, et chaque série couvrira un livre, par rapport aux films qui ont duré environ deux heures et demie chacun.</p>
+            <span class="english-block">The TV show is made up of eight episodes over eight hours, and each series will cover one book, compared with the films which were around two-and-a-half hours each.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Cela laisse beaucoup plus d'espace pour aller dans l'histoire des personnages principaux, et les montrer dans leur environnement familial.</p>
+            <span class="english-block">It leaves a lot more space to go into the back story of the main characters, and show them in their home environments.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">" J'aimais beaucoup les films, dit Anastasia, une fan de Harry Potter de Londres, âgée de 12 ans, qui a lu tous les livres à l'âge de sept ans. " Après avoir vu tous les films, je pensais que mon cerveau serait coincé avec l'image des anciens acteurs, mais ce n'est pas vraiment le cas. "</p>
+            <span class="english-block">"I loved it," says 12-year-old Harry Potter fan Anastasia from London, who read all the books when she was seven. "Having seen all the films, I thought my brain would be stuck with the image of the old actors, but it's actually not like that."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Elle dit que le nouveau Harry est "plus adorable" et qu'il est "plus facile de lui faire preuve d'empathie et de pitié quand on voit les autres enfants le traiter avec horreur à l'école".</p>
+            <span class="english-block">She says the new Harry is "more adorable" and it is "easier to empathise and feel sorry for him as you see the other kids being horrid to him at school."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Anastasia pense que la nouvelle Hermione semble "un peu plus familière, réaliste et moins confiante.</p>
+            <span class="english-block">Anastasia thinks the new Hermione seems "a bit more relatable and realistic and less confident. She's not just the over-the-top know-it-all character that she is in the films."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Elle dit qu'elle aimait les nouvelles histoires sur la vie de famille d'Hermie qui ne sont pas dans le livre, et qu'il y a plus de place pour les détails qui ne pourraient pas s'intégrer dans les films.</p>
+            <span class="english-block">She says she loved the new plot twists about Hermione's home life that are not in the book, and that there is more room for details that couldn't fit into the films.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Anastasia, 12 ans, dit qu'elle aimait les émissions de télévision et qu'elle pense que le nouveau Harry et Hermione sont plus rapprochés</p>
+            <span class="english-block">Harry Potter fan Anastasia, 12, says she loved the TV shows and she thinks the new Harry and Hermione are more relatable</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">C'était " beaucoup plus drôle que le film original ", déclare Bhargav Chandramouli, 22 ans, éditeur du site de nouvelles Harry Potter Wizarding Press.</p>
+            <span class="english-block">It was "way funnier than the original movie," says Chicago-based Bhargav Chandramouli, 22, editor of Harry Potter news site Wizarding Press.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Il est resté debout jusqu'à 2 heures heure locale pour regarder le premier épisode au moment où il est tombé. Il pense que le rythme était un peu trop rapide - " beaucoup de scènes fonctionnent à un rythme de " blink-and-you-miss-it ", mais dit que l'acteur Dominic McLaughlin est le " plus expressif et le plus débile acteur pour Harry que nous puissions demander ".</p>
+            <span class="english-block">He stayed up until 02:00 local time to watch the first episode the moment it dropped. He thinks the pacing was a bit too quick - "a lot of scenes operate at a 'blink-and-you-miss-it' pace," but says actor Dominic McLaughlin is the most "expressive and sassiest actor for Harry we could ask for."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">" Les films ont été une grande partie de mon enfance, dit Gaetano Setticasi, 27 ans, qui a un compte Instagram pour les fans de Harry Potter depuis sa maison en Sicile. " J'avais mes préoccupations à l'avance, mais c'était incroyable.</p>
+            <span class="english-block">"The movies were a big part of my childhood," says 27-year-old Gaetano Setticasi, who runs a Harry Potter fan Instagram account from his home in Sicily. "I had my concerns beforehand, but it was incredible. I was surprised at how emotional it was, especially when we see Harry trying to track down his family."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Une autre " Potterhead ", Suzanne Knill, de Surrey, dit qu'elle " aimait les détails des années 1990 - les voitures, les boîtes de téléphone, les publicités dans les rues, l'inclusion du restaurant Wimpy et les marcheurs à vitesse rapide en costumes de coque ", dit-elle.</p>
+            <span class="english-block">Another 'Potterhead', Suzanne Knill from Surrey,  says she "liked the 1990s details - the cars, the phone boxes, adverts on the streets, the inclusion of the Wimpy restaurant and speed walkers in shell suits," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">JK Rowling - dont les sept romans Harry Potter ont été publiés entre 1997 et 2007, vendant plus de 600 millions d'exemplaires dans le monde - a déclaré qu'elle était " ravi " de la série et qu'elle espérait que " les fans l'aiment autant que moi ".</p>
+            <span class="english-block">JK Rowling - whose seven Harry Potter novels were published between 1997 and 2007, going on to sell more than 600 million copies worldwide - has said she is "delighted" with the series and she hopes "fans love it as much as I do".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Les prochains épisodes seront diffusés hebdomadairement à partir du 4 janvier.</p>
+            <span class="english-block">The next episodes will be released weekly from 4 January.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Le nouvel arrivant Dominic McLaughlin joue Harry Potter, tandis qu'Alastair Stout joue Ron Weasley et Arabella Stanton joue Hermione Granger.</p>
+            <span class="english-block">Newcomer Dominic McLaughlin plays Harry Potter, while Alastair Stout stars as Ron Weasley and Arabella Stanton as Hermione Granger.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Ils ont été choisis parmi plus de 30.000 enfants qui ont assisté aux auditions.</p>
+            <span class="english-block">They were chosen from more than 30,000 children who turned up for auditions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Ils sont rejoints par des stars adultes dont John Lithgow comme Dumbledore, Janet McTeer comme Minerva McGonagall, Paapa Essiedu comme Severus Snape et Nick Frost comme Hagrid.</p>
+            <span class="english-block">They are joined by adult stars including John Lithgow as Dumbledore, Janet McTeer as Minerva McGonagall, Paapa Essiedu as Severus Snape and Nick Frost as Hagrid. Warwick Davis returns as Professor Filius Flitwick.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">"Je pense que les fans vont adorer le fait que les jeunes acteurs vivent sur le plateau et sont totalement immergés dans le film", a déclaré à la BBC Jake Kanter, qui couvre Harry Potter pour Deadline.</p>
+            <span class="english-block">"I think fans will love the fact that the young cast are living on the set and totally immersed in it," Jake Kanter, who covers Harry Potter for Deadline magazine, tells the BBC.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">"Les acteurs vivent dans un monde parallèle fou où ils vont à l'école dans les studios, et ils passent leurs journées sur le plateau à Hogwarts", dit-il, ajoutant que le plateau de Hertfordshire est en fait un bâtiment comme Hogwarts que l'on peut parcourir.</p>
+            <span class="english-block">"The actors are living in a crazy parallel world where they go to school at the studios, and they spend their days on set in Hogwarts," he says, adding that the set in Hertfordshire is actually a building just like Hogwarts that you can walk around.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Les acteurs de Harry Potter Dominic McLaughlin, Arabella Stanton et Alastair Stout ont parlé à la BBC</p>
+            <span class="english-block">Harry Potter actors Dominic McLaughlin, Arabella Stanton and Alastair Stout spoke to the BBC</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Mais tout le monde n'est pas fan de Harry Potter. " Pour les spectateurs occasionnels, surtout les plus jeunes, cela peut être un peu trop ", note le Daily Mail.</p>
+            <span class="english-block">But not everyone is a Harry Potter fan. The Daily Mail's review notes that "for casual viewers, especially younger ones, this might all be a bit much."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Le critique de la télévision du journal, Christopher Stevens, donne cinq étoiles au programme. " Un simple regard ne suffit pas à tout absorber ", dit- il.</p>
+            <span class="english-block">The paper's TV critic Christopher Stevens gives the programme five stars. "Watching once isn't nearly enough to take it all in," he says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Ce sera une "bénédiction" pour les fans des livres, en particulier pour les milléniaux qui ont grandi avec eux, mais cela pourrait sembler "surchargé" pour les téléspectateurs de la génération Z, écrit-il.</p>
+            <span class="english-block">It will be "bliss" for fans of the books, especially the millennials who grew up with them, but it might feel like "overload" for Gen Z viewers, he writes.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Le Times attribue à la série télévisée quatre étoiles, disant qu'elle est "très excitante" et qu'elle se sent "plus profonde" et plus crédible que les films.</p>
+            <span class="english-block">The Times gives the TV series four stars, saying it is "quite a thrill" and feels "deeper" and more believable than the films.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Mais Anita Singh du Telegraph écrit qu'il y a " un sentiment inquiétant que c'est finalement juste une prise d'argent ", et donne à la série HBO seulement trois étoiles.</p>
+            <span class="english-block">But Anita Singh at The Telegraph writes there is an "unsettling feeling that it's ultimately just a cash-grab," and gives the HBO series just three stars. The TV series "just doesn't have the magic of the films," she says, adding that "there is too much filler."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Nick Hilton du Independent lui donne deux étoiles, disant que la série "a l'air belle" et que "l'attention aux détails est à couper le souffle", mais c'est une "capture d'argent inutile".</p>
+            <span class="english-block">The Independent's Nick Hilton gives it two stars, saying the series "looks beautiful" and the "attention to detail is breathtaking," but it's a "pointless cash grab."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">Le tournage de la série a commencé en 2025, avec Francesca Gardiner en tant que producteur exécutif et scénariste en chef.</p>
+            <span class="english-block">Filming for the series began in 2025, with Francesca Gardiner as executive producer and head screenwriter.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">"Je pense que toute bonne histoire mérite d'être racontée à nouveau, mais c'est l'une des meilleures histoires du monde", a déclaré Gardiner plus tôt ce mois-ci.</p>
+            <span class="english-block">"I think that any good story deserves a re-telling, but this is one of the best stories in the world," Gardiner said earlier this month.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Elle a précédemment travaillé sur des drames de haut niveau, notamment la succession de HBO et His Dark Materials, ainsi que Killing Eve de BBC America.</p>
+            <span class="english-block">She previously worked on high-profile dramas including HBO's Succession and His Dark Materials, as well as BBC America's Killing Eve.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Rowling était producteur exécutif de la série, mais aurait eu une approche à la main.</p>
+            <span class="english-block">Rowling was an executive producer on the show, but has reportedly had a hands-off approach.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="215.0" data-end="220.0">
+            <p class="french-block">Elle a été absente de la première de Londres plus tôt ce mois-ci, affirmant que c'était pour "motifs familiaux".</p>
+            <span class="english-block">She did not attend the London premiere earlier this month, saying this was for "family reasons." The author has become known for her outspoken views on the issue of gender identity. She says she is defending women's rights and has denied accusations of transphobia.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="220.0" data-end="225.0">
+            <p class="french-block">Janet McTeer en tant que professeur Minerva McGonagall, dirige une procession d'étudiants dans la salle à manger principale de Hogwarts sur le nouveau set des studios Warner Bros. Leavesden</p>
+            <span class="english-block">Janet McTeer as Professor Minerva McGonagall, leads a procession of students in Hogwarts' main dining hall on the new set at Warner Bros. Studios Leavesden</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="225.0" data-end="230.0">
+            <p class="french-block">Anthony Lee, de Londres, a déclaré à la BBC qu'en tant que grand fan des livres et des films, il était très sceptique quant à la nouvelle série.</p>
+            <span class="english-block">Anthony Lee from London told the BBC as a huge fan of the books and films, he was highly sceptical about the new series.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="230.0" data-end="235.0">
+            <p class="french-block">"Mais après avoir regardé les épisodes 1 et 2... je les trouve drôles, sombres mais surtout très réalistes et plus crédibles que les films".</p>
+            <span class="english-block">"But having watched episodes one and two... I find them funny, dark but most of all very realistic and more believable than the films."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="235.0" data-end="240.0">
+            <p class="french-block">Pendant ce temps, Amanda Kirk, rédactrice d'un site Web d'actualités Harry Potter, The Leaky Cauldron, dans le Massachusetts, a déclaré: " Depuis que j'ai 10 ans, je n'ai pas été aussi excitée par une émission de télévision. "</p>
+            <span class="english-block">Meanwhile, Massachusetts-based Amanda Kirk, editor at The Leaky Cauldron, a Harry Potter news website said: "Since I was 10 years old, I have not been this excited for a TV show."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="240.0" data-end="245.0">
+            <p class="french-block">Elle raconte à la BBC que lorsqu'elle a appris que HBO faisait un remake de Harry Potter, "j'ai roulé les yeux et j'avais de faibles attentes".</p>
+            <span class="english-block">She tells the BBC that when she first heard that HBO was doing a remake of Harry Potter "I rolled my eyes and had low expectations".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="245.0" data-end="250.0">
+            <p class="french-block">Elle a dit que tout était question d'"argent, évidemment", ajoutant que "les gens chargés des budgets veulent quelque chose de sûr".</p>
+            <span class="english-block">It was all about "money, obviously", she said, adding that "the people in charge of the budgets want a sure thing".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="250.0" data-end="255.0">
+            <p class="french-block">"Mais ensuite, j'ai visité le tournage de la série et j'ai vu que toutes les personnes qui y travaillent - producteurs, réalisateurs, costume et décorateurs - aiment profondément l'histoire de Harry Potter et qu'elles se soucient vraiment", dit- elle.</p>
+            <span class="english-block">"But then I went and visited the set for the series, and I saw that all the people working on it - producers, directors, costume and set designers - deeply love the Harry Potter story and they really care," she says.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="255.0" data-end="260.0">
+            <p class="french-block">"Je vois par les commentaires sur les sites de fans que les gens veulent ça", a- t- elle dit.</p>
+            <span class="english-block">"I can see from the comments on the fan sites that people want this," she said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="260.0" data-end="265.0">
+            <p class="french-block">"Nous avons eu les parcs à thème, les boutiques Harry Potter et les franchises, mais ceux d'entre nous qui aiment le monde de Harry y ont sauté et nous n'avons jamais voulu partir".</p>
+            <span class="english-block">"We've had the theme parks and the Harry Potter shops and the franchises. But those of us who love Harry's world jumped into it and we never wanted to leave."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="265.0" data-end="270.0">
+            <p class="french-block">Partagez vos pensées sur la nouvelle série</p>
+            <span class="english-block">Share your thoughts on the new series</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="270.0" data-end="275.0">
+            <p class="french-block">Meilleurs films et émissions de télévision de 2026</p>
+            <span class="english-block">Best films and TV shows of 2026</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="275.0" data-end="280.0">
+            <p class="french-block">Nouvelles intrigues et coins de Hogwarts  Harry Potter casté dans la nouvelle émission de télévision</p>
+            <span class="english-block">New plot lines and corners of Hogwarts – Harry Potter cast on the new TV show</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="280.0" data-end="285.0">
+            <p class="french-block">Les pièces Harry Potter publiées par la Royal Mint avant la nouvelle série télévisée</p>
+            <span class="english-block">Harry Potter coins released by Royal Mint ahead of new TV series</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
