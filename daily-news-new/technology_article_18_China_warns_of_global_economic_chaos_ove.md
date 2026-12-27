@@ -27,9 +27,9 @@
 
 ### Section 3
 
-**🇬🇧 EN:** Late on Thursday, President Trump said "I'll sign it" after Congress passed the legislation earlier in the week.
+**🇬🇧 EN:** US President Donald Trump said "I'll sign it" late on Thursday, after Congress passed the legislation earlier in the week.
 
-**🇫🇷 FR:** *Jeudi soir, le président Trump a dit "je le signerai" après que le Congrès ait adopté la loi plus tôt dans la semaine.*
+**🇫🇷 FR:** *Le président américain Donald Trump a dit "je le signerai" tard jeudi, après que le Congrès ait adopté la loi plus tôt cette semaine.*
 
 ---
 
@@ -43,17 +43,17 @@
 
 ### Section 5
 
-**🇬🇧 EN:** The most advanced technology is crucial to the AI race, and scrutiny over it has increased because of the Nvidia scandal.
+**🇬🇧 EN:** The most advanced technology is crucial to the AI race, while scrutiny over it has increased because of the Nvidia scandal.
 
-**🇫🇷 FR:** *La technologie la plus avancée est cruciale pour la course à l'IA, et le contrôle sur elle a augmenté à cause du scandale Nvidia.*
+**🇫🇷 FR:** *La technologie la plus avancée est cruciale pour la course à l'IA, alors que le contrôle sur elle a augmenté à cause du scandale Nvidia.*
 
 ---
 
 ### Section 6
 
-**🇬🇧 EN:** In an unusually strong and direct statement on its website, the Chinese Commerce Ministry said the legislation "seriously interferes with the sovereignty of other countries" and "severely undermines the international economic and trade order".
+**🇬🇧 EN:** The Chinese Commerce Ministry said in an unusually strong and direct statement that the legislation "seriously interferes with the sovereignty of other countries" and "severely undermines the international economic and trade order".
 
-**🇫🇷 FR:** *Dans une déclaration inhabituellement forte et directe sur son site Web, le ministère chinois du Commerce a déclaré que la législation "interférait sérieusement avec la souveraineté d'autres pays" et "sous-fonctionnait gravement l'ordre économique et commercial international".*
+**🇫🇷 FR:** *Le ministère chinois du Commerce a déclaré dans une déclaration inhabituellement forte et directe que la législation "interfère sérieusement avec la souveraineté des autres pays" et "affaiblit gravement l'ordre économique et commercial international".*
 
 ---
 
@@ -75,9 +75,9 @@
 
 ### Section 9
 
-**🇬🇧 EN:** Trump acknowledged the potentially serious impact on the global economy Wednesday when he told the Wall Street Journal the new laws would "likely cause a large-scale trade war, and worse".
+**🇬🇧 EN:** Trump acknowledged the potentially serious impact on the global economy on Wednesday, when he told the Wall Street Journal that the new laws would "likely cause a large-scale trade war and worse".
 
-**🇫🇷 FR:** *Trump a reconnu l'impact potentiellement grave sur l'économie mondiale mercredi, lorsqu'il a déclaré au Wall Street Journal que les nouvelles lois "entraîneraient probablement une guerre commerciale à grande échelle, et pire encore".*
+**🇫🇷 FR:** *Trump a reconnu l'impact potentiellement grave sur l'économie mondiale mercredi, lorsqu'il a déclaré au Wall Street Journal que les nouvelles lois "entraîneraient probablement une guerre commerciale à grande échelle et pire".*
 
 ---
 
@@ -91,9 +91,9 @@
 
 ### Section 11
 
-**🇬🇧 EN:** It was intended to remove uncertainty about tariffs and the flow of rare earths from China to the US. The raw materials are crucial to much technology manufacturing, including computer chips.
+**🇬🇧 EN:** It was intended to remove uncertainty about tariffs and the flow of rare earth minerals from China to the US. The raw materials are crucial to much technology manufacturing, including computer chips.
 
-**🇫🇷 FR:** *Il a été conçu pour éliminer l'incertitude concernant les tarifs et le flux de terres rares de Chine vers les États-Unis.*
+**🇫🇷 FR:** *Il a été conçu pour éliminer l'incertitude concernant les tarifs et le flux de minéraux de terres rares de Chine vers les États-Unis.*
 
 ---
 
@@ -107,9 +107,9 @@
 
 ### Section 13
 
-**🇬🇧 EN:** The US government has been working to reduce that dependence and the six-month extension gave it more time to boost domestic production and find alternative sources.
+**🇬🇧 EN:** The US government has been working to reduce that dependence, and the six-month extension gave it more time to boost domestic production and find alternative sources.
 
-**🇫🇷 FR:** *Le gouvernement américain a travaillé pour réduire cette dépendance et la prolongation de six mois lui a donné plus de temps pour stimuler la production intérieure et trouver des sources alternatives.*
+**🇫🇷 FR:** *Le gouvernement américain a travaillé pour réduire cette dépendance, et la prolongation de six mois lui a donné plus de temps pour stimuler la production intérieure et trouver des sources alternatives.*
 
 ---
 
@@ -187,9 +187,9 @@
 
 ### Section 23
 
-**🇬🇧 EN:** US allies the European Union (EU) and Japan have criticised the new controls given they have companies that stand to lose out on sales to China.
+**🇬🇧 EN:** The EU and Japan have criticised the new controls given they have companies that stand to lose out on sales to China.
 
-**🇫🇷 FR:** *Les alliés américains, l'Union européenne (UE) et le Japon, ont critiqué les nouveaux contrôles, étant donné que ces derniers ont des entreprises qui risquent de perdre des ventes à la Chine.*
+**🇫🇷 FR:** *L'UE et le Japon ont critiqué les nouveaux contrôles, étant donné que ces deux pays ont des entreprises qui risquent de perdre leurs ventes en Chine.*
 
 ---
 
@@ -203,15 +203,15 @@
 
 ### Section 25
 
-**🇬🇧 EN:** Those are already banned from China, but lower-level machines and maintenance services could be affected by the new laws which the company warned "could further disrupt global semiconductor supply chains, exacerbating existing shortages".
+**🇬🇧 EN:** Those are already banned from China, but lower-level machines and maintenance services could be affected by the new laws, which the company warned "could further disrupt global semiconductor supply chains, exacerbating existing shortages".
 
-**🇫🇷 FR:** *Ces machines sont déjà interdites en Chine, mais les machines et services de maintenance de niveau inférieur pourraient être affectés par les nouvelles lois, qui, selon la société, " pourraient encore perturber les chaînes d'approvisionnement mondiales en semi-conducteurs, aggravant les pénuries existantes ".*
+**🇫🇷 FR:** *Ces machines sont déjà interdites en Chine, mais les machines et services de maintenance de niveau inférieur pourraient être affectés par les nouvelles lois, ce qui, a averti la société, " pourrait encore perturber les chaînes d'approvisionnement mondiales en semi-conducteurs, aggravant les pénuries existantes ".*
 
 ---
 
 ### Section 26
 
-**🇬🇧 EN:** The EU Chamber of Commerce in China said the legislation could leave its members facing US penalties for failing to comply, and Chinese retaliation for complying.
+**🇬🇧 EN:** The EU Chamber of Commerce in China said the legislation could leave its members facing US penalties for failing to comply and Chinese retaliation for complying.
 
 **🇫🇷 FR:** *La Chambre de commerce de l'UE en Chine a déclaré que la législation pourrait faire face à des sanctions américaines pour non-respect et à des représailles chinoises pour non-respect.*
 
@@ -227,17 +227,17 @@
 
 ### Section 28
 
-**🇬🇧 EN:** Nvidia is regarded as the world's key producer of AI chips, and according to the tech analyst Dan Ives "in a worst case scenario" 15%-20% of its chip sales could be affected.
+**🇬🇧 EN:** Nvidia is regarded as the world's key producer of AI chips and according to tech analyst Dan Ives "in a worst-case scenario" 15%-20% of its chip sales could be affected.
 
-**🇫🇷 FR:** *Nvidia est considérée comme le principal producteur mondial de puces d'IA, et selon l'analyste technologique Dan Ives "dans le pire des cas", 15% à 20% de ses ventes de puces pourraient être affectées.*
+**🇫🇷 FR:** *Nvidia est considérée comme le principal producteur mondial de puces d'IA et selon l'analyste technologique Dan Ives "dans le pire des cas", 15% à 20% de ses ventes de puces pourraient être affectées.*
 
 ---
 
 ### Section 29
 
-**🇬🇧 EN:** President Trump may feel he has little choice but to sign the new laws into force given the strong support in Washington from both Republicans and Democrats.
+**🇬🇧 EN:** Trump may feel he has little choice but to sign the new laws into force given the strong support in Washington from both Republicans and Democrats.
 
-**🇫🇷 FR:** *Le président Trump peut penser qu'il n'a pas d'autre choix que de signer les nouvelles lois en vigueur compte tenu du fort soutien à Washington des républicains et des démocrates.*
+**🇫🇷 FR:** *Trump peut penser qu'il n'a pas d'autre choix que de signer les nouvelles lois en vigueur compte tenu du fort soutien à Washington des républicains et des démocrates.*
 
 ---
 

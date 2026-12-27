@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boxing Day sales footfall down 11% year on year</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">business</div>
+        <h1>Boxing Day sales footfall down 11% year on year</h1>
+        <div class="meta-info">
+            <span>📅 Sat, 26 Dec 2026 18:08:04 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Figures from MRI Software show footfall across all UK retail destinations was 11% below last year's level.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Les ventes en Boxing Day sont- elles aussi populaires qu'auparavant?</p>
+            <span class="english-block">Are Boxing Day sales as popular as they used to be?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Les ventes de la Boxing Day ont connu une augmentation de 11% en moins que en 2025, les rues les plus touchées, selon les chiffres.</p>
+            <span class="english-block">The Boxing Day sales have seen 11% less footfall than 2025, with high streets hit the hardest, according to figures.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Les données publiées par MRI Software ont montré que la pénétration dans toutes les destinations de détail britanniques à 17h00 GMT samedi était en baisse, après que les chiffres préliminaires de midi aient suggéré que les ventes étaient en marche.</p>
+            <span class="english-block">Data released by MRI Software showed footfall at all UK retail destinations by 17:00 GMT on Saturday was down, after preliminary midday figures suggested sales were off to a steady start.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Les routes ont connu la plus forte baisse avec une baisse de 15,5% depuis 2025, suivie par les parcs de détail à 10,8%.</p>
+            <span class="english-block">High streets saw the sharpest decline with a 15.5% fall since 2025, followed by retail parks at 10.8%.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">L'IRM a déclaré que, bien que les chiffres suggèrent "un jour de boxe plus modéré que l'an dernier", les intempéries perturbées ont pu avoir un impact - ajoutant que la période post-Noël est " loin d'être terminée " avec les détaillants espérant avoir plus de visites avant le Nouvel An.</p>
+            <span class="english-block">MRI said that although the figures suggest "a more subdued Boxing Day than last year", unsettled weather may have had an impact - adding that the post-Christmas period is "far from over" with retailers hoping for more visits before the New Year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Le taux de croissance jusqu'à midi samedi dans toutes les destinations de détail britanniques était de 0,2% inférieur au niveau de l'année dernière, selon les données préliminaires de l'IRM.</p>
+            <span class="english-block">Footfall up until midday on Saturday across all UK retail destinations was 0.2% below last year's level, according to MRI's preliminary data.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">L'IRM a suggéré que la baisse après midi était peut-être due à une "pérature météorologique aggravée" qui aurait pu "décourager certains acheteurs de partir", en particulier lors de visites de magasinage plus décontractées.</p>
+            <span class="english-block">MRI suggested the post-midday dip may have been driven by "worsening weather" which could have "discouraged some shoppers from heading out", particularly on more leisurely shopping visits.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Les centres commerciaux, qui avaient enregistré une augmentation de 6% à midi, ont également glissé dans le territoire négatif avec une baisse de 2% par rapport à l'année dernière.</p>
+            <span class="english-block">Shopping centres, which had recorded a 6% increase at midday, also slipped into the negative territory with a 2% decrease on last year's footfall.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">"Le Boxing Day ne concerne plus uniquement les achats; les gens peuvent se rendre dans les villes pour manger, faire des excursions au cinéma et d'autres activités de loisirs, en plus de parcourir les ventes, de sorte que la météo a peut-être influencé ces décisions aussi", a déclaré l'IRM.</p>
+            <span class="english-block">"Boxing Day is no longer solely about shopping; people may be heading into towns and cities to enjoy dining, cinema trips and other leisure activities, alongside browsing the sales, so the weather may have influenced these decisions too," MRI said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Ces chiffres viennent après qu'une enquête commandée par Barclays ait révélé que plus d'un tiers des adultes britanniques prévoyaient de faire du shopping, soit une augmentation de 26% l'an dernier, mais que les dépenses globales devraient chuter de 3,6 milliards de livres sterling l'an dernier à environ 3 milliards cette année.</p>
+            <span class="english-block">The figures come after a survey commissioned by Barclays found that more than a third of UK adults planned on shopping, an increase from 26% last year, but that overall spending was projected to fall from £3.6bn last year to about £3bn this year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">La plupart des dépenses devraient également avoir lieu en ligne, selon l'enquête. Certains grands détaillants, dont Aldi, John Lewis, Marks and Spencer et Next, ont fermé la plupart de leurs magasins physiques le jour de la boxe cette année.</p>
+            <span class="english-block">Much of the spending is also expected to take place online, the survey found. Some major retailers including Aldi, John Lewis, Marks and Spencer, and Next have kept most of their physical shops shut on Boxing Day this year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Les acheteurs se dirigent vers le magasin de sport de JD sur Oxford Street, dans le centre de Londres.</p>
+            <span class="english-block">Shoppers head to JD sports store on Oxford Street in central London</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">La professeure principale Dr Amna Khan a déclaré à BBC News que la Boxing Day " n'est plus ce qu'elle était ", en partie à cause de " l'incertitude économique " qui, selon elle, rend les acheteurs plus " conscients, réfléchis et intentionnels " avec leurs dépenses.</p>
+            <span class="english-block">Senior lecturer Dr Amna Khan told BBC News that Boxing Day "isn't what it used to be", partly because of "economic uncertainty" which she says makes shoppers more "conscious, considered and intentional" with their spend.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">" [Les achats du jour de la boxe] peuvent être un événement social. Il ne s'agit pas seulement de faire une offre, mais aussi de se connecter avec d'autres personnes ", a déclaré Khan, spécialiste du comportement des consommateurs et du commerce de détail à la Manchester Metropolitan University Business School.</p>
+            <span class="english-block">"[Boxing Day shopping] can be a social event. It's not just about grabbing a bargain, it can be to actually connect with other people too", said Khan, who specialises in consumer behaviour and retailing at Manchester Metropolitan University Business School.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Elle a ajouté que les détaillants de mode ont " souffert un peu cette année " avant Noël, en raison du temps plus doux le jour de Noël.</p>
+            <span class="english-block">She added that fashion retailers have "suffered a bit this year" in the lead up to Christmas, due to the milder Christmas Day weather.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">La période de réduction hivernale s'est également prolongée, les ventes du Black Friday devenant une partie clé du calendrier d'achat à partir de fin novembre.</p>
+            <span class="english-block">The winter discount period has also extended with Black Friday sales becoming a key part of the shopping calendar from late November.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Une pluie et des vents violents perturbent les plans de la Boxing Day.</p>
+            <span class="english-block">Heavy rain and strong winds to disrupt Boxing Day plans</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Les achats de la journée de la boxe tombent à nouveau.</p>
+            <span class="english-block">Boxing Day shopping falls flat once again</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
