@@ -75,13 +75,29 @@
 
 ### Section 9
 
+**🇬🇧 EN:** Stopping the Boats
+
+**🇫🇷 FR:** *Arrêt des bateaux*
+
+---
+
+### Section 10
+
+**🇬🇧 EN:** Inside the international operation trying to stop small boats crossing the Channel
+
+**🇫🇷 FR:** *Dans l'opération internationale qui tente d'arrêter les petits bateaux de traverser la Manche*
+
+---
+
+### Section 11
+
 **🇬🇧 EN:** A group of migrants on a small boat in the Channel are assisted by British personnel
 
 **🇫🇷 FR:** *Un groupe de migrants dans un petit bateau dans la Manche sont aidés par du personnel britannique.*
 
 ---
 
-### Section 10
+### Section 12
 
 **🇬🇧 EN:** One factor is the fall in migrants entering Europe as a whole without permission.
 
@@ -89,7 +105,7 @@
 
 ---
 
-### Section 11
+### Section 13
 
 **🇬🇧 EN:** There were 29% fewer arriving in the first 10 months of 2026, compared with the same period in 2025, according to Frontex, the EU border agency, which tracks "irregular migration", outside normal rules.
 
@@ -97,7 +113,7 @@
 
 ---
 
-### Section 12
+### Section 14
 
 **🇬🇧 EN:** Global conflicts drive migration. The government believes the fall of the Assad regime in Syria reduced the number of Syrians by 67% in 2024-25.
 
@@ -105,7 +121,7 @@
 
 ---
 
-### Section 13
+### Section 15
 
 **🇬🇧 EN:** And Europe is also proving harder to enter.
 
@@ -113,7 +129,7 @@
 
 ---
 
-### Section 14
+### Section 16
 
 **🇬🇧 EN:** Bulgaria, on the edge of Europe, now has a fence along its entire border with Turkey, about 1,300 miles (2,100km) from the Channel. In recent years, it has been encouraged by the UK to take a tougher approach to enforcement.
 
@@ -121,7 +137,7 @@
 
 ---
 
-### Section 15
+### Section 17
 
 **🇬🇧 EN:** BBC News met border patrol teams who use 4x4 vehicles to intercept anyone spotted on an extensive system of cameras trying to get over the 3m (10ft) razor wire fence. This surveillance equipment is partly funded by the European Commission, with contributions from the UK.
 
@@ -129,7 +145,7 @@
 
 ---
 
-### Section 16
+### Section 18
 
 **🇬🇧 EN:** A patrol along the razor-wire fence on the Bulgaria-Turkey border
 
@@ -137,7 +153,7 @@
 
 ---
 
-### Section 17
+### Section 19
 
 **🇬🇧 EN:** It is the "most important land border in Europe", said the director general of Bulgaria's border police, Anton Zlatanov.
 
@@ -145,7 +161,7 @@
 
 ---
 
-### Section 18
+### Section 20
 
 **🇬🇧 EN:** This "Balkan route", from Turkey into Bulgaria, avoids the need to cross the Mediterranean.
 
@@ -153,7 +169,7 @@
 
 ---
 
-### Section 19
+### Section 21
 
 **🇬🇧 EN:** Zlatanov cited border police statistics showing a 95% drop in attempts to cross Bulgaria's borders into Europe over the past three years, reversing a rise after 2021.
 
@@ -161,7 +177,7 @@
 
 ---
 
-### Section 20
+### Section 22
 
 **🇬🇧 EN:** "This gate is almost closed," Zlatanov said.
 
@@ -169,7 +185,7 @@
 
 ---
 
-### Section 21
+### Section 23
 
 **🇬🇧 EN:** "If we stop one boat here, we are saving maybe 100 lives [risked] in the British Channel," says Zlatanov
 
@@ -177,7 +193,7 @@
 
 ---
 
-### Section 22
+### Section 24
 
 **🇬🇧 EN:** The Migration Observatory, which has studied small boat crossings, said it could prevent, or slow, migrants from reaching the north-west coast of France.
 
@@ -185,7 +201,7 @@
 
 ---
 
-### Section 23
+### Section 25
 
 **🇬🇧 EN:** However, others may be finding alternative routes - with 21% more coming across the western Mediterranean, according to Frontex, and Zlatanov said he has recently seen the first boats trying to get around the border fence via the Black Sea.
 
@@ -193,7 +209,7 @@
 
 ---
 
-### Section 24
+### Section 26
 
 **🇬🇧 EN:** It's not just about people. Criminal gangs have built a lucrative business of bringing migrants together with a "kit" to cross the Channel.
 
@@ -201,7 +217,7 @@
 
 ---
 
-### Section 25
+### Section 27
 
 **🇬🇧 EN:** They transport inflatables, engines and life jackets across Europe in cars, vans and lorries.
 
@@ -209,7 +225,7 @@
 
 ---
 
-### Section 26
+### Section 28
 
 **🇬🇧 EN:** For several years, Bulgaria has therefore been working to prevent boats from being brought across its border with Turkey by road. France and Germany prevent the use, and/or transportation of, small boat equipment for migration.
 
@@ -217,7 +233,7 @@
 
 ---
 
-### Section 27
+### Section 29
 
 **🇬🇧 EN:** Stopping the gangs, or "smashing" them, as the government puts it, now takes up 25% of the resources of the UK's National Crime Agency (NCA). More than 850 officers are working with up to 50 countries, including Bulgaria.
 
@@ -225,7 +241,7 @@
 
 ---
 
-### Section 28
+### Section 30
 
 **🇬🇧 EN:** A few years ago, customs officers at Bulgaria's Kapitan Andreevo road crossing with Turkey began spotting folded rubber boats being smuggled into the country.
 
@@ -233,7 +249,7 @@
 
 ---
 
-### Section 29
+### Section 31
 
 **🇬🇧 EN:** Georgi Gospodinov, in charge of the customs checkpoint, said smugglers sometimes declare them as children's bouncy castles. The boats are made in Turkey, he said, while the engines his team finds come from China.
 
@@ -241,7 +257,7 @@
 
 ---
 
-### Section 30
+### Section 32
 
 **🇬🇧 EN:** A relatively new member of the team is an eager search dog named Adele. She is trained to sniff out rubber. The UK paid for the dog, as indicated by the flag on her harness.
 
@@ -249,7 +265,7 @@
 
 ---
 
-### Section 31
+### Section 33
 
 **🇬🇧 EN:** In 2026, 37 boats had been found at the border by October, a small proportion of all the inflatables seized across Europe, but Zlatanov believes it all helps. "If we stop one boat here, we are saving maybe 100 lives [risked] in the British Channel."
 
@@ -257,7 +273,7 @@
 
 ---
 
-### Section 32
+### Section 34
 
 **🇬🇧 EN:** A customs officer with Adele, a British-funded search dog trained to sniff out rubber boats
 
@@ -265,7 +281,7 @@
 
 ---
 
-### Section 33
+### Section 35
 
 **🇬🇧 EN:** Between 1 January and 22 December 2026, a total of 25,636 people crossed the English Channel by small boat from France. This was down by 38% on the same period the previous year.
 
@@ -273,7 +289,7 @@
 
 ---
 
-### Section 34
+### Section 36
 
 **🇬🇧 EN:** These crossings have become the most common way for people to be detected entering the UK illegally since 2020.
 
@@ -281,7 +297,7 @@
 
 ---
 
-### Section 35
+### Section 37
 
 **🇬🇧 EN:** Nearly all those who arrive by small boat claim asylum. Under international law, this means they are allowed to stay in the country while their asylum application is considered.
 
@@ -289,7 +305,7 @@
 
 ---
 
-### Section 36
+### Section 38
 
 **🇬🇧 EN:** Small boat arrivals made up 36% of asylum applications between October 2025 to September 2026.
 
@@ -297,7 +313,7 @@
 
 ---
 
-### Section 37
+### Section 39
 
 **🇬🇧 EN:** Boats that arrived in the UK from 23 December 2025 to 22 December 2026 carried an average of 68 people. This has more than doubled since 2021.
 
@@ -305,7 +321,7 @@
 
 ---
 
-### Section 38
+### Section 40
 
 **🇬🇧 EN:** Experts say overcrowding in boats makes crossings riskier. At least 84 people died while attempting to cross the Channel in 2024, according to the United Nations (UN).
 
@@ -313,7 +329,7 @@
 
 ---
 
-### Section 39
+### Section 41
 
 **🇬🇧 EN:** When looking at the scale of small boats crossings, the number of these arrivals is about 5% of the size of total immigration into the UK from July 2025 to June 2026.
 
@@ -321,7 +337,7 @@
 
 ---
 
-### Section 40
+### Section 42
 
 **🇬🇧 EN:** The government has pledged to “smash the gangs” behind these crossings in order to reduce the numbers.
 
@@ -329,7 +345,7 @@
 
 ---
 
-### Section 41
+### Section 43
 
 **🇬🇧 EN:** People from Eritrea accounted for 17% of all arrivals from October 2025 to September 2026.
 
@@ -337,7 +353,7 @@
 
 ---
 
-### Section 42
+### Section 44
 
 **🇬🇧 EN:** In the latest figures covering January 2025 to December 2025, at least 2,335 people who arrived by small boat were found to be potential victims of human trafficking or other forms of modern slavery, according to the Home Office.
 
@@ -345,7 +361,7 @@
 
 ---
 
-### Section 43
+### Section 45
 
 **🇬🇧 EN:** Another 4,496 people were detected entering the UK without permission via other methods including hiding in vehicles, travelling on ferries or through airports from October 2025 to September 2026. This was down by 19% on the same period the previous year.
 
@@ -353,7 +369,7 @@
 
 ---
 
-### Section 44
+### Section 46
 
 **🇬🇧 EN:** There are also individuals who arrive legally, for example via a work or study visa, and then overstay their limit.
 
@@ -361,7 +377,7 @@
 
 ---
 
-### Section 45
+### Section 47
 
 **🇬🇧 EN:** The total number of people who live in the UK illegally after arriving legally is not known.
 
@@ -369,7 +385,7 @@
 
 ---
 
-### Section 46
+### Section 48
 
 **🇬🇧 EN:** The NCA feeds intelligence to overseas law enforcement agencies and claims to have helped seize 1,800 boats and engines, and arrest 493 suspected smugglers, between March 2024 and March this year.
 
@@ -377,7 +393,7 @@
 
 ---
 
-### Section 47
+### Section 49
 
 **🇬🇧 EN:** "These people are cynical," said the NCA's director general of operations, Rob Jones. "People die as a result of what they do, and their money funds other crimes."
 
@@ -385,7 +401,7 @@
 
 ---
 
-### Section 48
+### Section 50
 
 **🇬🇧 EN:** But is it making a difference in the English Channel?
 
@@ -393,7 +409,7 @@
 
 ---
 
-### Section 49
+### Section 51
 
 **🇬🇧 EN:** The NCA counts the number of smuggling activities it has "disrupted". This increased from 350 in the 2024-25 financial year to 400 in the year ending April 2026. At the same time, the number of individual boat crossings fell from 672 in 2025 to 377 as of 18 December.
 
@@ -401,7 +417,7 @@
 
 ---
 
-### Section 50
+### Section 52
 
 **🇬🇧 EN:** The UK government's critics point to the fact that the boats still come regularly. The Conservatives' shadow home secretary, Chris Philp, said: "The gangs most certainly have not been smashed."
 
@@ -409,7 +425,7 @@
 
 ---
 
-### Section 51
+### Section 53
 
 **🇬🇧 EN:** A similar reduction in people coming to the UK in small boats was seen under the Conservatives in late 2022, but it reversed and the numbers began climbing again under Labour in 2024.
 
@@ -417,7 +433,7 @@
 
 ---
 
-### Section 52
+### Section 54
 
 **🇬🇧 EN:** UK officials call the Channel itself - the sea between France and England - "the goal line".
 
@@ -425,7 +441,7 @@
 
 ---
 
-### Section 53
+### Section 55
 
 **🇬🇧 EN:** There are still about 4,000 migrants in two camps on the French coast - mostly single men who continue to make multiple attempts to cross whenever sea conditions are good.
 
@@ -433,7 +449,7 @@
 
 ---
 
-### Section 54
+### Section 56
 
 **🇬🇧 EN:** Philp described the weather in the Channel as "the only thing stopping illegal immigrants crossing from France to the UK".
 
@@ -441,7 +457,7 @@
 
 ---
 
-### Section 55
+### Section 57
 
 **🇬🇧 EN:** Weather "absolutely has an impact" on when migrants decide to cross, said Cuibus, from the Migration Observatory, but overall "isn't really a very significant factor".
 
@@ -449,7 +465,7 @@
 
 ---
 
-### Section 56
+### Section 58
 
 **🇬🇧 EN:** Good weather, following bad, usually results in a rush of crossings, but the Home Office says numbers were still down.
 
@@ -457,7 +473,7 @@
 
 ---
 
-### Section 57
+### Section 59
 
 **🇬🇧 EN:** Arrivals declined between January and November 2026, despite there being a similar number of days when conditions were favourable for crossings compared with the same periods in 2024 and 2025.
 
@@ -465,7 +481,7 @@
 
 ---
 
-### Section 58
+### Section 60
 
 **🇬🇧 EN:** Border Force staff monitor small boat arrivals in the UK Joint Control Room
 
@@ -473,7 +489,7 @@
 
 ---
 
-### Section 59
+### Section 61
 
 **🇬🇧 EN:** When migrants do cross, they are not arrested at sea, but rescued, and allowed to make asylum applications.
 
@@ -481,7 +497,7 @@
 
 ---
 
-### Section 60
+### Section 62
 
 **🇬🇧 EN:** "In a situation where people are about to drown," said Charlie Eastaugh, the government's director of maritime and small boats, the first duty is to "get them out of that dangerous condition, in the same way as a police officer wouldn't arrest someone in a burning building".
 
@@ -489,7 +505,7 @@
 
 ---
 
-### Section 61
+### Section 63
 
 **🇬🇧 EN:** The UK closely monitors surveillance footage of Channel crossings to gather intelligence about smugglers, which can later be used to make arrests. However,  most efforts to prevent boats crossing take place on or near French beaches.
 
@@ -497,7 +513,7 @@
 
 ---
 
-### Section 62
+### Section 64
 
 **🇬🇧 EN:** Britain is paying France more than £660m over the next three years to help facilitate better enforcement of the country's laws against migrant crossings.
 
@@ -505,7 +521,7 @@
 
 ---
 
-### Section 63
+### Section 65
 
 **🇬🇧 EN:** The funding has helped establish a new specialist police and intelligence unit to work on criminal cases, as well as providing additional officers on the beaches, equipped with new drones and surveillance cameras. Officials believe co-ordination between French units has improved.
 
@@ -513,7 +529,7 @@
 
 ---
 
-### Section 64
+### Section 66
 
 **🇬🇧 EN:** Perhaps surprisingly, Home Office figures show the overall number of crossings prevented has fallen in recent years. This, says the government, is because there is less smuggler activity to prevent. It cites figures suggesting the rate of preventions, when compared with crossings, has increased from 56% to 61%.
 
@@ -521,7 +537,7 @@
 
 ---
 
-### Section 65
+### Section 67
 
 **🇬🇧 EN:** Two years ago, France was criticised in the British media for a "safety first" approach. Because of the risk of migrants drowning, officers stood and watched them climbing into boats without intervening, though more recently they have used knives to puncture the inflatables in shallow water.
 
@@ -529,7 +545,7 @@
 
 ---
 
-### Section 66
+### Section 68
 
 **🇬🇧 EN:** In 2026, the French police began intercepting boats they suspected were preparing to pick up migrants, when they believed there was a potential criminal case against the smugglers.
 
@@ -537,7 +553,7 @@
 
 ---
 
-### Section 67
+### Section 69
 
 **🇬🇧 EN:** A UK official with knowledge of the operation told the BBC: "A prosecutor leads and opens a case on the day. The operational team co-ordinates a response using multiple vessels, surface assets, and the whole idea is to intercept at sea safely and to prosecute someone."
 
@@ -545,7 +561,7 @@
 
 ---
 
-### Section 68
+### Section 70
 
 **🇬🇧 EN:** This has resulted in 15 boats being stopped at sea in 2026, according to the Home Office, a much smaller number than the 377 which made it across.
 
@@ -553,7 +569,7 @@
 
 ---
 
-### Section 69
+### Section 71
 
 **🇬🇧 EN:** But Shabana Mahmood said it "had never happened before", adding: "It is a big deal for the French to have had that change in posture."
 
@@ -561,7 +577,7 @@
 
 ---
 
-### Section 70
+### Section 72
 
 **🇬🇧 EN:** Eastaugh believes there are now more occasions when smugglers' operations are being disrupted because of the efforts of British and French law enforcement.
 
@@ -569,7 +585,7 @@
 
 ---
 
-### Section 71
+### Section 73
 
 **🇬🇧 EN:** "There's no boat at the beach in the first place," he says. "The people haven't got there at the right time, they haven't paid for the crossing, the smuggler's phone's broken, there's been disruption to the Facebook group that they were all organising on by the NCA."
 
@@ -577,7 +593,7 @@
 
 ---
 
-### Section 72
+### Section 74
 
 **🇬🇧 EN:** There are some signs smugglers are adapting in ways that could increase crossings in 2027. They have tried using long "megaboats" to carry more migrants, as well as launching from Belgium and Normandy, away from heavily policed beaches near Calais.
 
@@ -585,7 +601,7 @@
 
 ---
 
-### Section 73
+### Section 75
 
 **🇬🇧 EN:** But the Conservatives and Reform say the government needs to be tougher by not accepting any asylum applications from migrants in small boats. They would pull out of the European Convention on Human Rights to prevent legal challenges.
 
@@ -593,7 +609,7 @@
 
 ---
 
-### Section 74
+### Section 76
 
 **🇬🇧 EN:** "The only way to stop people crossing the Channel illegally," said Chris Philp, "is to make sure there is a deterrent. If they will get removed almost immediately from the United Kingdom, then they won't bother making the crossing in the first place."
 
@@ -601,7 +617,7 @@
 
 ---
 
-### Section 75
+### Section 77
 
 **🇬🇧 EN:** The Conservatives would restart negotiations with the government of Rwanda to send small boat migrants there for their asylum applications to be considered.
 
@@ -609,7 +625,7 @@
 
 ---
 
-### Section 76
+### Section 78
 
 **🇬🇧 EN:** Reform would arrest migrants in British waters and return them, immediately if possible, to France or Belgium.
 
@@ -617,7 +633,7 @@
 
 ---
 
-### Section 77
+### Section 79
 
 **🇬🇧 EN:** But other countries would have to agree to take them. Mahmood said it was less a question of "toughness as much as it is about effectiveness".
 
@@ -625,7 +641,7 @@
 
 ---
 
-### Section 78
+### Section 80
 
 **🇬🇧 EN:** "Political parties, a government like ours and others that want to be in government, have to prove that the answer that they're coming up with is actually going to work in practice."
 
@@ -633,7 +649,7 @@
 
 ---
 
-### Section 79
+### Section 81
 
 **🇬🇧 EN:** Instead, she is concentrating on making it harder to get asylum in the UK, with a tougher appeals system, quicker removals and a plan that would require refugees who arrived in small boats and were granted asylum to wait up to 30 years before obtaining settled status.
 
@@ -641,7 +657,7 @@
 
 ---
 
-### Section 80
+### Section 82
 
 **🇬🇧 EN:** As researchers predict, it is hard to disentangle the factors responsible for the fall in migrant crossings.
 
@@ -649,7 +665,7 @@
 
 ---
 
-### Section 81
+### Section 83
 
 **🇬🇧 EN:** There are fewer migrants coming into Europe, and fewer crossing at Calais. There are more boats being seized, and fewer being sent across the Channel. The government believes there is cause and effect.
 
@@ -657,7 +673,7 @@
 
 ---
 
-### Section 82
+### Section 84
 
 **🇬🇧 EN:** Track UK's latest migration numbers - net migration, visas, asylum and small boats
 
@@ -665,7 +681,7 @@
 
 ---
 
-### Section 83
+### Section 85
 
 **🇬🇧 EN:** Chris Mason: Immigration stats are down but will that be the end of the issue?
 

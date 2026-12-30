@@ -177,3 +177,11 @@
 
 ---
 
+### Section 22
+
+**🇬🇧 EN:** Have you been affected by the issues raised in this story?
+
+**🇫🇷 FR:** *Avez- vous été touché par les questions soulevées dans cet article?*
+
+---
+
