@@ -1,7 +1,7 @@
 # Trump signs legislation to ban Chinese cars from US market
 
 **BBC Original Link:** [https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss](https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss)  
-**Published:** Thu, 31 Dec 2026 05:26:06 GMT  
+**Published:** Thu, 31 Dec 2026 07:20:23 GMT  
 
 ---
 
@@ -75,25 +75,25 @@
 
 ### Section 9
 
-**🇬🇧 EN:** After the measure was passed by lawmakers, a spokesperson for the Chinese embassy in Washington DC told the BBC that China opposed the measures.
+**🇬🇧 EN:** On Thursday, Mao Ning, a spokesperson for China's Ministry of Foreign Affairs, said the US "has violated the laws of a market economy, overstretched the concept of national security, and politicised and weaponised economic and trade issues".
 
-**🇫🇷 FR:** *Après que la mesure ait été adoptée par les législateurs, un porte-parole de l'ambassade de Chine à Washington a déclaré à la BBC que la Chine s'opposait aux mesures.*
+**🇫🇷 FR:** *Jeudi, Mao Ning, porte-parole du ministère chinois des Affaires étrangères, a déclaré que les États-Unis "ont violé les lois d'une économie de marché, surchargé le concept de sécurité nationale et politisé et armé les questions économiques et commerciales".*
 
 ---
 
 ### Section 10
 
-**🇬🇧 EN:** The ban "violates the principles of a market economy and fair competition, and is typical protectionism and economic coercion," the spokesperson said.
+**🇬🇧 EN:** "China expresses strong dissatisfaction with and firmly opposes these protectionist measures... China will resolutely safeguard its own legitimate rights and interests," she added.
 
-**🇫🇷 FR:** *L'interdiction "viole les principes d'une économie de marché et de concurrence loyale, et est typique du protectionnisme et de la coercition économique", a déclaré le porte-parole.*
+**🇫🇷 FR:** *"La Chine exprime son fort mécontentement et s'oppose fermement à ces mesures protectionnistes... La Chine sauvegarde résolument ses propres droits et intérêts légitimes", a-t-elle ajouté.*
 
 ---
 
 ### Section 11
 
-**🇬🇧 EN:** In a separate move, Trump signed a proclamation to impose tariffs on copper imports to "address the national security threat posed by refined copper imports into the United States and to boost the production of refined copper in the United States."
+**🇬🇧 EN:** Separately, Trump signed a proclamation to impose tariffs on copper imports to "address the national security threat posed by refined copper imports into the United States and to boost the production of refined copper in the United States."
 
-**🇫🇷 FR:** *Dans une décision distincte, Trump a signé une proclamation visant à imposer des droits de douane sur les importations de cuivre afin de " remédier à la menace à la sécurité nationale posée par les importations de cuivre raffiné aux États-Unis et d'accroître la production de cuivre raffiné aux États-Unis ".*
+**🇫🇷 FR:** *Par ailleurs, Trump a signé une proclamation visant à imposer des droits de douane sur les importations de cuivre afin de " remédier à la menace à la sécurité nationale posée par les importations de cuivre raffiné aux États-Unis et d'accroître la production de cuivre raffiné aux États-Unis ".*
 
 ---
 

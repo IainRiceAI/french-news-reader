@@ -1,95 +1,95 @@
 # BBC French Reader - Daily News Index
 
-Generated on: 2026-12-31 06:01:17  
+Generated on: 2027-01-01 06:01:16  
 Scraped Feed Mode: `ALL`
 
 ## Articles Translated Today
 
 ### Section: TOP-STORIES
 
-1. **Wallace & Gromit's Nick Park, Strictly's Shirley Ballas and F1 star Lando Norris lead New Year Honours list**
-   - **Published:** Wed, 30 Dec 2026 23:56:58 GMT
-   - **Read Parallel Translation:** [top-stories_article_1_Wallace__Gromits_Nick_Park_Strictlys_Shi.md](top-stories_article_1_Wallace__Gromits_Nick_Park_Strictlys_Shi.md)
+1. **Watch: Fireworks, drones and bell tolling at new year celebrations across the world**
+   - **Published:** Thu, 31 Dec 2026 22:01:34 GMT
+   - **Read Parallel Translation:** [top-stories_article_1_Watch_Fireworks_drones_and_bell_tolling_.md](top-stories_article_1_Watch_Fireworks_drones_and_bell_tolling_.md)
 
-2. **Mums who pushed for online safety changes get New Year Honours**
-   - **Published:** Wed, 30 Dec 2026 22:32:39 GMT
-   - **Read Parallel Translation:** [top-stories_article_2_Mums_who_pushed_for_online_safety_change.md](top-stories_article_2_Mums_who_pushed_for_online_safety_change.md)
+2. **Energy bills rise for millions as new price cap kicks in**
+   - **Published:** Fri, 01 Jan 2027 00:03:35 GMT
+   - **Read Parallel Translation:** [top-stories_article_2_Energy_bills_rise_for_millions_as_new_pr.md](top-stories_article_2_Energy_bills_rise_for_millions_as_new_pr.md)
 
-3. **Trump signs legislation to ban Chinese cars from US market**
-   - **Published:** Thu, 31 Dec 2026 05:26:06 GMT
-   - **Read Parallel Translation:** [top-stories_article_3_Trump_signs_legislation_to_ban_Chinese_c.md](top-stories_article_3_Trump_signs_legislation_to_ban_Chinese_c.md)
+3. **At least 60 dead after avalanche buries Kashmir village**
+   - **Published:** Fri, 01 Jan 2027 01:43:18 GMT
+   - **Read Parallel Translation:** [top-stories_article_3_At_least_60_dead_after_avalanche_buries_.md](top-stories_article_3_At_least_60_dead_after_avalanche_buries_.md)
 
-4. **Rising costs and fears of blackouts: Inside the battle to keep Britain's lights on**
-   - **Published:** Thu, 31 Dec 2026 00:07:05 GMT
-   - **Read Parallel Translation:** [top-stories_article_4_Rising_costs_and_fears_of_blackouts_Insi.md](top-stories_article_4_Rising_costs_and_fears_of_blackouts_Insi.md)
+4. **'They only want change' - One Cuban's hope for the future of the island**
+   - **Published:** Fri, 01 Jan 2027 02:05:31 GMT
+   - **Read Parallel Translation:** [top-stories_article_4_They_only_want_change_-_One_Cubans_hope_.md](top-stories_article_4_They_only_want_change_-_One_Cubans_hope_.md)
 
-5. **Cold health alert as Storm Eric threatens to bring snow to some parts on New Year's Day**
-   - **Published:** Thu, 31 Dec 2026 04:15:32 GMT
-   - **Read Parallel Translation:** [top-stories_article_5_Cold_health_alert_as_Storm_Eric_threaten.md](top-stories_article_5_Cold_health_alert_as_Storm_Eric_threaten.md)
+5. **Lifelong smoking ban for under-18s starts in UK**
+   - **Published:** Fri, 01 Jan 2027 00:03:29 GMT
+   - **Read Parallel Translation:** [top-stories_article_5_Lifelong_smoking_ban_for_under-18s_start.md](top-stories_article_5_Lifelong_smoking_ban_for_under-18s_start.md)
 
-6. **The dogs that survived a house of 'horror' and found loving homes**
-   - **Published:** Thu, 31 Dec 2026 00:03:27 GMT
-   - **Read Parallel Translation:** [top-stories_article_6_The_dogs_that_survived_a_house_of_horror.md](top-stories_article_6_The_dogs_that_survived_a_house_of_horror.md)
+6. **Poker player, pilot and part-time wrestler among new Traitors contestants**
+   - **Published:** Fri, 01 Jan 2027 02:07:11 GMT
+   - **Read Parallel Translation:** [top-stories_article_6_Poker_player_pilot_and_part-time_wrestle.md](top-stories_article_6_Poker_player_pilot_and_part-time_wrestle.md)
 
-7. **England's record-breaking coastal path facing rerouting in battle with sea**
-   - **Published:** Thu, 31 Dec 2026 00:10:50 GMT
-   - **Read Parallel Translation:** [top-stories_article_7_Englands_record-breaking_coastal_path_fa.md](top-stories_article_7_Englands_record-breaking_coastal_path_fa.md)
+7. **Trump raises US auto tariffs on Canada in trade war escalation**
+   - **Published:** Fri, 01 Jan 2027 04:10:27 GMT
+   - **Read Parallel Translation:** [top-stories_article_7_Trump_raises_US_auto_tariffs_on_Canada_i.md](top-stories_article_7_Trump_raises_US_auto_tariffs_on_Canada_i.md)
 
-8. **Watch: On the ground in Cuba after US strikes**
-   - **Published:** Wed, 30 Dec 2026 19:59:03 GMT
-   - **Read Parallel Translation:** [top-stories_article_8_Watch_On_the_ground_in_Cuba_after_US_str.md](top-stories_article_8_Watch_On_the_ground_in_Cuba_after_US_str.md)
+8. **Child killer Mary Bell has died**
+   - **Published:** Thu, 31 Dec 2026 21:54:34 GMT
+   - **Read Parallel Translation:** [top-stories_article_8_Child_killer_Mary_Bell_has_died.md](top-stories_article_8_Child_killer_Mary_Bell_has_died.md)
 
 ---
 
 ### Section: WORLD
 
-1. **Trump signs legislation to ban Chinese cars from US market**
-   - **Published:** Thu, 31 Dec 2026 05:26:06 GMT
-   - **Read Parallel Translation:** [world_article_9_Trump_signs_legislation_to_ban_Chinese_c.md](world_article_9_Trump_signs_legislation_to_ban_Chinese_c.md)
+1. **At least 60 dead after avalanche buries Kashmir village**
+   - **Published:** Fri, 01 Jan 2027 01:43:18 GMT
+   - **Read Parallel Translation:** [world_article_9_At_least_60_dead_after_avalanche_buries_.md](world_article_9_At_least_60_dead_after_avalanche_buries_.md)
 
-2. **Second 48-hour ceasefire between Ukraine and Russia takes effect**
-   - **Published:** Wed, 30 Dec 2026 21:03:27 GMT
-   - **Read Parallel Translation:** [world_article_10_Second_48-hour_ceasefire_between_Ukraine.md](world_article_10_Second_48-hour_ceasefire_between_Ukraine.md)
+2. **Trump raises US auto tariffs on Canada in trade war escalation**
+   - **Published:** Fri, 01 Jan 2027 04:10:27 GMT
+   - **Read Parallel Translation:** [world_article_10_Trump_raises_US_auto_tariffs_on_Canada_i.md](world_article_10_Trump_raises_US_auto_tariffs_on_Canada_i.md)
 
-3. **Australian supermarket giant Woolworths says cyber-attack cost it $647m**
-   - **Published:** Thu, 31 Dec 2026 01:52:39 GMT
-   - **Read Parallel Translation:** [world_article_11_Australian_supermarket_giant_Woolworths_.md](world_article_11_Australian_supermarket_giant_Woolworths_.md)
+3. **'The toughest year for Cubans' - BBC reports from Havana**
+   - **Published:** Thu, 31 Dec 2026 21:09:02 GMT
+   - **Read Parallel Translation:** [world_article_11_The_toughest_year_for_Cubans_-_BBC_repor.md](world_article_11_The_toughest_year_for_Cubans_-_BBC_repor.md)
 
-4. **Analysis: Vance and Rubio navigate 2028 election tightrope after Cuba attack**
-   - **Published:** Wed, 30 Dec 2026 18:49:24 GMT
-   - **Read Parallel Translation:** [world_article_12_Analysis_Vance_and_Rubio_navigate_2028_e.md](world_article_12_Analysis_Vance_and_Rubio_navigate_2028_e.md)
+4. **Trump says US working to get stranded Americans out of Cuba**
+   - **Published:** Thu, 31 Dec 2026 21:46:27 GMT
+   - **Read Parallel Translation:** [world_article_12_Trump_says_US_working_to_get_stranded_Am.md](world_article_12_Trump_says_US_working_to_get_stranded_Am.md)
 
 ---
 
 ### Section: BUSINESS
 
-1. **Trump signs legislation to ban Chinese cars from US market**
-   - **Published:** Thu, 31 Dec 2026 05:26:06 GMT
-   - **Read Parallel Translation:** [business_article_13_Trump_signs_legislation_to_ban_Chinese_c.md](business_article_13_Trump_signs_legislation_to_ban_Chinese_c.md)
+1. **Trump raises US auto tariffs on Canada in trade war escalation**
+   - **Published:** Fri, 01 Jan 2027 04:10:27 GMT
+   - **Read Parallel Translation:** [business_article_13_Trump_raises_US_auto_tariffs_on_Canada_i.md](business_article_13_Trump_raises_US_auto_tariffs_on_Canada_i.md)
 
-2. **Boss of Gucci owner apologises after saying they 'milk' big spenders like cows**
-   - **Published:** Wed, 30 Dec 2026 16:27:31 GMT
-   - **Read Parallel Translation:** [business_article_14_Boss_of_Gucci_owner_apologises_after_say.md](business_article_14_Boss_of_Gucci_owner_apologises_after_say.md)
+2. **Why has the US banned Chinese cars?**
+   - **Published:** Thu, 31 Dec 2026 15:16:36 GMT
+   - **Read Parallel Translation:** [business_article_14_Why_has_the_US_banned_Chinese_cars.md](business_article_14_Why_has_the_US_banned_Chinese_cars.md)
 
-3. **Rising costs and fears of blackouts: Inside the battle to keep Britain's lights on**
-   - **Published:** Thu, 31 Dec 2026 00:07:05 GMT
-   - **Read Parallel Translation:** [business_article_15_Rising_costs_and_fears_of_blackouts_Insi.md](business_article_15_Rising_costs_and_fears_of_blackouts_Insi.md)
+3. **From Gucci to Lululemon: How a boss's blunder can hurt a business**
+   - **Published:** Thu, 31 Dec 2026 12:06:55 GMT
+   - **Read Parallel Translation:** [business_article_15_From_Gucci_to_Lululemon_How_a_bosss_blun.md](business_article_15_From_Gucci_to_Lululemon_How_a_bosss_blun.md)
 
-4. **Australian supermarket giant Woolworths says cyber-attack cost it $647m**
-   - **Published:** Thu, 31 Dec 2026 01:52:39 GMT
-   - **Read Parallel Translation:** [business_article_16_Australian_supermarket_giant_Woolworths_.md](business_article_16_Australian_supermarket_giant_Woolworths_.md)
+4. **Household energy bills forecast to fall in spring - but by just 1%**
+   - **Published:** Thu, 31 Dec 2026 09:21:59 GMT
+   - **Read Parallel Translation:** [business_article_16_Household_energy_bills_forecast_to_fall_.md](business_article_16_Household_energy_bills_forecast_to_fall_.md)
 
 ---
 
 ### Section: TECHNOLOGY
 
 1. **Trump signs legislation to ban Chinese cars from US market**
-   - **Published:** Thu, 31 Dec 2026 05:26:06 GMT
+   - **Published:** Thu, 31 Dec 2026 07:20:23 GMT
    - **Read Parallel Translation:** [technology_article_17_Trump_signs_legislation_to_ban_Chinese_c.md](technology_article_17_Trump_signs_legislation_to_ban_Chinese_c.md)
 
-2. **Australian supermarket giant Woolworths says cyber-attack cost it $647m**
+2. **Woolworths says cyber-attack cost the Australian supermarket giant $647m**
    - **Published:** Thu, 31 Dec 2026 01:52:39 GMT
-   - **Read Parallel Translation:** [technology_article_18_Australian_supermarket_giant_Woolworths_.md](technology_article_18_Australian_supermarket_giant_Woolworths_.md)
+   - **Read Parallel Translation:** [technology_article_18_Woolworths_says_cyber-attack_cost_the_Au.md](technology_article_18_Woolworths_says_cyber-attack_cost_the_Au.md)
 
 3. **Snapchat owner agrees to pay up to $500m in US child safety settlement**
    - **Published:** Wed, 30 Dec 2026 18:02:06 GMT
@@ -103,81 +103,81 @@ Scraped Feed Mode: `ALL`
 
 ### Section: SCIENCE
 
-1. **California's Rose Parade postponed for first time ever over relentless storm**
-   - **Published:** Thu, 31 Dec 2026 02:19:56 GMT
-   - **Read Parallel Translation:** [science_article_21_Californias_Rose_Parade_postponed_for_fi.md](science_article_21_Californias_Rose_Parade_postponed_for_fi.md)
+1. **Storm Eric to bring snow and strong winds as warnings issued for parts of UK on New Year's Day**
+   - **Published:** Fri, 01 Jan 2027 04:01:24 GMT
+   - **Read Parallel Translation:** [science_article_21_Storm_Eric_to_bring_snow_and_strong_wind.md](science_article_21_Storm_Eric_to_bring_snow_and_strong_wind.md)
 
-2. **England's record-breaking coastal path facing rerouting in battle with sea**
-   - **Published:** Thu, 31 Dec 2026 00:10:50 GMT
-   - **Read Parallel Translation:** [science_article_22_Englands_record-breaking_coastal_path_fa.md](science_article_22_Englands_record-breaking_coastal_path_fa.md)
+2. **Tornado hits LA as powerful storm upends California New Year celebrations**
+   - **Published:** Fri, 01 Jan 2027 02:52:11 GMT
+   - **Read Parallel Translation:** [science_article_22_Tornado_hits_LA_as_powerful_storm_upends.md](science_article_22_Tornado_hits_LA_as_powerful_storm_upends.md)
 
-3. **Powerful storm pummels California, flooding streets and submerging vehicles**
-   - **Published:** Wed, 30 Dec 2026 21:31:57 GMT
-   - **Read Parallel Translation:** [science_article_23_Powerful_storm_pummels_California_floodi.md](science_article_23_Powerful_storm_pummels_California_floodi.md)
+3. **California's Rose Parade postponed for first time ever over relentless storm**
+   - **Published:** Fri, 01 Jan 2027 02:43:08 GMT
+   - **Read Parallel Translation:** [science_article_23_Californias_Rose_Parade_postponed_for_fi.md](science_article_23_Californias_Rose_Parade_postponed_for_fi.md)
 
-4. **Six dead during US East Coast storm as West Coast braces for own disruption**
-   - **Published:** Wed, 30 Dec 2026 12:01:59 GMT
-   - **Read Parallel Translation:** [science_article_24_Six_dead_during_US_East_Coast_storm_as_W.md](science_article_24_Six_dead_during_US_East_Coast_storm_as_W.md)
+4. **At least 60 dead after avalanche buries Kashmir village**
+   - **Published:** Fri, 01 Jan 2027 01:43:18 GMT
+   - **Read Parallel Translation:** [science_article_24_At_least_60_dead_after_avalanche_buries_.md](science_article_24_At_least_60_dead_after_avalanche_buries_.md)
 
 ---
 
 ### Section: HEALTH
 
-1. **What to line your stomach with if you're drinking tonight - from a hangover scientist**
-   - **Published:** Thu, 31 Dec 2026 02:10:25 GMT
-   - **Read Parallel Translation:** [health_article_25_What_to_line_your_stomach_with_if_youre_.md](health_article_25_What_to_line_your_stomach_with_if_youre_.md)
+1. **Why your hangover might feel especially bad - and food swaps to try today**
+   - **Published:** Fri, 01 Jan 2027 01:43:13 GMT
+   - **Read Parallel Translation:** [health_article_25_Why_your_hangover_might_feel_especially_.md](health_article_25_Why_your_hangover_might_feel_especially_.md)
 
-2. **Be vigilant for end-of-year heart attack spike, NHS warns**
+2. **Lifelong smoking ban for under-18s starts in UK**
+   - **Published:** Fri, 01 Jan 2027 00:03:29 GMT
+   - **Read Parallel Translation:** [health_article_26_Lifelong_smoking_ban_for_under-18s_start.md](health_article_26_Lifelong_smoking_ban_for_under-18s_start.md)
+
+3. **New year flu surge possible after Christmas meet-ups, despite fall in cases**
+   - **Published:** Thu, 31 Dec 2026 10:50:55 GMT
+   - **Read Parallel Translation:** [health_article_27_New_year_flu_surge_possible_after_Christ.md](health_article_27_New_year_flu_surge_possible_after_Christ.md)
+
+4. **Be vigilant for end-of-year heart attack spike, NHS warns**
    - **Published:** Tue, 29 Dec 2026 03:21:17 GMT
-   - **Read Parallel Translation:** [health_article_26_Be_vigilant_for_end-of-year_heart_attack.md](health_article_26_Be_vigilant_for_end-of-year_heart_attack.md)
-
-3. **Surprise sisters to epic journeys - five remarkable stories we heard this year**
-   - **Published:** Mon, 28 Dec 2026 10:02:37 GMT
-   - **Read Parallel Translation:** [health_article_27_Surprise_sisters_to_epic_journeys_-_five.md](health_article_27_Surprise_sisters_to_epic_journeys_-_five.md)
-
-4. **Alcohol-related liver disease surges in over-60s in England, requiring more hospital care**
-   - **Published:** Mon, 28 Dec 2026 09:09:15 GMT
-   - **Read Parallel Translation:** [health_article_28_Alcohol-related_liver_disease_surges_in_.md](health_article_28_Alcohol-related_liver_disease_surges_in_.md)
+   - **Read Parallel Translation:** [health_article_28_Be_vigilant_for_end-of-year_heart_attack.md](health_article_28_Be_vigilant_for_end-of-year_heart_attack.md)
 
 ---
 
 ### Section: POLITICS
 
-1. **UK 'can't support' US strikes on Cuba, says Burnham**
-   - **Published:** Tue, 29 Dec 2026 15:51:58 GMT
-   - **Read Parallel Translation:** [politics_article_29_UK_cant_support_US_strikes_on_Cuba_says_.md](politics_article_29_UK_cant_support_US_strikes_on_Cuba_says_.md)
-
-2. **New UK-funded French task force to target small boat crossings from remote spots**
+1. **New UK-funded French task force to target small boat crossings from remote spots**
    - **Published:** Wed, 30 Dec 2026 08:27:38 GMT
-   - **Read Parallel Translation:** [politics_article_30_New_UK-funded_French_task_force_to_targe.md](politics_article_30_New_UK-funded_French_task_force_to_targe.md)
+   - **Read Parallel Translation:** [politics_article_29_New_UK-funded_French_task_force_to_targe.md](politics_article_29_New_UK-funded_French_task_force_to_targe.md)
 
-3. **Mother of Henry Nowak's killer launches legal challenge ahead of deportation**
+2. **Reform says it would sell Channel 4 to help fund stripped back BBC**
+   - **Published:** Thu, 31 Dec 2026 14:57:33 GMT
+   - **Read Parallel Translation:** [politics_article_30_Reform_says_it_would_sell_Channel_4_to_h.md](politics_article_30_Reform_says_it_would_sell_Channel_4_to_h.md)
+
+3. **UK 'can't support' US strikes on Cuba, says Burnham**
+   - **Published:** Tue, 29 Dec 2026 15:51:58 GMT
+   - **Read Parallel Translation:** [politics_article_31_UK_cant_support_US_strikes_on_Cuba_says_.md](politics_article_31_UK_cant_support_US_strikes_on_Cuba_says_.md)
+
+4. **Mother of Henry Nowak's killer launches legal challenge ahead of deportation**
    - **Published:** Wed, 30 Dec 2026 18:35:33 GMT
-   - **Read Parallel Translation:** [politics_article_31_Mother_of_Henry_Nowaks_killer_launches_l.md](politics_article_31_Mother_of_Henry_Nowaks_killer_launches_l.md)
-
-4. **Newly released government files show concerns over George Best's funeral funding**
-   - **Published:** Wed, 30 Dec 2026 01:20:21 GMT
-   - **Read Parallel Translation:** [politics_article_32_Newly_released_government_files_show_con.md](politics_article_32_Newly_released_government_files_show_con.md)
+   - **Read Parallel Translation:** [politics_article_32_Mother_of_Henry_Nowaks_killer_launches_l.md](politics_article_32_Mother_of_Henry_Nowaks_killer_launches_l.md)
 
 ---
 
 ### Section: ENTERTAINMENT
 
-1. **Nick Park, Shirley Ballas and Lando Norris lead New Year Honours list**
-   - **Published:** Wed, 30 Dec 2026 23:56:58 GMT
-   - **Read Parallel Translation:** [entertainment_article_33_Nick_Park_Shirley_Ballas_and_Lando_Norri.md](entertainment_article_33_Nick_Park_Shirley_Ballas_and_Lando_Norri.md)
+1. **Actor sues over Grand Theft Auto 6 character's resemblance to him**
+   - **Published:** Thu, 31 Dec 2026 17:09:13 GMT
+   - **Read Parallel Translation:** [entertainment_article_33_Actor_sues_over_Grand_Theft_Auto_6_chara.md](entertainment_article_33_Actor_sues_over_Grand_Theft_Auto_6_chara.md)
 
-2. **Susan Boyle: 'There's more to come - I want to sing the James Bond theme'**
-   - **Published:** Wed, 30 Dec 2026 23:00:43 GMT
-   - **Read Parallel Translation:** [entertainment_article_34_Susan_Boyle_Theres_more_to_come_-_I_want.md](entertainment_article_34_Susan_Boyle_Theres_more_to_come_-_I_want.md)
+2. **Nick Park, Shirley Ballas and Lando Norris lead New Year Honours list**
+   - **Published:** Thu, 31 Dec 2026 18:12:13 GMT
+   - **Read Parallel Translation:** [entertainment_article_34_Nick_Park_Shirley_Ballas_and_Lando_Norri.md](entertainment_article_34_Nick_Park_Shirley_Ballas_and_Lando_Norri.md)
 
-3. **Judi Dench pays tribute to 'remarkable' adoption rights campaigner Philomena Lee**
-   - **Published:** Wed, 30 Dec 2026 17:50:01 GMT
-   - **Read Parallel Translation:** [entertainment_article_35_Judi_Dench_pays_tribute_to_remarkable_ad.md](entertainment_article_35_Judi_Dench_pays_tribute_to_remarkable_ad.md)
+3. **Claudia Winkleman on the 'total difference' between civilian and celebrity Traitors players**
+   - **Published:** Thu, 31 Dec 2026 01:57:48 GMT
+   - **Read Parallel Translation:** [entertainment_article_35_Claudia_Winkleman_on_the_total_differenc.md](entertainment_article_35_Claudia_Winkleman_on_the_total_differenc.md)
 
-4. **New Dune film to be released in China despite cancellation of premiere**
-   - **Published:** Wed, 30 Dec 2026 12:51:21 GMT
-   - **Read Parallel Translation:** [entertainment_article_36_New_Dune_film_to_be_released_in_China_de.md](entertainment_article_36_New_Dune_film_to_be_released_in_China_de.md)
+4. **Susan Boyle: 'There's more to come - I want to sing the James Bond theme'**
+   - **Published:** Thu, 31 Dec 2026 06:03:37 GMT
+   - **Read Parallel Translation:** [entertainment_article_36_Susan_Boyle_Theres_more_to_come_-_I_want.md](entertainment_article_36_Susan_Boyle_Theres_more_to_come_-_I_want.md)
 
 ---
 
