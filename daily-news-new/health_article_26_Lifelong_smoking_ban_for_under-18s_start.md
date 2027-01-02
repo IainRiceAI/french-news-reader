@@ -315,13 +315,21 @@
 
 ### Section 39
 
+**🇬🇧 EN:** Have you been affected by the issues raised in this story?
+
+**🇫🇷 FR:** *Avez- vous été touché par les questions soulevées dans cet article?*
+
+---
+
+### Section 40
+
 **🇬🇧 EN:** Smoking ban for people born after 2008 in the UK agreed
 
 **🇫🇷 FR:** *Interdiction de fumer pour les personnes nées après 2008 au Royaume-Uni*
 
 ---
 
-### Section 40
+### Section 41
 
 **🇬🇧 EN:** Why people who have never smoked are getting hooked on vapes
 
@@ -329,7 +337,7 @@
 
 ---
 
-### Section 41
+### Section 42
 
 **🇬🇧 EN:** Emma is doing something she swore she never would - buying her kids vapes
 
@@ -337,7 +345,7 @@
 
 ---
 
-### Section 42
+### Section 43
 
 **🇬🇧 EN:** Vapes could lead to health harms in children, doctors warn
 

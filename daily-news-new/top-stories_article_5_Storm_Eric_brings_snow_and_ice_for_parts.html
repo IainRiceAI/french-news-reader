@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storm Eric brings snow and ice for parts of the UK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">top-stories</div>
+        <h1>Storm Eric brings snow and ice for parts of the UK</h1>
+        <div class="meta-info">
+            <span>📅 Sat, 02 Jan 2027 03:28:08 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c9vgg7l80jjdo?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: New ice warnings are issued and the Cheltenham New Year's Day meet was cancelled as snow, wind and rain cause disruption.
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Des traîneaux étaient sur les collines enneigées de la région de Pen Y Fan des Beacons Brecon</p>
+            <span class="english-block">Sledges were out on the snow-covered hills of the Pen Y Fan area of the Brecon Beacons</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">La tempête Eric apporte de la neige, de la glace et des vents forts, avec des alertes météorologiques en place pour certaines parties du Royaume-Uni dans le week-end.</p>
+            <span class="english-block">Storm Eric is bringing snow, ice and strong winds, with weather warnings in place for parts of the UK into the weekend.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Les avertissements jaunes du bureau de météo pour la glace ont été mis en place dans certaines parties du Royaume-Uni depuis vendredi après-midi et se terminent plus tard samedi matin.</p>
+            <span class="english-block">The Met Office yellow warnings for ice have been in place across parts of the UK since Friday afternoon and end later on Saturday morning.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">Les températures pourraient atteindre -10 °C (14 °F) dans certaines régions de l'Écosse au cours de la nuit, a déclaré le prévisionniste, avec des douches hivernales et des surfaces glacées susceptibles de causer des perturbations.</p>
+            <span class="english-block">Temperatures could get as low as -10C (14F) in parts of Scotland overnight, the forecaster said, with wintry showers and icy surfaces likely to cause some disruption.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">L'agence britannique de sécurité sanitaire (UKHSA) a mis en garde contre les risques pour la santé des personnes vulnérables.</p>
+            <span class="english-block">There are amber and yellow cold health alerts in England until Monday. The UK Health Security Agency (UKHSA) has warned of health risks for vulnerable people.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Les alertes météorologiques pour la glace devraient se terminer à 11 h GMT samedi.</p>
+            <span class="english-block">The weather warnings for ice are all due to end at 11:00 GMT on Saturday.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">Un avertissement pour les régions du nord et du centre de l'Écosse, y compris Angus, Aberdeen, les Hautes terres et les îles Shetland</p>
+            <span class="english-block">A warning for northern and central parts of Scotland - including Angus, Aberdeen, the Highlands and the Shetland Islands</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">Un deuxième avertissement pour de grandes parties de la côte de l'est de l'Angleterre, et un troisième pour le Pays de Galles, le nord-ouest et le sud-ouest de l'Angleterre, et les West Midlands</p>
+            <span class="english-block">A second warning for large parts of the coast in the east of England, and a third for Wales, north-west and south-west England, and the West Midlands</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Un avertissement pour toute l'Irlande du Nord</p>
+            <span class="english-block">A warning for all of Northern Ireland</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Plusieurs avertissements antérieurs ont expiré vendredi, y compris pour la neige dans une grande partie de l'Angleterre et du Pays de Galles.</p>
+            <span class="english-block">Several earlier warnings expired on Friday, including for snow across much of England and Wales.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Vendredi, il y a eu une forte neige dans les Cotswolds, le Herefordshire, le Oxfordshire et le sud du Pays de Galles.</p>
+            <span class="english-block">On Friday, there was significant snowfall in the Cotswolds, Herefordshire, Oxfordshire and south Wales.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">La neige n'a pas empêché les promenadeurs de chiens de sortir le premier jour de l'année.</p>
+            <span class="english-block">The snow did not stop dog walkers from venturing out on the first day of the year</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Une série d'avertissements de glace jaune a commencé vendredi après-midi</p>
+            <span class="english-block">A succession of yellow ice warnings started on Friday afternoon</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Herefordshire dans les West Midlands s'est réveillé à neige vendredi</p>
+            <span class="english-block">Herefordshire in the West Midlands awoke to snow on Friday</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">Les voyageurs ont été avertis que les surfaces glacées, la neige et les vents forts pourraient entraîner des perturbations.</p>
+            <span class="english-block">People travelling have been warned icy surfaces, snow and strong winds might lead to disruption.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">La RAC a demandé aux conducteurs de prendre en compte si leur voyage était nécessaire.</p>
+            <span class="english-block">The RAC has asked drivers to consider if their journeys are necessary. Heavy rain on Friday has also affected driving conditions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">Harriet Hernando, de la RAC, a déclaré que les conducteurs devraient "consider si leur voyage est nécessaire" en particulier dans les zones rurales où les routes n'ont peut-être pas été grillées.</p>
+            <span class="english-block">Harriet Hernando, of the RAC, said drivers should "consider whether their journeys are necessary" especially in rural areas where the roads may not have been gritted.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Les alertes sanitaires contre le froid sont en vigueur jusqu'au 4 janvier.</p>
+            <span class="english-block">Cold health alerts are in force until 4 January. Most of the country is covered by yellow Cold health alerts, except in northern England which has an amber alert.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Le système d'alerte de santé au froid est conçu pour aider à réduire les maladies et les décès pendant les périodes de températures défavorables.</p>
+            <span class="english-block">The cold health alerting system is designed to help reduce illness and deaths during periods of adverse temperatures.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Le Dr Agostinho Sousa, de l'UKHSA, a mis en garde contre les risques accru de crises cardiaques, d'accidents vasculaires cérébraux et d'infections thoraciques, en particulier chez les personnes âgées et les personnes atteintes de maladies préexistantes.</p>
+            <span class="english-block">Dr Agostinho Sousa, of the UKHSA, warned of the increased risks of heart attacks, strokes and chest infections, especially among older people and those with pre-existing conditions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">"Nous rappelons aussi aux gens de prendre des mesures simples pour rester au chaud et prendre soin de leur santé.</p>
+            <span class="english-block">"We're also reminding people to take simple steps to stay warm and look after their health.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">"Si vous le pouvez, essayez de chauffer les chambres où vous passez la plupart de votre temps, comme votre salon ou votre chambre, et habillez chaleureusement", a- t- il dit.</p>
+            <span class="english-block">"If you can, try to heat the rooms you spend most of your time in, such as your living room or bedroom, and dress warmly," he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Le gouvernement offre une aide financière aux ménages d'Angleterre, du Pays de Galles et d'Irlande du Nord en payant pour les intempéries froides afin d'aider à combler les coûts croissants du chauffage.</p>
+            <span class="english-block">The government offers financial help to households across England, Wales and Northern Ireland with cold weather payments to help with the rising cost of heating.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Le paiement est une compensation de prestation pour aider à payer les factures de carburant, lorsque la température moyenne dans une zone locale est enregistrée ou prévue à 0 °C ou en dessous pendant sept jours consécutifs.</p>
+            <span class="english-block">The payment is a benefit top-up to help with fuel bills, when the average temperature in a local area is recorded or forecast to be 0C or below for seven days in a row.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Le début de l'année est froid après un mois de décembre doux, où les températures ont été supérieures à la moyenne pour l'ensemble du mois.</p>
+            <span class="english-block">The cold start of the year follows a mild December, which saw temperatures above average for the month as a whole.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">La température est enregistrée par la station météo concernée pour votre code postal.</p>
+            <span class="english-block">The temperature is recorded by the relevant weather station for your postcode.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Angleterre et Pays de Galles: entrez ici votre code postal pour vérifier votre admissibilité,</p>
+            <span class="english-block">England and Wales: Enter your postcode here to check eligibility, external</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">Irlande du Nord: entrez ici votre code postal pour vérifier votre admissibilité,</p>
+            <span class="english-block">Northern Ireland: Enter your postcode here to check eligibility, external</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Plus de 1,4 million de paiements par temps froid ont été effectués pendant l'hiver 2025-26.</p>
+            <span class="english-block">More than 1.4 million cold weather payments were made during winter 2025-26.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">La baisse de température survient alors que les factures d'énergie ont augmenté de 26% pour des millions d'Angleterre, d'Écosse et de Pays de Galles, après que le nouveau plafond des prix de l'organisme de régulation Ofgem ait été mis en vigueur.</p>
+            <span class="english-block">The drop in temperature comes as energy bills have risen by 26% for millions in England, Scotland and Wales, after regulator Ofgem's new price cap came into effect.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">Un ménage qui utilise une quantité typique d'énergie et paie par débit direct, verrait sa facture annuelle passer de 1723 à 2166 livres sterling si cette augmentation était maintenue pendant un an, a déclaré Ofgem.</p>
+            <span class="english-block">A household using a typical amount of energy and paying by direct debit, would see their annual bill rise from £1,723 to £2,166 if the increase was sustained for a year, Ofgem said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Il neige là où vous êtes.</p>
+            <span class="english-block">Is it snowing where you are? Send us your pictures.</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

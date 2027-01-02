@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why has the US banned Chinese cars?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #6366f1;
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-dim: #64748b;
+            --highlight-border: #818cf8;
+            --highlight-bg: rgba(99, 102, 241, 0.08);
+            
+            --font-display: 'Outfit', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+            --font-serif: 'Playfair Display', serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            padding: 20px 15px 140px 15px;
+            max-width: 680px;
+            margin: 0 auto;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            padding-bottom: 20px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.88rem;
+            margin-bottom: 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--accent-color);
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 9999px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.65rem;
+            line-height: 1.3;
+            margin-bottom: 12px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .meta-info {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .meta-info a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        .description-quote {
+            background-color: rgba(255, 255, 255, 0.02);
+            border-left: 3px solid var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+
+        .instruction-box {
+            background-color: rgba(99, 102, 241, 0.04);
+            border: 1px dashed rgba(99, 102, 241, 0.2);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .paragraph-card {
+            border-left: 3px solid transparent;
+            padding: 15px 15px 15px 20px;
+            border-radius: 0 12px 12px 0;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            opacity: 0.45;
+        }
+
+        .paragraph-card:hover {
+            opacity: 0.85;
+            background-color: rgba(255, 255, 255, 0.01);
+            border-left-color: var(--text-dim);
+            transform: translateX(3px);
+        }
+
+        .paragraph-card.active {
+            opacity: 1;
+            background-color: var(--highlight-bg);
+            border-left-color: var(--highlight-border);
+            transform: translateX(5px);
+        }
+
+        .french-block {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .english-block {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+            display: block;
+        }
+
+        .paragraph-card::after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 20px;
+            right: 0;
+            height: 1px;
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .player-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 30px);
+            max-width: 640px;
+            background: rgba(30, 41, 59, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 15px 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .player-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .player-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pulse-indicator {
+            width: 8px;
+            height: 8px;
+            background-color: #10b981;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 8px #10b981;
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Retour à l'index / Back to Index</a>
+
+    <header>
+        <div class="category-badge">business</div>
+        <h1>Why has the US banned Chinese cars?</h1>
+        <div class="meta-info">
+            <span>📅 Thu, 31 Dec 2026 15:16:36 GMT</span>
+            <span>🔗 <a href="https://www.bbc.co.uk/news/articles/c6kgxrvmg0m7o?at_medium=RSS&at_campaign=rss" target="_blank">BBC Original</a></span>
+        </div>
+    </header>
+
+    <div class="instruction-box">
+        💡 <strong>Offline Reader:</strong> Appuyez sur n'importe quel paragraphe pour écouter. / Tap any paragraph to listen. Text highlights and auto-scrolls dynamically.
+    </div>
+
+    <div class="description-quote">
+        Summary: Are Chinese cars more advanced than those made in the US or do state subsidies make them cheaper?
+    </div>
+
+    <div class="article-container">
+    
+        <div class="paragraph-card" data-start="0.0" data-end="5.0">
+            <p class="french-block">Le BYD Shark est un rival pour les camions comme le Ford Ranger</p>
+            <span class="english-block">The BYD Shark is a rival to pick-up trucks like the Ford Ranger</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="5.0" data-end="10.0">
+            <p class="french-block">Le président Donald Trump a signé l'une des plus importantes lois de l'industrie automobile depuis des décennies, interdisant la vente de voitures chinoises aux États-Unis jusqu'en 2042.</p>
+            <span class="english-block">President Donald Trump has signed off on one of the most significant pieces of car industry legislation in decades, banning the sale of Chinese cars in the US until 2042.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="10.0" data-end="15.0">
+            <p class="french-block">Il fait suite à des mois de campagne menée par des législateurs américains qui ont soutenu que les entreprises nationales doivent être protégées d'un "événement de niveau d'extinction" posé par des fabricants chinois comme BYD.</p>
+            <span class="english-block">It follows months of campaigning by US lawmakers who have argued that domestic businesses need to be shielded from an "extinction-level event" posed by Chinese manufacturers like BYD.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="15.0" data-end="20.0">
+            <p class="french-block">La loi s'applique également aux voitures de Corée du Nord, d'Iran et de Russie, bien que l'industrie automobile chinoise soit de loin la plus importante.</p>
+            <span class="english-block">The law also applies to cars from North Korea, Iran and Russia, though China's car industry is by far the largest.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="20.0" data-end="25.0">
+            <p class="french-block">L'interdiction, qui couvre l'importation, la fabrication et la vente de véhicules automobiles chinois et de technologies connexes, est en grande partie symbolique, car les tarifs élevés ont effectivement exclu les voitures chinoises du marché américain.</p>
+            <span class="english-block">The ban, which covers the import, manufacture and sale of Chinese motor vehicles and related technology, is largely symbolic as high tariffs have effectively shut China's cars out of the US market.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="25.0" data-end="30.0">
+            <p class="french-block">Cette décision pourrait également compliquer davantage les relations de Trump avec son homologue chinois Xi Jinping.</p>
+            <span class="english-block">The move could also further complicate Trump's relationship with his Chinese counterpart Xi Jinping.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="30.0" data-end="35.0">
+            <p class="french-block">La menace que les voitures chinoises peuvent représenter pour les États-Unis a été un problème qui a déclenché de rares manifestations d'unité dans la fracture politique.</p>
+            <span class="english-block">The threat that Chinese cars potentially pose to the US has been an issue that has triggered rare shows of unity across the political divide.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="35.0" data-end="40.0">
+            <p class="french-block">"Cette loi a la plus forte coalition de soutien bipartisan de tout projet de loi majeur adopté par le Congrès dans la mémoire récente", a déclaré John Moolenaar, président républicain du Comité de sélection de la Chambre sur la Chine et un sponsor du projet de loi.</p>
+            <span class="english-block">"This legislation has the strongest coalition of bipartisan support of any major bill passed in Congress in recent memory," said John Moolenaar, the Republican chair of the House Select Committee on China and a sponsor of the bill.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="40.0" data-end="45.0">
+            <p class="french-block">Le républicain Bernie Moreno et la démocrate Elissa Slotkin, qui étaient parmi les auteurs de la soi-disant Loi sur la sécurité des véhicules connectés, ont soutenu qu'une interdiction était nécessaire pour protéger l'industrie automobile américaine d'une " menace existentielle " de la Chine.</p>
+            <span class="english-block">Republican Bernie Moreno and Democrat Elissa Slotkin, who were among the authors of the so-called Connected Vehicle Security Act, argued that a ban is needed to protect the US car industry from an "existential threat" from China.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="45.0" data-end="50.0">
+            <p class="french-block">Ils ont dit que les subventions lourdes de l'État chinois mettaient d'autres économies en danger et ont allégué que les voitures chinoises fonctionnaient comme des " paquets de surveillance sur roues ", recueillant des données sur les Américains et les endroits sensibles.</p>
+            <span class="english-block">They said the Chinese state's heavy subsidies put other economies at risk and alleged that China's cars function as "surveillance packages on wheels", gathering data on Americans and sensitive locations.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="50.0" data-end="55.0">
+            <p class="french-block">Des personnalités clés de l'industrie automobile américaine, dont General Motors et le syndicat des travailleurs de l'automobile, ont également soutenu la loi visant à fermer la plus grande économie du monde aux constructeurs automobiles chinois.</p>
+            <span class="english-block">Key figures in the US motor industry, including General Motors and the United Auto Workers union, have also backed the law to close off the world's largest economy to China's carmakers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="55.0" data-end="60.0">
+            <p class="french-block">Pourquoi la Chine gagne la course mondiale des véhicules électriques</p>
+            <span class="english-block">Why China is winning the global EV race</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="60.0" data-end="65.0">
+            <p class="french-block">Il était initialement incertain que le projet de loi serait approuvé car la signature de Trump était arrivée juste avant la date limite de fin d'année.</p>
+            <span class="english-block">It was initially uncertain if the bill would be approved as Trump's signature came just ahead of the end-of-year deadline.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="65.0" data-end="70.0">
+            <p class="french-block">Le président américain a surpris l'industrie automobile en septembre quand il a dit qu'il serait ouvert aux fabricants chinois construisant des véhicules en Amérique.</p>
+            <span class="english-block">The US president startled the car industry in September when he said he would be open to Chinese manufacturers building vehicles in America.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="70.0" data-end="75.0">
+            <p class="french-block">"Je serais d'accord avec ça", a-t-il dit à Fox News. "Le Japon le fait mais ils embauchent nos gens.</p>
+            <span class="english-block">"I'd be OK with that," he said on Fox News. "Japan does it but they hire our people. The big thing is they hire our people."</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="75.0" data-end="80.0">
+            <p class="french-block">Steve Greenfield, partenaire général chez Automotive Ventures, un investisseur en phase initiale, a déclaré qu'il était surpris que Trump ait choisi de signer le projet de loi plutôt que de retarder une décision potentiellement controversée.</p>
+            <span class="english-block">Steve Greenfield, general partner at Automotive Ventures, an early stage investor, said he was surprised Trump chose to sign the bill rather than to delay a potentially controversial decision.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="80.0" data-end="85.0">
+            <p class="french-block">En faisant cela, Trump perd sa capacité à " blâmer le Congrès " pour les conséquences de l'interdiction tout en attirant potentiellement " la colère des Chinois ", a déclaré Greenfield.</p>
+            <span class="english-block">In doing so, Trump loses his ability to "blame Congress" for any ramifications of the ban while also potentially drawing "the ire of the Chinese", said Greenfield.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="85.0" data-end="90.0">
+            <p class="french-block">Les gens inspecter un SUV électrique Zeekr 7X</p>
+            <span class="english-block">People inspect a Zeekr 7X electric SUV</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="90.0" data-end="95.0">
+            <p class="french-block">Les tarifs de plus de 100% ont déjà rendu prohibitif le coût de posséder un véhicule chinois aux États-Unis.</p>
+            <span class="english-block">Tariffs of more than 100% have already made it prohibitively expensive to own a Chinese vehicle in the US.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="95.0" data-end="100.0">
+            <p class="french-block">Ethan Robertson, un YouTuber américain qui étudie les voitures chinoises, a déclaré que les véhicules électriques chinois (VE) ont gagné une telle popularité dans le monde entier pour une simple raison: ils sont moins chers et ont plus de fonctionnalités.</p>
+            <span class="english-block">Ethan Robertson, an American YouTuber who reviews Chinese cars, said Chinese electric vehicles (EVs) have gained such popularity globally for a simple reason: they are cheaper and have more features.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="100.0" data-end="105.0">
+            <p class="french-block">Tout conducteur qui envisage une Tesla Model Y populaire a une "marée de concurrents" à faire face en Chine, a déclaré Robertson à la BBC.</p>
+            <span class="english-block">Any driver considering a popular Tesla Model Y has a "sea of competitors" to face in China, Robertson told the BBC.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="105.0" data-end="110.0">
+            <p class="french-block">Le SUV Zeekr 7X, par exemple, " offre plus de portée, plus de technologie intérieure et de commodité, comme des sièges chauffés, refroidis et de massage, ainsi que de la suspension à air ", comparé au modèle Y, ajoute-t-il.</p>
+            <span class="english-block">The Zeekr 7X SUV, for example, "offers more range, more interior tech and comfort features, such as heated, cooled and massaging seats, as well as air suspension," compared to the Model Y, he adds.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="110.0" data-end="115.0">
+            <p class="french-block">Les constructeurs automobiles chinois sont soutenus par le vaste réseau de fabricants du pays, avec une chaîne d'approvisionnement dense et une concurrence féroce qui entraîne une innovation rapide et des prix plus bas.</p>
+            <span class="english-block">China's carmakers are backed by the nation's vast network of manufacturers, with a dense supply chain and fierce competition that drives rapid innovation and lower prices.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="115.0" data-end="120.0">
+            <p class="french-block">Alors que les marques chinoises d'automobiles attirent des acheteurs du monde entier, les géants automobiles rivaux au Japon et aux États-Unis ont mis en garde contre la grave menace à laquelle elles sont confrontées.</p>
+            <span class="english-block">As Chinese EV brands attract buyers around the world, rival car giants in Japan and the US have warned about the serious threat they face.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="120.0" data-end="125.0">
+            <p class="french-block">Le président et chef de la direction de Honda, Toshihiro Mibe, a déclaré aux médias japonais " nous n'avons aucune chance contre cela " après avoir visité une usine chinoise de voitures high-tech plus tôt cette année.</p>
+            <span class="english-block">Honda president and chief executive, Toshihiro Mibe, told Japanese media "we have no chance against this" after he visited a high-tech Chinese car factory earlier this year.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="125.0" data-end="130.0">
+            <p class="french-block">Pendant ce temps, Jim Farley, directeur général de Ford, a également mis en garde que les entreprises occidentales sont "en lutte pour nos vies".</p>
+            <span class="english-block">Meanwhile, Jim Farley, chief executive of Ford, has also warned that Western firms are in "a fight for our lives".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="130.0" data-end="135.0">
+            <p class="french-block">Mao Ning, porte-parole du ministère chinois des Affaires étrangères, a déclaré jeudi que les États-Unis "ont violé les lois d'une économie de marché, surchargé le concept de sécurité nationale et politicifié et armé les questions économiques et commerciales".</p>
+            <span class="english-block">Mao Ning, a spokesperson for China's Ministry of Foreign Affairs, said on Thursday that the US "has violated the laws of a market economy, overstretched the concept of national security and politicised and weaponised economic and trade issues".</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="135.0" data-end="140.0">
+            <p class="french-block">La Chine s'oppose fermement aux "mesures protectionnistes" et "protégera résolument ses propres droits et intérêts légitimes", a-t-elle ajouté.</p>
+            <span class="english-block">China firmly opposes the "protectionist measures" and "will resolutely safeguard its own legitimate rights and interests," she added.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="140.0" data-end="145.0">
+            <p class="french-block">Le China Daily, un média contrôlé par l'État, a cité des experts de l'industrie qui ont averti que l'interdiction entraînerait des prix plus élevés et moins d'innovation pour les consommateurs américains.</p>
+            <span class="english-block">State-controlled media China Daily quoted industry experts warning that the ban would lead to higher prices and less innovation for US consumers.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="145.0" data-end="150.0">
+            <p class="french-block">Il a également suggéré que la décision était largement motivée par les constructeurs automobiles américains qui sont en retard par rapport à leurs rivaux chinois.</p>
+            <span class="english-block">It also suggested the move was largely driven by US automakers lagging behind their Chinese EV rivals.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="150.0" data-end="155.0">
+            <p class="french-block">La BBC a contacté des constructeurs automobiles, dont BYD, XPeng, Zeekr et Geely pour obtenir des commentaires.</p>
+            <span class="english-block">The BBC has contacted carmakers including BYD, XPeng, Zeekr and Geely for comment.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="155.0" data-end="160.0">
+            <p class="french-block">Les constructeurs automobiles chinois sont soutenus par une industrie manufacturière expansive</p>
+            <span class="english-block">China's carmakers are backed by an expansive manufacturing industry</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="160.0" data-end="165.0">
+            <p class="french-block">Un porte-parole de Xiaomi a déclaré à la BBC en novembre qu'il n'avait pas l'intention d'entrer sur le marché américain pour le moment.</p>
+            <span class="english-block">A spokesperson for Xiaomi has told the BBC in November that it has no plans to enter the US market at the moment.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="165.0" data-end="170.0">
+            <p class="french-block">Stella Li, vice-présidente exécutive de BYD, a déclaré plus tôt cette année que la société était " réussie sans le marché américain aujourd'hui " et se concentrait sur la satisfaction de la demande dans d'autres régions comme le Royaume-Uni et l'Europe.</p>
+            <span class="english-block">BYD's executive vice president Stella Li said earlier this year that the firm is "successful without the US market today" and is focusing on meeting the demand in other regions like the UK and Europe.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="170.0" data-end="175.0">
+            <p class="french-block">Mais Greenfield dit que les constructeurs automobiles chinois savent qu'ils ont besoin de plus de marchés pour vendre.</p>
+            <span class="english-block">But Greenfield says China's carmakers know they need more markets to sell to.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="175.0" data-end="180.0">
+            <p class="french-block">Les entreprises ont du mal à trouver de l'air sur un marché très concurrentiel.</p>
+            <span class="english-block">At home, companies are struggling for air in an intensely competitive market.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="180.0" data-end="185.0">
+            <p class="french-block">Les ventes de voitures nationales en Chine ont chuté d'environ 20% au cours du premier semestre 2026.</p>
+            <span class="english-block">Domestic car sales in China dropped roughly 20% during the first half of 2026.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="185.0" data-end="190.0">
+            <p class="french-block">Pour Pékin, le marché américain serait le " saint graal ", a déclaré Joseph McCabe, directeur général d'AutoForecast Solutions.</p>
+            <span class="english-block">To Beijing, the US market would be the "holy grail", said Joseph McCabe, chief executive of AutoForecast Solutions.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="190.0" data-end="195.0">
+            <p class="french-block">Les constructeurs automobiles chinois ont essayé à maintes reprises de pénétrer le marché américain et sont probablement "très frustrés" que de nombreuses tentatives aient été "échouées", a déclaré Greenfield.</p>
+            <span class="english-block">Chinese carmakers have tried time and again to break into the US market and are probably "very frustrated" that many attempts have been "thwarted", Greenfield said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="195.0" data-end="200.0">
+            <p class="french-block">Bien que la nouvelle loi ne changera pas l'état des affaires aux États-Unis pour les entreprises automobiles chinoises, Pékin " ne sera pas content " d'être interdit du " marché le plus important et le plus convoité ", a-t-il déclaré.</p>
+            <span class="english-block">While the new law will not change the state of business in the US for Chinese car firms, Beijing "won't be pleased" with being banned from the "most important and coveted market", he said.</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="200.0" data-end="205.0">
+            <p class="french-block">Les constructeurs automobiles du monde entier ont du mal à rivaliser avec la Chine.</p>
+            <span class="english-block">The world's carmakers are struggling to compete with China</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="205.0" data-end="210.0">
+            <p class="french-block">Les constructeurs automobiles européens sont en crise.</p>
+            <span class="english-block">Europe's car makers are in crisis. Will the threat of war rescue them?</span>
+        </div>
+        
+        <div class="paragraph-card" data-start="210.0" data-end="215.0">
+            <p class="french-block">Ferrari voulait prendre les voitures électriques chinoises avec le Luce - puis la réaction a commencé</p>
+            <span class="english-block">Ferrari wanted to take on Chinese EVs with the Luce - then the backlash started</span>
+        </div>
+        
+    </div>
+
+    <div class="player-bar">
+        <div class="player-header">
+            <div class="player-title">
+                <span class="pulse-indicator"></span>
+                <span>Audio Narration</span>
+            </div>
+        </div>
+        <audio id="news-audio" controls src=""></audio>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const audio = document.getElementById('news-audio');
+            const cards = document.querySelectorAll('.paragraph-card');
+            
+            audio.addEventListener('timeupdate', () => {
+                const currentTime = audio.currentTime;
+                cards.forEach(card => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    const end = parseFloat(card.getAttribute('data-end'));
+                    
+                    if (currentTime >= start && currentTime < end) {
+                        if (!card.classList.contains('active')) {
+                            cards.forEach(c => c.classList.remove('active'));
+                            card.classList.add('active');
+                            card.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'center'
+                            });
+                        }
+                    }
+                });
+            });
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const start = parseFloat(card.getAttribute('data-start'));
+                    audio.currentTime = start;
+                    if (audio.paused) {
+                        audio.play().catch(err => {
+                            console.log("Play error:", err);
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
